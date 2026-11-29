@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="840" height="188" viewBox="0 0 840 188" role="img" aria-labelledby="t"><title id="t">Now building: a Risk of Rain 2 item mod with no name yet. Step 2 of 3: the first item builds (Nov 29); next is an in-game test, solo then multiplayer; then Thunderstore. Built with R2API, BepInEx and C#.</title><style>
+text{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","Noto Sans",Helvetica,Arial,sans-serif}
+.m{font-family:ui-monospace,SFMono-Regular,"SF Mono",Menlo,Consolas,"Liberation Mono",monospace}
+.n{font-variant-numeric:tabular-nums}
+.fb{transform-box:fill-box;transform-origin:50% 50%}
+.fl{transform-box:fill-box;transform-origin:0 50%}
+.fbot{transform-box:fill-box;transform-origin:50% 100%}
+@media (prefers-reduced-motion:no-preference){
+@keyframes up{from{opacity:0;transform:translateY(8px)}}
+@keyframes fade{from{opacity:0}}
+@keyframes growx{from{transform:scaleX(0)}}
+@keyframes roll{from{transform:translateY(var(--d))}}
+@keyframes pop{0%{opacity:0;transform:scale(.35,.55)}45%{opacity:1;transform:scale(1.2,.84)}70%{transform:scale(.93,1.07)}86%{transform:scale(1.03,.98)}100%{transform:scale(1)}}
+.up{animation:up 280ms cubic-bezier(.2,.8,.2,1) both}
+.fade{animation:fade 260ms cubic-bezier(.2,.8,.2,1) both}
+.grow{animation:growx 520ms cubic-bezier(.65,0,.35,1) both}
+.roll{animation:roll 900ms cubic-bezier(.12,.75,.2,1) both}
+.pop{animation:pop 380ms cubic-bezier(.3,.7,.4,1) both}
+.ring{animation:ring 640ms cubic-bezier(.2,.8,.2,1) 1440ms 2}
+@keyframes ring{from{opacity:.7;transform:scale(1)}to{opacity:0;transform:scale(2.1)}}
+.wind{animation:wind 220ms cubic-bezier(.65,0,.35,1) 1220ms}
+@keyframes wind{0%,100%{transform:scale(1)}50%{transform:scale(.8)}}
+.caret{animation:blink 1s steps(1) 600ms 3}
+@keyframes blink{0%{opacity:1}50%{opacity:0}}}</style><defs><filter id="lift" x="-10%" y="-10%" width="120%" height="135%"><feDropShadow dx="0" dy="1" stdDeviation="1" flood-color="#1f2328" flood-opacity="0.07"/><feDropShadow dx="0" dy="10" stdDeviation="12" flood-color="#1f2328" flood-opacity="0.09"/></filter></defs><rect x="10" y="8" width="820" height="166" rx="14" fill="#ffffff" stroke="#d1d9e0" filter="url(#lift)"/><text x="34" y="42" font-size="11" fill="#59636e" font-weight="600" letter-spacing="1.4" class="m">NOW BUILDING · RISK OF RAIN 2</text><text x="806" y="42" font-size="11" fill="#59636e" font-weight="600" text-anchor="end" letter-spacing="1.4" class="m">STEP 2 OF 3</text><g class="up" style="animation-delay:120ms"><rect x="34" y="54" width="180" height="32" rx="8" fill="#f6f8fa" stroke="#6e7781" stroke-dasharray="4 4"/><text x="48" y="75" font-size="15" fill="#6e7781" class="m">no name yet</text><rect class="caret" x="140.0" y="61" width="2" height="18" rx="1" fill="#0969da"/></g><g class="up" style="animation-delay:200ms"><text x="34" y="112" font-size="13.5" fill="#33393f">New items for Risk of Rain 2. The first one builds; next</text></g><g class="up" style="animation-delay:260ms"><text x="34" y="131" font-size="13.5" fill="#33393f">it gets tested in a real run.</text></g><g class="fade" style="animation-delay:420ms"><text x="34" y="156" font-size="11" fill="#6e7781" class="m">R2API · BepInEx · C#</text></g><line x1="610" y1="68" x2="760" y2="68" stroke="#d1d9e0" stroke-width="2" stroke-dasharray="4 5"/><line x1="460" y1="68" x2="610" y2="68" stroke="#eaeef2" stroke-width="2"/><rect class="grow fl" style="animation-delay:380ms" x="460" y="66.5" width="150" height="3" rx="1.5" fill="#0969da"/><g class="pop fb" style="animation-delay:180ms"><circle cx="460" cy="68" r="11" fill="#0969da"/><path d="M455.2,68.3l3.4,3.4l6.3-6.8" fill="none" stroke="#ffffff" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/></g><g class="up" style="animation-delay:240ms"><text x="460" y="104" font-size="13" fill="#1f2328" font-weight="600" text-anchor="middle">First item builds</text><text x="460" y="122" font-size="11.5" fill="#59636e" text-anchor="middle">Nov 29</text></g><circle class="ring fb" cx="610" cy="68" r="11" fill="none" stroke="#0969da" stroke-width="1.5" opacity="0"/><g class="wind fb"><g class="pop fb" style="animation-delay:820ms"><circle cx="610" cy="68" r="11" fill="#ffffff" stroke="#0969da" stroke-width="2"/><circle cx="610" cy="68" r="4.2" fill="#0969da"/></g></g><g class="up" style="animation-delay:350ms"><text x="610" y="104" font-size="13" fill="#1f2328" font-weight="600" text-anchor="middle">In-game test</text><text x="610" y="122" font-size="11.5" fill="#59636e" text-anchor="middle">solo, then multiplayer</text></g><circle cx="760" cy="68" r="10.5" fill="#ffffff" stroke="#6e7781" stroke-width="1.5" stroke-dasharray="3 3.2"/><g class="up" style="animation-delay:460ms"><text x="760" y="104" font-size="13" fill="#59636e" font-weight="600" text-anchor="middle">Thunderstore</text><text x="760" y="122" font-size="11.5" fill="#6e7781" text-anchor="middle">not yet</text></g></svg>
