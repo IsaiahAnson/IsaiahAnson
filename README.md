@@ -1,4 +1,4 @@
-<picture><source media="(prefers-color-scheme: dark)" srcset="assets/hero-dark.svg"><img src="assets/hero-light.svg" width="100%" alt="Isaiah Anson. Endpoint, Mac and MDM support. Day to day: Intune, SCCM, Entra ID, BitLocker and Apple Business Manager. Game mods as Mentalize on Thunderstore. Federal IT since 2022, Energy then Treasury. 16 projects. 43,590 mod downloads: R.E.P.O. 29,873, Grain Rot 13,485, Risk of Rain 2 232."></picture>
+<picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/IsaiahAnson/IsaiahAnson/stats/hero-dark.svg"><img src="https://raw.githubusercontent.com/IsaiahAnson/IsaiahAnson/stats/hero-light.svg" width="100%" alt="Isaiah Anson. Endpoint, Mac and MDM support. Day to day: Intune, SCCM, Entra ID, BitLocker and Apple Business Manager. Game mods as Mentalize on Thunderstore. Federal IT since 2022, Energy then Treasury. Project count and mod downloads for R.E.P.O., Grain Rot and Risk of Rain 2, updated daily."></picture>
 
 I'm an IT support specialist in the Washington, D.C. area. Since 2022 I've supported federal users: first on the Department of Energy service desk, then on Treasury contracts doing deskside, Mac and mobile device support.
 
@@ -28,7 +28,7 @@ I also write the SOPs that let the next tech close the same ticket.
 
 I make game mods as **Mentalize**. Releases are on Thunderstore: [Grain Rot](https://thunderstore.io/c/grain-rot/p/Mentalize/), [R.E.P.O.](https://thunderstore.io/c/repo/p/Mentalize/) and [Risk of Rain 2](https://thunderstore.io/c/riskofrain2/p/Mentalize/).
 
-<p align="center"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/mods-dark.svg"><img src="assets/mods-light.svg" width="98%" alt="Most downloaded mods: REPOPerformanceKit 21,630; REPOPathfinder 6,076; RotRadarMinimap 4,261. 43,590 downloads across 10 mods."></picture></p>
+<p align="center"><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/IsaiahAnson/IsaiahAnson/stats/mods-dark.svg"><img src="https://raw.githubusercontent.com/IsaiahAnson/IsaiahAnson/stats/mods-light.svg" width="98%" alt="Top 3 mods on Thunderstore by downloads, with counts updated daily."></picture></p>
 
 <details>
 <summary><b>All 10 mods</b> · plus FA‑Remaster for Forged Alliance</summary>
