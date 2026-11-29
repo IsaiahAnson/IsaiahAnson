@@ -6,7 +6,8 @@ Usage:
 
 Writes downloads-dark.svg and downloads-light.svg, and with --readme also strip-dark.svg and
 strip-light.svg (the three numbers under the banner; projects are counted from the
-README, so the count stays right as rows are added). Standard library only, so a scheduled job can run it
+README, so the count stays right as rows are added) and, through profile_cards.py, the README's hero
+and Most downloaded chart (hero-*.svg, mods-*.svg). Standard library only, so a scheduled job can run it
 with no install step. If anything cannot be read the script exits with an error and writes
 nothing, so the last good images stay in place.
 """
@@ -16,6 +17,8 @@ import os
 import sys
 import urllib.request
 from datetime import datetime, timezone
+
+import profile_cards  # tools/profile_cards.py, next to this script
 
 # (name shown on the card, Thunderstore namespace, package, game)
 MODS = [
@@ -178,6 +181,7 @@ def main():
         if missing:
             raise KeyError("no count for " + ", ".join(missing))
         projects = readme_counts(args.readme) if args.readme else 0
+        all_projects = profile_cards.project_count(args.readme) if args.readme else 0
     except Exception as err:  # network error, bad JSON, missing key, odd README: keep the old images
         print(f"Could not read the counts: {err}", file=sys.stderr)
         return 1
@@ -188,6 +192,7 @@ def main():
     files = {f"downloads-{theme}.svg": card(counts, as_of, theme) for theme in THEMES}  # draw all before writing any
     if args.readme:
         files.update({f"strip-{theme}.svg": strip(total, len(MODS), projects, theme) for theme in THEMES})
+        files.update(profile_cards.draw(MODS, counts, all_projects))
     os.makedirs(args.out_dir, exist_ok=True)
     for name, svg in files.items():
         with open(os.path.join(args.out_dir, name), "w", encoding="utf-8", newline="\n") as f:

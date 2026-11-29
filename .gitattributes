@@ -1,2 +1,3 @@
-# Keep the README card script out of the language bar.
+# Keep the README card scripts out of the language bar.
 tools/make_mods_downloads_card.py -linguist-detectable
+tools/profile_cards.py -linguist-detectable
