@@ -1,4 +1,4 @@
-# Redraws the README's hero and Most downloaded chart (plus the older downloads card and stat strip)
+# Redraws the README's hero and Most downloaded chart (plus the older downloads card)
 # from the live Thunderstore counts once a day (the project count comes from README.md).
 # The images (dark and light of each) live on their own branch ("stats") as a single commit that is
 # replaced on each run, so main gets no daily commits. The README loads the images from that branch.
@@ -37,6 +37,6 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add hero-dark.svg hero-light.svg mods-dark.svg mods-light.svg
-          git add downloads-dark.svg downloads-light.svg strip-dark.svg strip-light.svg
-          git commit -q -m "Profile hero, mods chart, downloads cards and stat strip for $(date -u +%F)"
+          git add downloads-dark.svg downloads-light.svg
+          git commit -q -m "Profile hero, mods chart and downloads cards for $(date -u +%F)"
           git push -q -f "https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" stats

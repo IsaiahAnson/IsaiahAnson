@@ -1,15 +1,14 @@
-"""Draws the "mod downloads" card and the stat strip for the profile README from the live Thunderstore counts.
+"""Draws the profile README's live images from the Thunderstore download counts.
 
 Usage:
     python tools/make_mods_downloads_card.py --out-dir out --readme README.md
     python tools/make_mods_downloads_card.py --out-dir out --readme README.md --counts counts.json --date 2026-11-12   (no network)
 
-Writes downloads-dark.svg and downloads-light.svg, and with --readme also strip-dark.svg and
-strip-light.svg (the three numbers under the banner; projects are counted from the
-README, so the count stays right as rows are added) and, through profile_cards.py, the README's hero
-and Most downloaded chart (hero-*.svg, mods-*.svg). Standard library only, so a scheduled job can run it
-with no install step. If anything cannot be read the script exits with an error and writes
-nothing, so the last good images stay in place.
+Writes downloads-dark.svg and downloads-light.svg (the older all-mods card), and with --readme also the
+README's hero and Most downloaded chart through profile_cards.py (hero-*.svg, mods-*.svg; the hero's
+project count is read from the README, so it stays right as rows are added). Standard library only, so a
+scheduled job can run it with no install step. If anything cannot be read the script exits with an error
+and writes nothing, so the last good images stay in place.
 """
 import argparse
 import json
@@ -111,64 +110,12 @@ def card(counts, as_of, theme):
     return "\n".join(out)
 
 
-# --- stat strip: three numbers under the banner, in the README's section colours (blue, violet, orange) ---
-FEDERAL_SINCE = 2022  # first federal service desk job
-SW, SH = 960, 124
-STRIP_TONES = {"dark": ("#58a6ff", "#a78bfa", "#f0883e"), "light": ("#0969da", "#8250df", "#bc4c00")}
-# 24 px line icons: a columned building, a 2x2 grid of projects, a download arrow
-STRIP_ICONS = [
-    '<path d="M3 9 L12 4 L21 9 Z M5.5 12 V18 M10 12 V18 M14 12 V18 M18.5 12 V18 M3 21 H21"/>',
-    '<rect x="4" y="4" width="6.5" height="6.5" rx="1.6"/><rect x="13.5" y="4" width="6.5" height="6.5" rx="1.6"/>'
-    '<rect x="4" y="13.5" width="6.5" height="6.5" rx="1.6"/><rect x="13.5" y="13.5" width="6.5" height="6.5" rx="1.6"/>',
-    '<path d="M12 4 V15 M7 10.5 L12 15 L17 10.5 M5 20 H19"/>',
-]
-STRIP_STYLE = ("<style>@keyframes rise{from{opacity:0;transform:translateY(5px)}to{opacity:1;transform:none}}"
-               ".c{animation:rise .7s cubic-bezier(.3,.7,.2,1) both}"
-               "@media (prefers-reduced-motion:reduce){.c{animation:none}}</style>")
-
-
-def readme_counts(path):
-    """Project rows (one icon each) in the README."""
-    with open(path, encoding="utf-8") as f:
-        text = f.read()
-    projects = sum(1 for ln in text.splitlines() if ln.startswith('| <img src="assets/proj-'))
-    if not projects:
-        raise ValueError("README count looks wrong: 0 projects")
-    return projects
-
-
-def strip(total, n_mods, projects, theme):
-    t = THEMES[theme]
-    cells = [("FEDERAL IT SINCE", str(FEDERAL_SINCE), "Energy, then Treasury"),
-             ("PROJECTS", str(projects), "IT tools, AI tools, mods"),
-             ("MOD DOWNLOADS", f"{total:,}", f"{n_mods} mods · updated daily")]
-    summary = (f"In federal IT since {FEDERAL_SINCE}. {projects} projects. "
-               f"{total:,} mod downloads on Thunderstore.")
-    cw = SW / len(cells)
-    out = [f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {SW} {SH}" width="{SW}" height="{SH}" role="img" aria-label="{esc(summary)}">',
-           f"<title>{esc(summary)}</title>", STRIP_STYLE,
-           f'<rect x="0.75" y="0.75" width="{SW - 1.5}" height="{SH - 1.5}" rx="14" fill="{t["line"]}" fill-opacity="0.025" stroke="{t["line"]}" stroke-opacity="0.13" stroke-width="1.5"/>',
-           f'<g font-family="{FONT}">']
-    for i, (eyebrow, value, note) in enumerate(cells):
-        x, tone = cw * i, STRIP_TONES[theme][i]
-        if i:
-            out.append(f'<path d="M{x:.1f} 28 V{SH - 28}" stroke="{t["line"]}" stroke-opacity="0.12"/>')
-        out.append(f'<g class="c" style="animation-delay:{0.1 + 0.09 * i:.2f}s">'
-                   f'<rect x="{x + 24:.1f}" y="38" width="46" height="46" rx="12" fill="{tone}" fill-opacity="0.13" stroke="{tone}" stroke-opacity="0.42"/>'
-                   f'<g transform="translate({x + 35:.1f} 49)" fill="none" stroke="{tone}" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">{STRIP_ICONS[i]}</g>'
-                   f'<text x="{x + 84:.1f}" y="42" font-size="11" font-weight="700" letter-spacing="1.3" fill="{tone}">{eyebrow}</text>'
-                   f'<text x="{x + 83:.1f}" y="76" font-size="31" font-weight="700" letter-spacing="-0.6" fill="{t["ink"]}">{esc(value)}</text>'
-                   f'<text x="{x + 84:.1f}" y="97" font-size="12.5" fill="{t["muted"]}">{esc(note)}</text></g>')
-    out.append("</g>\n</svg>\n")
-    return "\n".join(out)
-
-
 def main():
     ap = argparse.ArgumentParser(description="Draws the mod downloads card for the profile README.")
     ap.add_argument("--out-dir", required=True, help="folder to write downloads-dark.svg and downloads-light.svg into")
     ap.add_argument("--counts", help='JSON file of {"<package>": downloads} to use instead of asking Thunderstore')
     ap.add_argument("--date", help="date to print on the card, as YYYY-MM-DD (default: today, UTC)")
-    ap.add_argument("--readme", help="the profile README; when given, also draws strip-dark.svg and strip-light.svg")
+    ap.add_argument("--readme", help="the profile README; when given, also draws the hero and the Most downloaded chart")
     args = ap.parse_args()
 
     try:
@@ -180,8 +127,7 @@ def main():
         missing = [pkg for _, _, pkg, _ in MODS if pkg not in counts]
         if missing:
             raise KeyError("no count for " + ", ".join(missing))
-        projects = readme_counts(args.readme) if args.readme else 0
-        all_projects = profile_cards.project_count(args.readme) if args.readme else 0
+        projects = profile_cards.project_count(args.readme) if args.readme else 0
     except Exception as err:  # network error, bad JSON, missing key, odd README: keep the old images
         print(f"Could not read the counts: {err}", file=sys.stderr)
         return 1
@@ -191,8 +137,7 @@ def main():
     total = sum(counts[pkg] for _, _, pkg, _ in MODS)
     files = {f"downloads-{theme}.svg": card(counts, as_of, theme) for theme in THEMES}  # draw all before writing any
     if args.readme:
-        files.update({f"strip-{theme}.svg": strip(total, len(MODS), projects, theme) for theme in THEMES})
-        files.update(profile_cards.draw(MODS, counts, all_projects))
+        files.update(profile_cards.draw(MODS, counts, projects))
     os.makedirs(args.out_dir, exist_ok=True)
     for name, svg in files.items():
         with open(os.path.join(args.out_dir, name), "w", encoding="utf-8", newline="\n") as f:
