@@ -12,6 +12,7 @@ Outside work I build things: the tools I wished I had on the job, tools for work
 | **Windows** | Windows 10/11, SCCM, Group Policy, BitLocker, VDI and thin clients |
 | **Identity&nbsp;and Microsoft&nbsp;365** | Entra ID, Active Directory, MFA, Conditional Access, smart-card sign-in, Microsoft 365 accounts and licenses |
 
+
 ### IT tools
 
 <p align="center"><a href="https://github.com/IsaiahAnson/AssetManagement"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/card-assetmanagement-dark.svg"><img src="assets/card-assetmanagement-light.svg" width="49%" alt="AssetManagement, it tool: Tracks who holds each piece of equipment, with approvals, custody history and an audit log. Tested in CI against a real database. Built with Next.js, PostgreSQL."></picture></a><a href="https://github.com/IsaiahAnson/DatabaseBuddy"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/card-databasebuddy-dark.svg"><img src="assets/card-databasebuddy-light.svg" width="49%" alt="DatabaseBuddy, it tool: A scheduled workflow that finds IT documents in OneDrive, sorts them with AI and files each one in the right Notion knowledge base. Built with Pipedream, OpenAI, Notion."></picture></a></p>
