@@ -26,16 +26,17 @@ MOD_ICONS = ["repoperformancekit", "rotradarminimap", "compatshield"]  # one per
 
 # Every fixed string in the hero. The data file holds their measured widths, so after changing one, rerun the
 # Windows measuring script; draw() refuses to run on widths measured for other text.
+# No big title: the left column is a short block centred on the tiles, and the gradient line carries the wipe and sheen.
 HERO = {
     "eyebrow": [["GAME MODS", "orange"], ["AI TOOLS", "violet"], ["IT APPS", "teal"]],
-    "title": "Mentalize",
-    "subtitle": "Game mods, AI agent tools and IT apps.",
+    "line": "What I build and ship, with live stats.",
     "lead": "Mods for",
     "pill": "Game mods on Thunderstore",
 }
-TITLE = dict(x=40, y=142, size=72, weight=800, ls=-2)
-LEAD = dict(y=226, size=16)
-PILL = dict(y=262, h=38, isz=28, istep=20, ix0=48, size=13.5)  # icon size, overlap step, first icon x
+EYEBROW_Y = 100
+LINE = dict(x=40, y=140, size=22, weight=700)
+LEAD = dict(y=178, size=16)
+PILL = dict(y=212, h=38, isz=28, istep=20, ix0=48, size=13.5)  # icon size, overlap step, first icon x
 
 SANS = '-apple-system,BlinkMacSystemFont,"Segoe UI","Noto Sans",Helvetica,Arial,sans-serif'
 MONO = 'ui-monospace,SFMono-Regular,"SF Mono",Menlo,Consolas,"Liberation Mono",monospace'
@@ -177,15 +178,14 @@ def cycle_keyframes(name, n):
 def hero(t, st, data):
     S = data["static"]
     W, H = 840, 344
-    tw_, lx, pw = S["title_w"], S["lead_x"], S["pill_w"]
+    lw, lx, pw = S["line_w"], S["lead_x"], S["pill_w"]
     acc = {k: getattr(t, k) for k in ("blue", "teal", "violet", "pink", "orange")}
     g1, g2, g3 = t.glow
     py, ph, isz, istep, ix0 = PILL["y"], PILL["h"], PILL["isz"], PILL["istep"], PILL["ix0"]
     cy = py + ph / 2
     sx = 40 + pw + 12          # where the lines leave the pill
-    TX, TY = TITLE["x"], TITLE["y"]
-    title_attrs = (f'x="{TX}" y="{TY}" font-size="{TITLE["size"]}" font-weight="{TITLE["weight"]}" '
-                   f'letter-spacing="{TITLE["ls"]}"')
+    LX, LY, LS = LINE["x"], LINE["y"], LINE["size"]
+    line_attrs = f'x="{LX}" y="{LY}" font-size="{LS}" font-weight="{LINE["weight"]}"'
 
     defs = [f'<linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="{t.hero[0]}"/>'
             f'<stop offset="1" stop-color="{t.hero[1]}"/></linearGradient>']
@@ -200,11 +200,11 @@ def hero(t, st, data):
              '<filter id="cglow" x="-20%" y="-80%" width="140%" height="260%"><feGaussianBlur stdDeviation="9"/></filter>',
              f'<filter id="dg" filterUnits="userSpaceOnUse" x="{sx - 14:.0f}" y="84" width="{502 - (sx - 14):.0f}" '
              f'height="{cy + 16 - 84:.0f}"><feGaussianBlur stdDeviation="3.2"/></filter>',
-             f'<linearGradient id="tg" gradientUnits="userSpaceOnUse" x1="{TX}" y1="0" x2="{TX + tw_:.0f}" y2="0">'
+             f'<linearGradient id="tg" gradientUnits="userSpaceOnUse" x1="{LX}" y1="0" x2="{LX + lw:.0f}" y2="0">'
              f'<stop offset="0" stop-color="{t.blue}"/><stop offset=".5" stop-color="{t.violet}"/><stop offset="1" stop-color="{t.pink}"/></linearGradient>',
              f'<linearGradient id="sg" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#fff" stop-opacity="0"/>'
              f'<stop offset=".5" stop-color="#fff" stop-opacity="{t.sheen}"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>',
-             f'<clipPath id="tc"><text {title_attrs}>{x(HERO["title"])}</text></clipPath>']
+             f'<clipPath id="tc"><text {line_attrs}>{x(HERO["line"])}</text></clipPath>']
     big = f'x="-60" y="-60" width="{W + 120}" height="{H + 120}"'
     b = [f'<rect x="1" y="1" width="{W - 2}" height="{H - 2}" rx="18" fill="url(#bg)"/>',
          f'<g clip-path="url(#cc)">'
@@ -215,20 +215,21 @@ def hero(t, st, data):
 
     # Eyebrow: the three kinds of project, each in its section's colour.
     spans = f'<tspan fill="{t.muted}"> · </tspan>'.join(f'<tspan fill="{acc[c]}">{x(w)}</tspan>' for w, c in HERO["eyebrow"])
-    b.append(f'<g class="up" {dl(60)}><text x="40" y="58" font-size="11.5" font-weight="600" letter-spacing="2" class="m">{spans}</text></g>')
+    b.append(f'<g class="up" {dl(60)}><text x="40" y="{EYEBROW_Y}" font-size="11.5" font-weight="600" letter-spacing="2" class="m">{spans}</text></g>')
 
-    # Title: a gradient block wipes across and pulls away, then a sheen crosses the letters every few seconds.
+    # The line, in the gradient: a gradient block wipes across and pulls away, then a sheen crosses the letters every
+    # few seconds. The sheen starts left of the text after the skew and ends right of it.
     d0 = 140
-    b.append(f'<g class="hide" style="animation-duration:{d0 + 260}ms"><text {title_attrs} fill="url(#tg)">{x(HERO["title"])}</text></g>')
-    b.append(f'<rect class="wipe fl" style="--w:{tw_:.0f}px;animation-delay:{d0}ms" x="{TX - 4}" y="{TY - 58}" '
-             f'width="{tw_:.0f}" height="72" rx="4" fill="url(#tg)"/>')
-    b.append(f'<g clip-path="url(#tc)"><g transform="skewX(-18)"><rect class="sheen" style="--sx:{tw_ + 330:.0f}px" '
-             f'x="{TX - 120}" y="{TY - 70}" width="96" height="90" fill="url(#sg)"/></g></g>')
-    b.append(f'<g class="up" {dl(520)}>' + T(40, 188, HERO["subtitle"], 20, t.soft, 500) + '</g>')
+    top, hgt = LY - round(LS * .86), round(LS * 1.18)      # ascenders to descenders
+    b.append(f'<g class="hide" style="animation-duration:{d0 + 260}ms"><text {line_attrs} fill="url(#tg)">{x(HERO["line"])}</text></g>')
+    b.append(f'<rect class="wipe fl" style="--w:{lw:.0f}px;animation-delay:{d0}ms" x="{LX - 3}" y="{top}" '
+             f'width="{lw:.0f}" height="{hgt}" rx="3" fill="url(#tg)"/>')
+    b.append(f'<g clip-path="url(#tc)"><g transform="skewX(-18)"><rect class="sheen" style="--sx:{lw + 140:.0f}px" '
+             f'x="{LX - 60}" y="{top - 6}" width="44" height="{hgt + 12}" fill="url(#sg)"/></g></g>')
 
     # "Mods for <game>": the game name keeps cycling, each in its own colour.
     ly = LEAD["y"]
-    b.append(f'<g class="up" {dl(600)}>' + T(40, ly, HERO["lead"], LEAD["size"], t.muted) + '</g>')
+    b.append(f'<g class="up" {dl(520)}>' + T(40, ly, HERO["lead"], LEAD["size"], t.muted) + '</g>')
     slot, t0 = 2600, 700
     for i, (full, _, col) in enumerate(GAMES):
         cls = "gw" if i == 0 else "gw gs"
@@ -351,7 +352,7 @@ def hero(t, st, data):
     still = '.wipe{transform:scaleX(0)}.gs,.flow,.pulse,.ping{opacity:0}'
     split = ", ".join(f"{full} {cnt:,}" for full, cnt in st["games_full"])
     games_txt = ", ".join(g for g, _, _ in GAMES[:-1]) + " and " + GAMES[-1][0]
-    title = (f'{HERO["title"]}: {HERO["subtitle"]} Mods for {games_txt}, on Thunderstore. '
+    title = (f'Game mods, AI tools and IT apps. {HERO["line"]} Mods for {games_txt}, on Thunderstore. '
              f'{st["mods"]} mods, {st["projects"]} projects, {st["downloads"]} mod downloads: {split}.')
     return svg(W, H, title, ''.join(defs), ''.join(b), motion, still)
 

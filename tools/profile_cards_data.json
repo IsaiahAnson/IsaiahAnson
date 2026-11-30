@@ -1,7 +1,7 @@
 {
  "_about": "Made on Windows by gen_cards_data.py (Pillow, Segoe UI) for profile_cards.py, which runs in the daily GitHub job without those. legend_adv / legend_kern are 11 px Segoe UI advances in 1/64 px. static.text is the HERO these widths were measured for.",
  "static": {
-  "title_w": 339.28,
+  "line_w": 407.36,
   "lead_x": 113.41,
   "pill_w": 290.75,
   "text": {
@@ -19,8 +19,7 @@
      "teal"
     ]
    ],
-   "title": "Mentalize",
-   "subtitle": "Game mods, AI agent tools and IT apps.",
+   "line": "What I build and ship, with live stats.",
    "lead": "Mods for",
    "pill": "Game mods on Thunderstore"
   }
