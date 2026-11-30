@@ -1,4 +1,4 @@
-<picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/IsaiahAnson/IsaiahAnson/stats/hero-dark.svg"><img src="https://raw.githubusercontent.com/IsaiahAnson/IsaiahAnson/stats/hero-light.svg" width="100%" alt="Mentalize: Game mods, AI agent tools and IT apps. Mods for R.E.P.O., Grain Rot and Risk of Rain 2, on Thunderstore, with the mod, project and download counts updated daily."></picture>
+<picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/IsaiahAnson/IsaiahAnson/stats/hero-dark.svg"><img src="https://raw.githubusercontent.com/IsaiahAnson/IsaiahAnson/stats/hero-light.svg" width="100%" alt="Game mods, AI tools and IT apps: what I build and ship, with live stats. Mods for R.E.P.O., Grain Rot and Risk of Rain 2, on Thunderstore, with the mod, project and download counts updated daily."></picture>
 
 ## <picture><source media="(prefers-color-scheme: dark)" srcset="assets/icon-tools-dark.svg"><img src="assets/icon-tools-light.svg" width="30" height="30" align="absmiddle" alt=""></picture> IT tools
 
@@ -12,7 +12,7 @@
 
 ## <picture><source media="(prefers-color-scheme: dark)" srcset="assets/icon-mods-dark.svg"><img src="assets/icon-mods-light.svg" width="30" height="30" align="absmiddle" alt=""></picture> Game mods
 
-I make game mods as **Mentalize**. Releases are on Thunderstore: [Grain Rot](https://thunderstore.io/c/grain-rot/p/Mentalize/), [R.E.P.O.](https://thunderstore.io/c/repo/p/Mentalize/) and [Risk of Rain 2](https://thunderstore.io/c/riskofrain2/p/Mentalize/).
+Releases are on Thunderstore: [Grain Rot](https://thunderstore.io/c/grain-rot/p/Mentalize/), [R.E.P.O.](https://thunderstore.io/c/repo/p/Mentalize/) and [Risk of Rain 2](https://thunderstore.io/c/riskofrain2/p/Mentalize/).
 
 <p align="center"><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/IsaiahAnson/IsaiahAnson/stats/mods-dark.svg"><img src="https://raw.githubusercontent.com/IsaiahAnson/IsaiahAnson/stats/mods-light.svg" width="98%" alt="Top 3 mods on Thunderstore by downloads, with counts updated daily."></picture></p>
 
