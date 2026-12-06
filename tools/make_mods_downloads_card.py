@@ -30,7 +30,6 @@ MODS = [
     ("RotDurability", "Mentalize", "RotDurability", "Grain Rot"),
     ("GripandFlip", "Mentalize", "GripAndFlip", "Grain Rot"),
     ("RotScaling", "Mentalize", "RotScaling", "Grain Rot"),
-    ("CompatShield", "Mentalize", "CompatShield", "Risk of Rain 2"),
 ]
 METRICS_URL = "https://thunderstore.io/api/v1/package-metrics/{ns}/{pkg}/"
 
