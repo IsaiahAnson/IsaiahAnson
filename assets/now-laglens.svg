@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 840 85" width="840" height="85">
+  <defs>
+    <clipPath id="graph-clip"><rect x="230" y="12" width="590" height="60" rx="4" /></clipPath>
+    <style>
+      .bg { fill: #0D1117; stroke: #1E293B; stroke-width: 1.5; }
+      .hud { fill: #111827; stroke: #FF9F00; stroke-width: 1.2; }
+      .mono { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-weight: bold; }
+      .sans { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; }
+      .wave { fill: none; stroke: #39FF14; stroke-width: 2; stroke-linecap: round; animation: scroll 4s linear infinite; }
+      .spike { fill: none; stroke: #FF9F00; stroke-width: 2.2; stroke-linecap: round; animation: scroll 4s linear infinite; }
+      .alert { fill: #FF9F00; font-size: 8.5px; animation: flash 1.5s ease-in-out infinite; }
+      @keyframes scroll { 0% { transform: translateX(0px); } 100% { transform: translateX(-200px); } }
+      @keyframes flash { 0%, 100% { opacity: 1; } 50% { opacity: 0.45; } }
+    </style>
+  </defs>
+  <rect class="bg" width="840" height="85" rx="10" />
+  <rect class="hud" x="12" y="12" width="205" height="61" rx="6" />
+  <text class="mono" x="22" y="28" fill="#FF9F00" font-size="9.5">NOW BUILDING // LAGLENS</text>
+  <text class="sans" x="22" y="45" fill="#FFFFFF" font-size="11" font-weight="700">Risk of Rain 2 Profiler</text>
+  <text class="mono" x="22" y="62" fill="#8B949E" font-size="8">DIAGNOSING FRAME DROPS &amp; GC</text>
+
+  <rect x="230" y="12" width="590" height="61" rx="6" fill="#080E14" stroke="#1E293B" stroke-width="1" />
+  <g clip-path="url(#graph-clip)">
+    <path class="wave" d="M 230 45 L 255 46 L 270 44 L 285 45 L 305 45 L 320 46 L 335 44 M 355 45 L 375 46 L 390 45 L 410 44 L 425 45 L 440 46 L 455 44 M 475 45 L 500 46 L 515 44 L 530 45 L 550 45 L 565 46 L 580 44 M 600 45 L 620 46 L 635 45 L 655 44 L 670 45 L 685 46 L 700 44 M 720 45 L 745 46 L 760 44 L 775 45 L 795 45 L 810 46 L 825 44" />
+    <path class="spike" d="M 335 44 L 345 18 L 355 45 M 580 44 L 590 18 L 600 45 M 825 44 L 835 18 L 845 45" />
+  </g>
+  <line x1="575" y1="12" x2="575" y2="73" stroke="#FF9F00" stroke-width="1" stroke-dasharray="2 2" opacity="0.6" />
+  <rect x="582" y="16" width="155" height="17" rx="3" fill="#2B1A04" stroke="#FF9F00" stroke-width="0.8" />
+  <text class="mono alert" x="589" y="28">SPIKE DETECTED: +14.2ms // GC</text>
+</svg>

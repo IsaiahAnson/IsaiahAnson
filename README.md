@@ -1,40 +1,81 @@
-<picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/IsaiahAnson/IsaiahAnson/stats/hero-dark.svg"><img src="https://raw.githubusercontent.com/IsaiahAnson/IsaiahAnson/stats/hero-light.svg" width="100%" alt="Game mods, AI tools and IT apps: what I build and ship, with live stats. Mods for R.E.P.O., Grain Rot and Risk of Rain 2, on Thunderstore, with the mod, project and download counts updated daily."></picture>
+<div align="center">
+  <img src="https://raw.githubusercontent.com/IsaiahAnson/IsaiahAnson/main/assets/dashboard-banner.png" alt="Isaiah Anson // MENTAL_OPS // Bio-Systems Integration Dashboard" width="100%" />
+  <br />
+  <sub>Illustrative dashboard; displayed figures and status are not live.</sub>
+</div>
 
-## <picture><source media="(prefers-color-scheme: dark)" srcset="assets/icon-tools-dark.svg"><img src="assets/icon-tools-light.svg" width="30" height="30" align="absmiddle" alt=""></picture> IT tools
+<br />
 
-<p align="center"><a href="https://github.com/IsaiahAnson/AssetManagement"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/card-assetmanagement-dark.svg"><img src="assets/card-assetmanagement-light.svg" width="49%" alt="AssetManagement, an IT tool: Tracks who holds each piece of equipment, with approvals, custody history and an audit log. Tested in CI against a real database. Built with Next.js, PostgreSQL."></picture></a><a href="https://github.com/IsaiahAnson/DatabaseBuddy"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/card-databasebuddy-dark.svg"><img src="assets/card-databasebuddy-light.svg" width="49%" alt="DatabaseBuddy, an IT tool: A scheduled workflow that finds IT documents in OneDrive, sorts them with AI and files each one in the right Notion knowledge base. Built with Pipedream, OpenAI, Notion."></picture></a></p>
+# Isaiah Anson • Endpoint, Mac & MDM Support (Tier 2/3)
+### 📍 Washington, D.C. Area • Federal IT Specialist Since 2022
+[![LinkedIn](https://img.shields.io/badge/LinkedIn-Connect-0077B5?style=flat&logo=linkedin)](https://linkedin.com/in/isaiah-anson-b6544514b)
+[![Status](https://img.shields.io/badge/Status-Open_to_Tier_2_%2F_Endpoint_Roles-10B981?style=flat-square)](https://linkedin.com/in/isaiah-anson-b6544514b)
 
-## <picture><source media="(prefers-color-scheme: dark)" srcset="assets/icon-agents-dark.svg"><img src="assets/icon-agents-light.svg" width="30" height="30" align="absmiddle" alt=""></picture> AI and developer tools
+I’m an IT support specialist supporting federal users in the D.C. area: first on the **Department of Energy** service desk, then on **Treasury** contracts handling deskside, Mac, and mobile device support.
 
-<p align="center"><a href="https://github.com/IsaiahAnson/AgenticHQ"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/card-agentichq-dark.svg"><img src="assets/card-agentichq-light.svg" width="98%" alt="AgenticHQ, an AI tool: Mission control for AI coding agents: what they run, build and learn, on one localhost page. Works with Claude Code, Codex, Copilot CLI and the Claude API. Needs you: approvals in one queue; Skills deck: one card per skill; Routines: fires and 7-day health; Second Brain: a map of the workspace. Built with Node.js, No build step."></picture></a></p>
+Outside work, I build operational tools for IT, utilities for AI coding agents, and game modifications as **Mentalize** on Thunderstore.
 
-<p align="center"><a href="https://github.com/IsaiahAnson/BehavioralReconstructionKit"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/card-behavioralreconstructionkit-dark.svg"><img src="assets/card-behavioralreconstructionkit-light.svg" width="49%" alt="BehavioralReconstructionKit, a developer tool: Runs the same steps in an original app and your rebuild of it, in a real browser, and shows where the results differ. Built with Playwright, fast-check."></picture></a><a href="https://github.com/IsaiahAnson/SecondNature"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/card-secondnature-dark.svg"><img src="assets/card-secondnature-light.svg" width="49%" alt="SecondNature, a study app: A study app in one HTML file: build chunks of what you learn, recall them on a spaced schedule and turn them into habits. Built with HTML, JavaScript."></picture></a></p>
+---
 
-## <picture><source media="(prefers-color-scheme: dark)" srcset="assets/icon-mods-dark.svg"><img src="assets/icon-mods-light.svg" width="30" height="30" align="absmiddle" alt=""></picture> Game mods
+## 01 // ENDPOINT & MDM SUPPORT
+> **Daily Operations & Enterprise Fleet Management**
 
-Releases are on Thunderstore: [Grain Rot](https://thunderstore.io/c/grain-rot/p/Mentalize/), [R.E.P.O.](https://thunderstore.io/c/repo/p/Mentalize/) and [Risk of Rain 2](https://thunderstore.io/c/riskofrain2/p/Mentalize/).
+| Environment | Technologies & Scope |
+| :--- | :--- |
+| **Apple & Mobile** | macOS, iPhone & iPad in Microsoft Intune, Apple Business Manager (ABM), zero-touch automated enrollment. |
+| **Windows Fleet** | Windows 10/11, SCCM, Group Policy, BitLocker encryption, VDI & thin clients. |
+| **Identity & Microsoft 365** | Entra ID, Active Directory, MFA, Conditional Access, smart-card PIV/CAC sign-in, M365 accounts & licensing. |
 
-<p align="center"><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/IsaiahAnson/IsaiahAnson/stats/mods-dark.svg"><img src="https://raw.githubusercontent.com/IsaiahAnson/IsaiahAnson/stats/mods-light.svg" width="98%" alt="Top 3 mods on Thunderstore by downloads, with counts updated daily."></picture></p>
+---
+
+## 02 // AI & IT TOOLS
+> **Operational Tools & Agentic Infrastructure**
 
 <details open>
-<summary><b>All 9 mods</b> · plus FA‑Remaster for Forged Alliance</summary>
+<summary><b>📂 AssetManagement (Active Workspace)</b></summary>
+<br />
 
-<table>
-<thead><tr><th width="72"></th><th align="left">Mod</th><th align="left">What it does</th><th width="118">Built with</th></tr></thead>
-<tbody>
-<tr><td align="center"><img src="assets/proj-rotvitals.png" width="44" height="44" alt=""></td><td><b><a href="https://github.com/IsaiahAnson/RotVitals">RotVitals</a></b><br><sub>Grain Rot</sub></td><td>Floating health bars above enemies.</td><td align="center"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/chip-ue4ss-dark.svg"><img src="assets/chip-ue4ss-light.svg" width="86" height="22" alt="UE4SS"></picture><br><picture><source media="(prefers-color-scheme: dark)" srcset="assets/chip-lua-dark.svg"><img src="assets/chip-lua-light.svg" width="86" height="22" alt="Lua"></picture></td></tr>
-<tr><td align="center"><img src="assets/proj-rotradarminimap.png" width="44" height="44" alt=""></td><td><b><a href="https://github.com/IsaiahAnson/RotRadarMinimap">RotRadarMinimap</a></b><br><sub>Grain Rot</sub></td><td>A live minimap.</td><td align="center"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/chip-ue4ss-dark.svg"><img src="assets/chip-ue4ss-light.svg" width="86" height="22" alt="UE4SS"></picture><br><picture><source media="(prefers-color-scheme: dark)" srcset="assets/chip-lua-dark.svg"><img src="assets/chip-lua-light.svg" width="86" height="22" alt="Lua"></picture></td></tr>
-<tr><td align="center"><img src="assets/proj-coinbeams.png" width="44" height="44" alt=""></td><td><b><a href="https://github.com/IsaiahAnson/CoinBeams">CoinBeams</a></b><br><sub>Grain Rot</sub></td><td>Loot beams over coins and artifacts.</td><td align="center"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/chip-ue4ss-dark.svg"><img src="assets/chip-ue4ss-light.svg" width="86" height="22" alt="UE4SS"></picture><br><picture><source media="(prefers-color-scheme: dark)" srcset="assets/chip-lua-dark.svg"><img src="assets/chip-lua-light.svg" width="86" height="22" alt="Lua"></picture></td></tr>
-<tr><td align="center"><img src="assets/proj-rotscaling.png" width="44" height="44" alt=""></td><td><b><a href="https://github.com/IsaiahAnson/RotScaling">RotScaling</a></b><br><sub>Grain Rot</sub></td><td>Enemies gain health, damage, speed and crit as the dungeon level rises. Host-only.</td><td align="center"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/chip-ue4ss-dark.svg"><img src="assets/chip-ue4ss-light.svg" width="86" height="22" alt="UE4SS"></picture><br><picture><source media="(prefers-color-scheme: dark)" srcset="assets/chip-lua-dark.svg"><img src="assets/chip-lua-light.svg" width="86" height="22" alt="Lua"></picture></td></tr>
-<tr><td align="center"><img src="assets/proj-rotdurability.png" width="44" height="44" alt=""></td><td><b><a href="https://github.com/IsaiahAnson/RotDurability">RotDurability</a></b><br><sub>Grain Rot</sub></td><td>Shows durability as uses remaining instead of a percentage, plus DPS on the damage row.</td><td align="center"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/chip-ue4ss-dark.svg"><img src="assets/chip-ue4ss-light.svg" width="86" height="22" alt="UE4SS"></picture><br><picture><source media="(prefers-color-scheme: dark)" srcset="assets/chip-lua-dark.svg"><img src="assets/chip-lua-light.svg" width="86" height="22" alt="Lua"></picture></td></tr>
-<tr><td align="center"><img src="assets/proj-gripandflip.png" width="44" height="44" alt=""></td><td><b><a href="https://github.com/IsaiahAnson/GripandFlip">GripandFlip</a></b><br><sub>Grain Rot</sub></td><td>Three-axis rotation for held objects: hold Alt and move the mouse.</td><td align="center"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/chip-ue4ss-dark.svg"><img src="assets/chip-ue4ss-light.svg" width="86" height="22" alt="UE4SS"></picture><br><picture><source media="(prefers-color-scheme: dark)" srcset="assets/chip-lua-dark.svg"><img src="assets/chip-lua-light.svg" width="86" height="22" alt="Lua"></picture></td></tr>
-<tr><td align="center"><img src="assets/proj-repopathfinder.png" width="44" height="44" alt=""></td><td><b><a href="https://github.com/IsaiahAnson/REPOPathfinder">REPOPathfinder</a></b><br><sub>R.E.P.O. · with <a href="https://github.com/KaydenceComalander">Pez</a></sub></td><td>An in-world dot trail to the extraction point or the truck.</td><td align="center"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/chip-bepinex-dark.svg"><img src="assets/chip-bepinex-light.svg" width="86" height="22" alt="BepInEx"></picture><br><picture><source media="(prefers-color-scheme: dark)" srcset="assets/chip-csharp-dark.svg"><img src="assets/chip-csharp-light.svg" width="86" height="22" alt="C#"></picture></td></tr>
-<tr><td align="center"><img src="assets/proj-repoblacklist.png" width="44" height="44" alt=""></td><td><b><a href="https://github.com/IsaiahAnson/REPOBlacklist">REPOBlacklist</a></b><br><sub>R.E.P.O.</sub></td><td>A host-side blacklist for shop items, valuables and enemies, set from an in-game menu.</td><td align="center"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/chip-bepinex-dark.svg"><img src="assets/chip-bepinex-light.svg" width="86" height="22" alt="BepInEx"></picture><br><picture><source media="(prefers-color-scheme: dark)" srcset="assets/chip-csharp-dark.svg"><img src="assets/chip-csharp-light.svg" width="86" height="22" alt="C#"></picture></td></tr>
-<tr><td align="center"><img src="assets/proj-repoperformancekit.png" width="44" height="44" alt=""></td><td><b><a href="https://github.com/IsaiahAnson/REPOPerformanceKit">REPOPerformanceKit</a></b><br><sub>R.E.P.O.</sub></td><td>Config-file toggles for Unity performance settings: log filtering, garbage collection, mipmap streaming, culling distances and an optional FPS overlay.</td><td align="center"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/chip-bepinex-dark.svg"><img src="assets/chip-bepinex-light.svg" width="86" height="22" alt="BepInEx"></picture><br><picture><source media="(prefers-color-scheme: dark)" srcset="assets/chip-csharp-dark.svg"><img src="assets/chip-csharp-light.svg" width="86" height="22" alt="C#"></picture></td></tr>
-<tr><td align="center"><img src="assets/proj-fa-remaster.png" width="44" height="44" alt=""></td><td><b><a href="https://github.com/IsaiahAnson/FA-Remaster">FA‑Remaster</a></b><br><sub>Supreme Commander: Forged Alliance</sub></td><td>Fixes for a 64-bit engine remake: modded games run without crashes or hangs, late games play smoother, and a lag tool shows what slowed a game down.</td><td align="center"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/chip-cpp-dark.svg"><img src="assets/chip-cpp-light.svg" width="86" height="22" alt="C++"></picture><br><picture><source media="(prefers-color-scheme: dark)" srcset="assets/chip-lua-dark.svg"><img src="assets/chip-lua-light.svg" width="86" height="22" alt="Lua"></picture></td></tr>
-</tbody>
-</table>
-
+### [AssetManagement](https://github.com/IsaiahAnson/AssetManagement) — *Next.js + PostgreSQL + CI*
+* **Equipment & Custody Tracking:** Full lifecycle custody tracking for sensitive assets, approvals workflow, chain of custody, and audit logs.
+* Tested against a real database in CI; the application uses demo data and authentication.
 </details>
 
-<p align="center"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/building-dark.svg"><img src="assets/building-light.svg" width="98%" alt="Now building: a Risk of Rain 2 item mod with no name yet. Step 2 of 3: the first item builds (Nov 29); next is an in-game test, solo then multiplayer; then Thunderstore. Built with R2API, BepInEx and C#."></picture></p>
+<details>
+<summary><b>📂 AgenticHQ (Selectable Workspace)</b></summary>
+<br />
+
+### [AgenticHQ](https://github.com/IsaiahAnson/AgenticHQ) — *Node.js*
+* **AI Coding Agent Mission Control:** A local dashboard for running AI coding agents, orchestrating routines, tracking usage, and mapping workspace environments.
+</details>
+
+<details>
+<summary><b>📂 DatabaseBuddy & SecondNature (Selectable Workspace)</b></summary>
+<br />
+
+### [DatabaseBuddy](https://github.com/IsaiahAnson/DatabaseBuddy) — *Pipedream + Notion + OpenAI*
+* Automated workflow scanning OneDrive for IT documentation, AI-classifying contents, and populating structured Notion knowledge bases.
+
+### [SecondNature](https://github.com/IsaiahAnson/SecondNature) — *HTML + JavaScript*
+* A single-file learning app with spaced recall, structured memory chunking, and trait reinforcement.
+</details>
+
+---
+
+## 03 // MENTALIZE GAME MODS
+> **Game Engineering, Memory Patching & Performance Fixes**
+*Releases published on [Thunderstore](https://thunderstore.io).*
+
+| Game | Project | Implementation |
+| :--- | :--- | :--- |
+| **Grain Rot** | **[RotVitals](https://github.com/IsaiahAnson/RotVitals)** • Floating enemy health bars<br>**[RotRadarMinimap](https://github.com/IsaiahAnson/RotRadarMinimap)** • Real-time in-game minimap radar<br>**[CoinBeams](https://github.com/IsaiahAnson/CoinBeams)** • Loot beam indicators<br>**[RotScaling](https://github.com/IsaiahAnson/RotScaling)** • Host-side enemy scaling<br>**[RotDurability](https://github.com/IsaiahAnson/RotDurability)** • Precise item durability & DPS | UE4SS • Lua |
+| **R.E.P.O.** | **[REPOPathfinder](https://github.com/IsaiahAnson/REPOPathfinder)** • In-world extraction guidance trails<br>**[REPOBlacklist](https://github.com/IsaiahAnson/REPOBlacklist)** • Configurable host-side item & enemy blacklists<br>**[REPOPerformanceKit](https://github.com/IsaiahAnson/REPOPerformanceKit)** • Unity performance settings | BepInEx • C# |
+| **Risk of Rain 2** | **[CompatShield](https://github.com/IsaiahAnson/CompatShield)** • In-memory patching to resolve breaking game updates without modifying disk files | BepInEx • C# |
+| **Supreme Commander** | **[FA-Remaster](https://github.com/IsaiahAnson/FA-Remaster)** • Threading, memory & lag diagnostic tools for 64-bit engine modifications | C++ • Lua |
+
+---
+
+<div align="center">
+  <img src="https://raw.githubusercontent.com/IsaiahAnson/IsaiahAnson/main/assets/now-laglens.svg" alt="Now Building: LagLens Frame-Time Diagnostics" width="100%" />
+  <br />
+  <sub>Illustrative animation, not live telemetry.</sub>
+</div>

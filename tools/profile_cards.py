@@ -158,14 +158,20 @@ def legend_w(data, s):
 
 
 def project_count(readme_path):
-    """Projects on the page: one per project icon in the mods table, plus one per featured card."""
+    """Count distinct project repositories linked from the profile."""
     with open(readme_path, encoding="utf-8") as f:
         text = f.read()
-    rows = len(set(re.findall(r'<img src="assets/proj-([a-z0-9-]+)\.png"', text)))
-    cards = len(set(re.findall(r"assets/card-([a-z0-9-]+)-dark\.svg", text)))
-    if not rows or not cards:
-        raise ValueError(f"README count looks wrong: {rows} project rows, {cards} cards")
-    return rows + cards
+    projects = {
+        name.lower()
+        for name in re.findall(
+            r"\]\(https://github\.com/IsaiahAnson/([a-z0-9_.-]+)(?:/[^)]*)?\)",
+            text,
+            flags=re.IGNORECASE,
+        )
+    }
+    if not projects:
+        raise ValueError("README has no project repository links")
+    return len(projects)
 
 
 def cycle_keyframes(name, n):
