@@ -11,8 +11,11 @@ by Python scripts in `tools/`, with real text and links under each panel. Everyt
   uses `build_readme.py` for lettering. It needs fontTools, Pillow and Windows fonts.
 - `tools/build_readme.py`, `tools/build_board.py`: drew the earlier boards. Running `build_board.py` puts the old
   README back.
-- `tools/make_mods_downloads_card.py`, `tools/profile_cards.py`: draw the download cards from Thunderstore.
-- `.github/workflows/downloads-card.yml`: redraws those cards daily and force-pushes them to the `stats` branch.
+- `tools/downloads_panel.py`: draws the README's downloads panel. The daily job and `build_cavern.py` both use it.
+  `build_cavern.py` saves the letter shapes and background it needs in `tools/downloads_panel_data.json`.
+- `tools/make_mods_downloads_card.py`, `tools/profile_cards.py`: the daily job and the older download cards.
+- `.github/workflows/downloads-card.yml`: redraws the panel and cards daily from Thunderstore and force-pushes them
+  to the `stats` branch. The README loads `downloads-panel.svg` from there.
 
 ## Commands
 
@@ -24,16 +27,18 @@ by Python scripts in `tools/`, with real text and links under each panel. Everyt
 
 1. **Public page, public facts only.** No email, phone, home address, machine path, token or private
    detail in the README, alt text, SVGs or scripts. Link only to public repos and pages.
-2. **Figures are facts on a snapshot date.** Counts on the panels (mods, downloads) are typed into
-   `build_cavern.py` with the date in `AS_OF`. A changed figure needs the date updated, and the alt text and
-   the text under the panel have to match. The tools dashboard stays labelled as demo data.
+2. **Figures are live or rounded down.** The downloads panel is live and carries its own date. Counts typed
+   into `build_cavern.py` are a snapshot from the date in `AS_OF`, and the README and the mods panel only show
+   them rounded down ("4.4K+"), so they stay true as downloads grow. Don't put an exact count in README text.
+   The tools dashboard stays labelled as demo data.
 3. **The text lives in the alt text and under each panel.** Text inside an image can't be selected. Every image
    keeps an alt that says what the image says. A redraw that changes words in an SVG changes the alt and the
    text under the panel too.
 4. **Rows stay on one line.** The three link buttons at the bottom of `README.md` stay on one line with no
    spaces between them, or the row breaks apart.
-5. **The card job writes nothing on failure.** `make_mods_downloads_card.py` uses the standard library only,
-   and exits with an error when a count cannot be read, so the last good cards stay. Don't add a fallback
+5. **The card job writes nothing on failure.** `make_mods_downloads_card.py` and the modules it imports use the
+   standard library only, and exit with an error when a count cannot be read or an image cannot be drawn, so the
+   last good images stay. Don't add a fallback
    value, a partial write or a pip install to that path.
 6. **Measured hero text.** `profile_cards_data.json` holds widths measured for the strings in `HERO`.
    `draw()` refuses to run when they don't match; don't remove that check. A HERO text change needs a new

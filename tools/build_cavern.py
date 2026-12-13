@@ -9,13 +9,15 @@ here is 16px on the page. Anything a reader may want to copy, search or click is
 because text inside an image can't be selected. The art in tools/cavern_art is embedded, since a README image can't load
 other files.
 
-Download counts come from Thunderstore's package-metrics API on the date in AS_OF. They are typed in below, so update
-them when you redraw.
+The Thunderstore panel is live: the README loads it from the stats branch, where the daily job redraws it through
+downloads_panel.py. The counts typed in below are a snapshot from the date in AS_OF. The README only shows them rounded
+down ("4.4K+"), so they stay true as downloads grow; update them when you redraw.
 """
 import argparse
 import base64
 import html
 import io
+import json
 import math
 import os
 import random
@@ -24,6 +26,7 @@ import re
 from PIL import Image, ImageDraw
 
 import build_readme as kit
+import downloads_panel
 from build_readme import T, P, tw, wrap
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -64,6 +67,15 @@ TOOLS = [
     ("SecondNature", "HTML · JavaScript", "A single-file learning app with spaced recall, structured memory chunking and trait reinforcement."),
 ]
 TOTAL = sum(m[4] for m in GRAIN + REPO)
+LIVE = "https://raw.githubusercontent.com/IsaiahAnson/IsaiahAnson/stats/downloads-panel.svg"  # redrawn daily by downloads-card.yml
+ASCII = "".join(map(chr, range(32, 127)))
+
+
+def plus(n):
+    """A count rounded down, so it stays true as downloads grow: 23K+, 4.4K+, 790+."""
+    return f"{n // 1000}K+" if n >= 10000 else f"{n // 100 / 10:g}K+" if n >= 1000 else f"{n // 10 * 10}+"
+
+
 STACK = [
     ("Endpoint & MDM", CYAN, ["Intune", "SCCM", "macOS", "iPad"]),
     ("AI & Automation", GREEN, ["Python", "Next.js", "Node.js", "PostgreSQL"]),
@@ -519,91 +531,27 @@ def journal():
 
 
 # ------------------------------------------------------------------ downloads
-SHORT = {"REPOPerformanceKit": ("Performance", "Kit"), "REPOPathfinder": ("REPO", "Pathfinder"), "RotRadarMinimap": ("Rot Radar", "Minimap"), "CoinBeams": ("Coin", "Beams"),
-         "RotVitals": ("Rot", "Vitals"), "REPOBlacklist": ("REPO", "Blacklist"), "RotDurability": ("Rot", "Durability"), "GripandFlip": ("Grip and", "Flip"), "RotScaling": ("Rot", "Scaling")}
-
-
 def downloads():
-    h = 640
-    mods = sorted(GRAIN + REPO, key=lambda m: -m[4])
-    b = [plate(28, 24, "THUNDERSTORE", "Downloads")]
-    # the counter: glass drums with a lit digit on each
-    digits = f"{TOTAL:,}"
-    cw, dh, gap = 66, 96, 9
-    total_w = sum(cw if c.isdigit() else 22 for c in digits) + gap * (len(digits) - 1)
-    x, y = 40, 96
-    b.append(f'<rect x="{x - 12}" y="{y - 12}" width="{total_w + 24}" height="{dh + 24}" rx="18" fill="#03090d" stroke="url(#goldh)" stroke-width="3" filter="url(#sh)"/>')
-    for i, c in enumerate(digits):
-        if not c.isdigit():
-            b.append(f'<path d="M{x + 9} {y + dh - 20}h7l-5 15h-5z" fill="#8ff5ff" filter="url(#blur2)"/>')
-            x += 22 + gap
-            continue
-        v = int(c)
-        b.append(f'<clipPath id="o{i}"><rect x="{x}" y="{y}" width="{cw}" height="{dh}" rx="9"/></clipPath><g clip-path="url(#o{i})"><rect x="{x}" y="{y}" width="{cw}" height="{dh}" fill="url(#drum)"/>'
-                 f'<ellipse cx="{x + cw / 2}" cy="{y + dh / 2}" rx="46" ry="42" fill="url(#hC)"/><g class="roll" style="--r:{v * dh}px;animation-duration:{1.6 + i * .28:.2f}s">')
-        for k in range(-1, v + 1):
-            p, pw = P(0, 0, str((v - k) % 10) if k >= 0 else str((v + 1) % 10), 78, "url(#digit)", 700, wd=90)
-            b.append(f'<g transform="translate({x + cw / 2 - pw / 2:.1f} {y + dh / 2 + 28 - k * dh})">{p}</g>')
-        b.append(f'</g><rect x="{x}" y="{y}" width="{cw}" height="{dh}" fill="url(#drumshade)"/><path d="M{x} {y + dh / 2}H{x + cw}" stroke="#000" stroke-opacity=".28"/></g>'
-                 f'<rect x="{x + .7}" y="{y + .7}" width="{cw - 1.4}" height="{dh - 1.4}" rx="8.4" fill="none" stroke="#7fdfee" stroke-opacity=".5" stroke-width="1.3"/>')
-        x += cw + gap
-    ix = x + 26
-    b.append(T(ix, 130, "downloads", 30, INK, 700, ls=.3) + T(ix, 157, "across 9 published mods", 18.5, SOFT, 500)
-             + T(ix, 181, f"as of {AS_OF}", 16.5, MUTED, 500))
-    # the road to 50K
-    goal = 50000
-    bx, by, bw = 40, 232, W - 80
-    f = TOTAL / goal
-    b.append(f'<rect x="{bx}" y="{by}" width="{bw}" height="22" rx="11" fill="#03090d" stroke="#6fb3c2" stroke-opacity=".8" stroke-width="1.4"/>'
-             f'<clipPath id="road"><rect x="{bx + 3}" y="{by + 3}" width="{bw - 6}" height="16" rx="8"/></clipPath><g clip-path="url(#road)"><rect class="fillx" x="{bx + 3}" y="{by + 3}" width="{(bw - 6) * f:.1f}" height="16" fill="url(#road_g)"/>'
-             f'<path d="M{bx + 8} {by + 7}H{bx + (bw - 6) * f:.0f}" stroke="#fff" stroke-opacity=".5" stroke-width="2" stroke-linecap="round"/></g>'
-             f'<g class="breathe"><circle cx="{bx + 3 + (bw - 6) * f:.1f}" cy="{by + 11}" r="24" fill="url(#hF)"/></g><circle cx="{bx + 3 + (bw - 6) * f:.1f}" cy="{by + 11}" r="6" fill="#fff4d2"/>')
-    b.append(T(bx + 2, by + 46, f"{f * 100:.0f}% of the way to the next milestone", 17, SOFT, 600) + T(bx + bw - 2, by + 46, "50,000", 18, AMBER, 700, "end"))
-    # spore vials, one per mod, all on the same scale
-    top, full, scale = 340, 176, 24000
-    pitch, vw = (W - 64) / 9, 50
-    base = top + full
-    for v in (10000, 20000):
-        yy = base - full * v / scale
-        b.append(f'<path d="M34 {yy:.1f}H{W - 26}" stroke="#9fe9f5" stroke-opacity=".2" stroke-dasharray="3 6"/>' + T(W - 28, yy - 6, f"{v // 1000}K", 15, MUTED, 600, "end"))
-    rack = lambda yy: (f'<rect x="26" y="{yy}" width="{W - 52}" height="11" rx="5.5" fill="url(#gold)"/><path d="M32 {yy + 2.5}H{W - 32}" stroke="#fff6d8" stroke-opacity=".7"/>')
-    b.append(f'<g opacity=".5">{rack(top + 62)}</g>')
-    for i, m in enumerate(mods):
-        name, file, _, _, n = m
-        cx = 32 + pitch * (i + .5)
-        x = cx - vw / 2
-        gr = m in GRAIN
-        acc, gid, hk = (AMBER, "liqA", "A") if not gr else (MINT, "liqT", "T")
-        tube = f"M{x} {top}V{base - 14}Q{x} {base} {x + 14} {base}H{x + vw - 14}Q{x + vw} {base} {x + vw} {base - 14}V{top}Z"
-        lh = full * n / scale
-        sy = base - lh
-        b.append(f'<ellipse cx="{cx:.1f}" cy="{base - lh / 2:.1f}" rx="62" ry="{lh / 2 + 34:.1f}" fill="url(#h{hk})" opacity=".85"/>'
-                 f'<clipPath id="t{i}"><path d="{tube}"/></clipPath><path d="{tube}" fill="#04121a" fill-opacity=".72"/>'
-                 f'<g clip-path="url(#t{i})"><g class="fill"><rect x="{x}" y="{sy:.1f}" width="{vw}" height="{lh:.1f}" fill="url(#{gid})"/>'
-                 f'<ellipse cx="{cx:.1f}" cy="{sy:.1f}" rx="{vw / 2}" ry="{min(5, lh / 2):.1f}" fill="#fffbe8" opacity=".75"/></g>')
-        r = random.Random(i + 5)
-        for _ in range(min(6, int(lh // 14))):
-            bx_, rr = r.uniform(x + 10, x + vw - 10), r.uniform(1.6, 3.6)
-            yy = r.uniform(sy + lh * .55, base - 8)
-            b.append(f'<circle class="bub" style="--up:{sy - yy + 6:.0f}px;animation-delay:-{r.uniform(0, 5):.1f}s;animation-duration:{r.uniform(3.6, 6):.1f}s" cx="{bx_:.1f}" cy="{yy:.1f}" r="{rr:.1f}" fill="#fff" fill-opacity=".8"/>')
-            b.append(f'<circle cx="{r.uniform(x + 10, x + vw - 10):.1f}" cy="{r.uniform(sy + 8, base - 8):.1f}" r="{rr * .7:.1f}" fill="#fff" opacity=".35"/>')
-        b.append(f'</g><path d="{tube}" fill="url(#tube)"/><path d="{tube}" fill="none" stroke="#c9f6ff" stroke-opacity=".75" stroke-width="1.6"/>'
-                 f'<path d="M{x + 8} {top + 12}V{base - 22}" stroke="#fff" stroke-opacity=".5" stroke-width="3" stroke-linecap="round"/>'
-                 f'<rect x="{x - 5}" y="{top - 8}" width="{vw + 10}" height="11" rx="5.5" fill="#12333f" stroke="#c9f6ff" stroke-opacity=".75" stroke-width="1.4"/>')
-        b.append(T(cx, top - 18, f"{n:,}", 18.5, "#fff3d6" if not gr else "#dcfff4", 700, "middle"))
-        b.append(icon(file, cx - 22, base + 22, 44, 9, acc, .9))
-        for k, t in enumerate(SHORT[name]):
-            b.append(T(cx, base + 85 + k * 17, t, 15, SOFT, 600, "middle"))
-    b.append(rack(base + 4))
-    ky = 44
-    for t, acc in (("R.E.P.O.", AMBER), ("Grain Rot", MINT)):
-        b.append(f'<circle cx="{(W - 222) if acc == AMBER else (W - 122)}" cy="{ky + 3}" r="7" fill="{acc}" filter="url(#blur2)"/>' + T((W - 208) if acc == AMBER else (W - 108), ky + 9, t, 17, SOFT, 600))
+    """The live panel. This saves what the daily job can't make without Windows fonts; downloads_panel.py does the drawing."""
     defs = (linear("drumshade", [(0, "#000", .78), (.26, "#000", .05), (.5, "#fff", .05), (.74, "#000", .05), (1, "#000", .78)])
             + linear("liqA", [(0, "#ffe08a"), (.35, "#ffae2e"), (1, "#c2540c")]) + linear("liqT", [(0, "#b9ffe9"), (.35, "#25e6bb"), (1, "#0b7d78")])
             + linear("road_g", [(0, "#14b8a6"), (.55, "#35ffc8"), (1, "#ffd36b")], 1, 0))
-    alt = (f"Thunderstore downloads: {TOTAL:,} across 9 published mods as of {AS_OF}, {f * 100:.0f}% of the way to 50,000. "
-           + ", ".join(f"{m[0]} {m[4]:,}" for m in mods) + ".")
-    return panel(W, h, "".join(b), alt, 51, (("T", .15, .1, .5), ("A", .12, .8, .42), ("C", .8, .7, .5)), None, 9, defs, quiet=[(28, 20, 760, 300), (28, 300, 832, 340), (28, 530, 832, 640)]), alt
+    shell = panel(W, downloads_panel.H, plate(28, 24, "THUNDERSTORE", "Downloads") + "@@BODY@@", "@@ALT@@", 51,
+                  (("T", .15, .1, .5), ("A", .12, .8, .42), ("C", .8, .7, .5)), None, 9, defs,
+                  quiet=[(28, 20, 760, 300), (28, 300, 832, 340), (28, 530, 832, 640)]).replace("</defs><style>", "@@GLYPHS@@</defs><style>", 1)
+    faces = {}
+    for key, w, wd, chars in (("500", 500, 84, ASCII), ("600", 600, 84, ASCII), ("700", 700, 84, ASCII), ("digit", 700, 90, "0123456789")):
+        F = kit.face("s", w, wd)
+        faces[key] = {"upm": F["upm"], "glyphs": {c: kit.glyph(F, c)[1] for c in chars}}
+    with open(downloads_panel.DATA_FILE, "w", encoding="utf-8", newline="\n") as f:
+        json.dump({"_about": "Made on Windows by build_cavern.py (Bahnschrift outlines, background, title plate) for downloads_panel.py, "
+                             "which runs in the daily GitHub job without fonts.", "shell": shell, "faces": faces}, f, indent=0, ensure_ascii=False)
+        f.write("\n")
+    mods = [(m, "Grain Rot") for m in GRAIN] + [(m, "R.E.P.O.") for m in REPO]
+    alt = (f"Thunderstore downloads, redrawn daily from the live counts: the total, a bar toward the next milestone and one tube per mod. "
+           f"As of {AS_OF}: {plus(TOTAL)} across {len(mods)} published mods. "
+           + ", ".join(f"{m[0]} {plus(m[4])}" for m, _ in sorted(mods, key=lambda c: -c[0][4])) + ".")
+    return downloads_panel.draw([(m[0], game, m[4]) for m, game in mods], AS_OF), alt
 
 
 # ------------------------------------------------------------------ now building
@@ -679,11 +627,11 @@ def readme(alts):
     cells = [(m, "Grain Rot") for m in GRAIN] + [(m, "R.E.P.O.") for m in REPO] + [(FA, "Supreme Commander")]
     # icons float inside the text cell: in a column of their own, GitHub's max-width rule shrinks them to nothing on a phone
     for (n, file, _, d, dl), game in sorted(cells, key=lambda c: -(c[0][4] or 0)):
-        tail = f"<b>{dl:,}</b><br />downloads" if dl else "GitHub<br />only"
+        tail = f"<b>{plus(dl)}</b><br />downloads" if dl else "GitHub<br />only"
         L.append(f'<tr><td width="730"><a href="{GH}{n}"><img src="assets/{file}" width="48" align="left" alt="{n} icon" /></a>'
                  f'<a href="{GH}{n}"><b>{n}</b></a> · {game}<br />{d}</td><td width="116" align="right">{tail}</td></tr>')
-    L += ["</table>", "", f'<p align="center"><a href="{TS_GR}">{img("downloads")}</a></p>', "",
-          f'<p align="center"><b>{TOTAL:,} downloads</b> across 9 mods as of {AS_OF} · Thunderstore: <a href="{TS_GR}">Grain Rot mods</a> · <a href="{TS_REPO}">R.E.P.O. mods</a></p>', "",
+    L += ["</table>", "", f'<p align="center"><a href="{TS_GR}"><img src="{LIVE}" width="100%" alt="{html.escape(alts["downloads"])}" /></a></p>', "",
+          f'<p align="center"><b>{plus(TOTAL)} downloads</b> across {len(GRAIN + REPO)} mods · Live counts on Thunderstore: <a href="{TS_GR}">Grain Rot mods</a> · <a href="{TS_REPO}">R.E.P.O. mods</a></p>', "",
           f'<p align="center">{img("wildborn")}</p>', "", "<table>", "<tr>",
           f'<td width="846"><img src="{REL}icon-wildborn.png" width="64" align="left" alt="Wildborn icon" />'
           '<b>Now building: Wildborn</b> · Risk of Rain 2 survivor mod · not released yet<br />'
@@ -723,6 +671,8 @@ def main():
             "btn-linkedin": button("LinkedIn", "Connect with me", CYAN, B_IN), "btn-thunderstore": button("Thunderstore", "Get the mods", AMBER, B_TS),
             "btn-github": button("GitHub", "All repositories", VIOLET, B_GH)}
     for n, (s, _) in made.items():
+        if n == "downloads":  # lives on the stats branch
+            continue
         with open(os.path.join(OUT, n + ".svg"), "w", encoding="utf-8", newline="\n") as f:
             f.write(s)
         print(f"{n:18} {len(s) // 1024:4} KB")
@@ -744,7 +694,8 @@ def main():
             mime = {"svg": "svg+xml", "png": "png"}[p.rsplit(".", 1)[1]]
             with open(p, "rb") as f:
                 return f'src="data:image/{mime};base64,{base64.b64encode(f.read()).decode()}"'
-        page = re.sub(r'src="(assets/[^"]+)"', inline, md)
+        live = "data:image/svg+xml;base64," + base64.b64encode(made["downloads"][0].encode()).decode()
+        page = re.sub(r'src="(assets/[^"]+)"', inline, md.replace(LIVE, live))
         with open(a.preview, "w", encoding="utf-8", newline="\n") as f:
             f.write('<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Profile README draft</title>'
                     f"<style>{PREVIEW_CSS}</style><main>{page}</main></html>\n")
