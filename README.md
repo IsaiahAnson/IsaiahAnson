@@ -1,45 +1,65 @@
-<!-- One board, cut into SVG slices in assets/hud and drawn by tools/build_board.py. Keep each row on one line
-     with no spaces between its images. The text lives in each image's alt and in the block at the bottom. -->
+<!-- Panels are drawn by tools/build_cavern.py into assets/cavern. Everything worth reading is real text too: text inside an image can't be selected. -->
+<p align="center"><img src="assets/cavern/header.svg" width="100%" alt="Isaiah Anson. Endpoint, Mac &amp; MDM Support, Tier 2/3. Federal IT since 2022 (DOE, Treasury). Open to Tier 2 &amp; endpoint roles. The name is set in glowing glass letters above bioluminescent mushrooms and a lotus." /></p>
+
 <p align="center">
-<img src="assets/hud/header.svg" width="100%" align="top" alt="Isaiah Anson. MENTAL_OPS, bio-systems integration. Endpoint, Mac and MDM support, Tier 2/3. Active: open to Tier 2 and endpoint roles. Washington, D.C. area, federal IT support since 2022 (DOE, Treasury). GitHub telemetry for @IsaiahAnson, snapshot 2026-12-10: 19 public repositories, 2,717 contributions in the last year, CI passing on AssetManagement and DatabaseBuddy, achievements Pull Shark, Pair Extraordinaire, YOLO and Quickdraw." />
-<a href="https://linkedin.com/in/isaiah-anson-b6544514b"><img src="assets/hud/mod-endpoint.svg" width="33.333%" align="top" alt="01 // Endpoint and MDM support: macOS, iPad, Intune, Entra ID, BitLocker. Apple Business Manager zero-touch enrollment into Intune with Entra ID sign-in. The full list is in the plain-text version below." /></a><a href="https://github.com/IsaiahAnson/AssetManagement"><img src="assets/hud/mod-tools.svg" width="33.333%" align="top" alt="02 // AI and IT tools. AssetManagement, an IT asset custody dashboard: custody inventory, approvals workflow and audit log, built with Next.js and PostgreSQL and tested against a real database in CI. Also AgenticHQ, DatabaseBuddy and SecondNature, listed in the plain-text version below." /></a><a href="https://thunderstore.io"><img src="assets/hud/mod-mods.svg" width="33.333%" align="top" alt="03 // Mentalize game mods. Thunderstore releases: over 46,000 downloads across 9 mods as of December 2026. Grain Rot: RotVitals, RotRadarMinimap, CoinBeams, RotScaling, RotDurability. R.E.P.O.: REPOPathfinder, REPOBlacklist, REPOPerformanceKit. Risk of Rain 2: CompatShield, in-memory patching. Supreme Commander: FA-Remaster." /></a>
-<img src="assets/hud/profiler.svg" width="100%" align="top" alt="Now building: LagLens, a Risk of Rain 2 profiler for frame-time diagnostics, diagnosing frame drops and garbage-collection spikes. Illustrative animation, not live telemetry." />
-<a href="https://linkedin.com/in/isaiah-anson-b6544514b"><img src="assets/hud/btn-linkedin.svg" width="34.166%" align="top" alt="LINKEDIN: CONNECT" /></a><a href="https://thunderstore.io"><img src="assets/hud/btn-thunderstore.svg" width="31.666%" align="top" alt="THUNDERSTORE: MOD RELEASES" /></a><a href="https://github.com/IsaiahAnson?tab=repositories"><img src="assets/hud/btn-repos.svg" width="34.166%" align="top" alt="GITHUB: ALL REPOSITORIES" /></a>
+<b>Isaiah Anson</b> · Endpoint, Mac &amp; MDM Support, Tier 2/3<br />
+Washington, D.C. area · Federal IT since 2022 (DOE, Treasury)<br />
+<b>Open to Tier 2 and endpoint roles</b> · <a href="https://linkedin.com/in/isaiah-anson-b6544514b">LinkedIn</a>
 </p>
 
-<details>
-<summary>Plain-text version</summary>
+<p align="center"><img src="assets/cavern/core-stack.svg" width="100%" alt="Core stack. Endpoint &amp; MDM: Intune, SCCM, macOS, iPad. AI &amp; Automation: Python, Next.js, Node.js, PostgreSQL. Security &amp; Ops: Entra ID, BitLocker, MFA, PIV/CAC. Game modding: C#, Lua, Unity, BepInEx." /></p>
 
-**Isaiah Anson** · Endpoint, Mac & MDM Support (Tier 2/3) · Washington, D.C. area · federal IT specialist since 2022 · open to Tier 2 and endpoint roles · [LinkedIn](https://linkedin.com/in/isaiah-anson-b6544514b)
+<table>
+<tr><td width="200"><b>Endpoint &amp; MDM</b></td><td width="646"><code>Intune</code> <code>SCCM</code> <code>macOS</code> <code>iPad</code></td></tr>
+<tr><td width="200"><b>AI &amp; Automation</b></td><td width="646"><code>Python</code> <code>Next.js</code> <code>Node.js</code> <code>PostgreSQL</code></td></tr>
+<tr><td width="200"><b>Security &amp; Ops</b></td><td width="646"><code>Entra ID</code> <code>BitLocker</code> <code>MFA</code> <code>PIV/CAC</code></td></tr>
+<tr><td width="200"><b>Game modding</b></td><td width="646"><code>C#</code> <code>Lua</code> <code>Unity</code> <code>BepInEx</code></td></tr>
+</table>
 
-GitHub snapshot 2026-12-10: 19 public repositories · 2,717 contributions in the last year · CI passing on AssetManagement and DatabaseBuddy · achievements: Pull Shark, Pair Extraordinaire, YOLO, Quickdraw
+<p align="center"><img src="assets/cavern/endpoint.svg" width="100%" alt="01 // Endpoint and MDM support. macOS, iPad, Intune, Entra ID and BitLocker feed one zero-touch enrollment line." /></p>
 
-**01 // Endpoint & MDM support**
+<table>
+<tr><td width="200"><b>Apple &amp; mobile</b></td><td width="646">macOS · iPhone and iPad in Microsoft Intune · Apple Business Manager · Zero-touch automated enrollment</td></tr>
+<tr><td width="200"><b>Windows fleet</b></td><td width="646">Windows 10 and 11 · SCCM and Group Policy · BitLocker encryption · VDI and thin clients</td></tr>
+<tr><td width="200"><b>Identity &amp; Microsoft 365</b></td><td width="646">Entra ID and Active Directory · MFA and Conditional Access · Smart-card PIV/CAC sign-in · M365 accounts and licensing</td></tr>
+</table>
 
-- Apple & mobile: macOS, iPhone & iPad in Microsoft Intune, Apple Business Manager (ABM), zero-touch automated enrollment
-- Windows fleet: Windows 10/11, SCCM, Group Policy, BitLocker encryption, VDI & thin clients
-- Identity & Microsoft 365: Entra ID, Active Directory, MFA, Conditional Access, smart-card PIV/CAC sign-in, M365 accounts & licensing
+<p align="center"><img src="assets/cavern/tools.svg" width="100%" alt="02 // AI and IT tools: AssetManagement, AgenticHQ, DatabaseBuddy and SecondNature. The open tab shows AssetManagement, an IT asset custody dashboard with inventory, approval workflow and audit log, built with Next.js and PostgreSQL. Illustration with demo data." /></p>
 
-**02 // AI & IT tools**
+<table>
+<tr><td width="846"><a href="https://github.com/IsaiahAnson/AssetManagement"><img src="assets/cavern/logo-assetmanagement.svg" width="64" align="left" alt="AssetManagement logo" /></a><a href="https://github.com/IsaiahAnson/AssetManagement"><b>AssetManagement</b></a> · Next.js · PostgreSQL · CI<br />Custody tracking for sensitive equipment: approvals, chain of custody and audit logs. Tested against a real database in CI; runs on demo data.</td></tr>
+<tr><td width="846"><a href="https://github.com/IsaiahAnson/AgenticHQ"><img src="assets/cavern/logo-agentichq.svg" width="64" align="left" alt="AgenticHQ logo" /></a><a href="https://github.com/IsaiahAnson/AgenticHQ"><b>AgenticHQ</b></a> · Node.js<br />A local dashboard for running AI coding agents, orchestrating routines, tracking usage and mapping workspaces.</td></tr>
+<tr><td width="846"><a href="https://github.com/IsaiahAnson/DatabaseBuddy"><img src="assets/cavern/logo-databasebuddy.svg" width="64" align="left" alt="DatabaseBuddy logo" /></a><a href="https://github.com/IsaiahAnson/DatabaseBuddy"><b>DatabaseBuddy</b></a> · Pipedream · Notion · OpenAI<br />Scans OneDrive for IT documentation, classifies it with AI and fills structured Notion knowledge bases.</td></tr>
+<tr><td width="846"><a href="https://github.com/IsaiahAnson/SecondNature"><img src="assets/cavern/logo-secondnature.svg" width="64" align="left" alt="SecondNature logo" /></a><a href="https://github.com/IsaiahAnson/SecondNature"><b>SecondNature</b></a> · HTML · JavaScript<br />A single-file learning app with spaced recall, structured memory chunking and trait reinforcement.</td></tr>
+</table>
 
-- [AssetManagement](https://github.com/IsaiahAnson/AssetManagement) (Next.js + PostgreSQL + CI): Custody tracking for sensitive equipment: approvals workflow, chain of custody and audit logs. Tested against a real database in CI; runs on demo data.
-- [AgenticHQ](https://github.com/IsaiahAnson/AgenticHQ) (Node.js): A local dashboard for running AI coding agents, orchestrating routines, tracking usage and mapping workspaces.
-- [DatabaseBuddy](https://github.com/IsaiahAnson/DatabaseBuddy) (Pipedream + Notion + OpenAI): Scans OneDrive for IT documentation, classifies it with AI and fills structured Notion knowledge bases.
-- [SecondNature](https://github.com/IsaiahAnson/SecondNature) (HTML + JavaScript): A single-file learning app with spaced recall, structured memory chunking and trait reinforcement.
+<p align="center"><img src="assets/cavern/mods.svg" width="100%" alt="03 // Mentalize game mods, as a field journal. Grain Rot: RotRadarMinimap, CoinBeams, RotVitals, RotDurability, GripandFlip, RotScaling. R.E.P.O.: REPOPerformanceKit, REPOPathfinder, REPOBlacklist. Supreme Commander: FA-Remaster. A note reads: 9 mods released, 47K+ downloads." /></p>
 
-**03 // Mentalize game mods** (released on [Thunderstore](https://thunderstore.io); over 46,000 downloads across 9 mods as of December 2026)
+<table>
+<tr><td width="730"><a href="https://github.com/IsaiahAnson/REPOPerformanceKit"><img src="assets/proj-repoperformancekit.png" width="48" align="left" alt="REPOPerformanceKit icon" /></a><a href="https://github.com/IsaiahAnson/REPOPerformanceKit"><b>REPOPerformanceKit</b></a> · R.E.P.O.<br />Unity performance switches in one config file</td><td width="116" align="right"><b>23,709</b><br />downloads</td></tr>
+<tr><td width="730"><a href="https://github.com/IsaiahAnson/REPOPathfinder"><img src="assets/proj-repopathfinder.png" width="48" align="left" alt="REPOPathfinder icon" /></a><a href="https://github.com/IsaiahAnson/REPOPathfinder"><b>REPOPathfinder</b></a> · R.E.P.O.<br />In-world dot trail to extraction or the truck</td><td width="116" align="right"><b>6,935</b><br />downloads</td></tr>
+<tr><td width="730"><a href="https://github.com/IsaiahAnson/RotRadarMinimap"><img src="assets/proj-rotradarminimap.png" width="48" align="left" alt="RotRadarMinimap icon" /></a><a href="https://github.com/IsaiahAnson/RotRadarMinimap"><b>RotRadarMinimap</b></a> · Grain Rot<br />Real-time in-game minimap radar</td><td width="116" align="right"><b>4,422</b><br />downloads</td></tr>
+<tr><td width="730"><a href="https://github.com/IsaiahAnson/CoinBeams"><img src="assets/proj-coinbeams.png" width="48" align="left" alt="CoinBeams icon" /></a><a href="https://github.com/IsaiahAnson/CoinBeams"><b>CoinBeams</b></a> · Grain Rot<br />Loot beams over coins and artifacts</td><td width="116" align="right"><b>3,517</b><br />downloads</td></tr>
+<tr><td width="730"><a href="https://github.com/IsaiahAnson/RotVitals"><img src="assets/proj-rotvitals.png" width="48" align="left" alt="RotVitals icon" /></a><a href="https://github.com/IsaiahAnson/RotVitals"><b>RotVitals</b></a> · Grain Rot<br />Floating enemy health bars</td><td width="116" align="right"><b>2,583</b><br />downloads</td></tr>
+<tr><td width="730"><a href="https://github.com/IsaiahAnson/REPOBlacklist"><img src="assets/proj-repoblacklist.png" width="48" align="left" alt="REPOBlacklist icon" /></a><a href="https://github.com/IsaiahAnson/REPOBlacklist"><b>REPOBlacklist</b></a> · R.E.P.O.<br />Host-side item, valuable and enemy blacklist</td><td width="116" align="right"><b>2,380</b><br />downloads</td></tr>
+<tr><td width="730"><a href="https://github.com/IsaiahAnson/RotDurability"><img src="assets/proj-rotdurability.png" width="48" align="left" alt="RotDurability icon" /></a><a href="https://github.com/IsaiahAnson/RotDurability"><b>RotDurability</b></a> · Grain Rot<br />Item durability as uses left, plus DPS</td><td width="116" align="right"><b>1,366</b><br />downloads</td></tr>
+<tr><td width="730"><a href="https://github.com/IsaiahAnson/GripandFlip"><img src="assets/proj-gripandflip.png" width="48" align="left" alt="GripandFlip icon" /></a><a href="https://github.com/IsaiahAnson/GripandFlip"><b>GripandFlip</b></a> · Grain Rot<br />3-axis rotation for held objects</td><td width="116" align="right"><b>1,315</b><br />downloads</td></tr>
+<tr><td width="730"><a href="https://github.com/IsaiahAnson/RotScaling"><img src="assets/proj-rotscaling.png" width="48" align="left" alt="RotScaling icon" /></a><a href="https://github.com/IsaiahAnson/RotScaling"><b>RotScaling</b></a> · Grain Rot<br />Host-side enemy scaling by dungeon level</td><td width="116" align="right"><b>797</b><br />downloads</td></tr>
+<tr><td width="730"><a href="https://github.com/IsaiahAnson/FA-Remaster"><img src="assets/proj-fa-remaster.png" width="48" align="left" alt="FA-Remaster icon" /></a><a href="https://github.com/IsaiahAnson/FA-Remaster"><b>FA-Remaster</b></a> · Supreme Commander<br />Fork with fixes for modded games and a Lag Watch tool</td><td width="116" align="right">GitHub<br />only</td></tr>
+</table>
 
-- [RotVitals](https://github.com/IsaiahAnson/RotVitals) · Grain Rot · UE4SS · Lua: Floating enemy health bars
-- [RotRadarMinimap](https://github.com/IsaiahAnson/RotRadarMinimap) · Grain Rot · UE4SS · Lua: Real-time in-game minimap radar
-- [CoinBeams](https://github.com/IsaiahAnson/CoinBeams) · Grain Rot · UE4SS · Lua: Loot beam indicators
-- [RotScaling](https://github.com/IsaiahAnson/RotScaling) · Grain Rot · UE4SS · Lua: Host-side enemy scaling
-- [RotDurability](https://github.com/IsaiahAnson/RotDurability) · Grain Rot · UE4SS · Lua: Precise item durability & DPS
-- [REPOPathfinder](https://github.com/IsaiahAnson/REPOPathfinder) · R.E.P.O. · BepInEx · C#: In-world extraction guidance trails
-- [REPOBlacklist](https://github.com/IsaiahAnson/REPOBlacklist) · R.E.P.O. · BepInEx · C#: Configurable host-side item & enemy blacklists
-- [REPOPerformanceKit](https://github.com/IsaiahAnson/REPOPerformanceKit) · R.E.P.O. · BepInEx · C#: Unity performance settings
-- [CompatShield](https://github.com/IsaiahAnson/CompatShield) · Risk of Rain 2 · BepInEx · C#: In-memory patching that resolves breaking game updates without modifying disk files
-- [FA-Remaster](https://github.com/IsaiahAnson/FA-Remaster) · Supreme Commander · C++ · Lua: Threading, memory & lag diagnostic tools for 64-bit engine modifications
+<p align="center"><a href="https://thunderstore.io/c/grain-rot/p/Mentalize/"><img src="assets/cavern/downloads.svg" width="100%" alt="Thunderstore downloads: 47,024 across 9 published mods as of December 12, 2026, 94% of the way to 50,000. REPOPerformanceKit 23,709, REPOPathfinder 6,935, RotRadarMinimap 4,422, CoinBeams 3,517, RotVitals 2,583, REPOBlacklist 2,380, RotDurability 1,366, GripandFlip 1,315, RotScaling 797." /></a></p>
 
-**Now building:** LagLens, a Risk of Rain 2 frame-time profiler.
+<p align="center"><b>47,024 downloads</b> across 9 mods as of December 12, 2026 · Thunderstore: <a href="https://thunderstore.io/c/grain-rot/p/Mentalize/">Grain Rot mods</a> · <a href="https://thunderstore.io/c/repo/p/Mentalize/">R.E.P.O. mods</a></p>
 
-</details>
+<p align="center"><img src="assets/cavern/wildborn.svg" width="100%" alt="Now building: Wildborn, a Risk of Rain 2 survivor mod. Hunt beside a beast that steals attacks from the monsters it eats, then ride it. Not released yet. Stages: Gameplay almost done, Final models in progress, Multiplayer next up, Extras later, Release later. Pictured: the hunter with his spear next to his saddled, six-legged beast." /></p>
+
+<table>
+<tr>
+<td width="846"><img src="assets/cavern/icon-wildborn.png" width="64" align="left" alt="Wildborn icon" /><b>Now building: Wildborn</b> · Risk of Rain 2 survivor mod · not released yet<br />Hunt beside a beast that steals attacks from the monsters it eats, then ride it. It remembers three stolen attacks at a time.</td>
+</tr>
+</table>
+
+<p align="center">
+<a href="https://linkedin.com/in/isaiah-anson-b6544514b"><img src="assets/cavern/btn-linkedin.svg" width="33%" alt="LinkedIn: Connect with me" /></a><a href="https://thunderstore.io/c/grain-rot/p/Mentalize/"><img src="assets/cavern/btn-thunderstore.svg" width="33%" alt="Thunderstore: Get the mods" /></a><a href="https://github.com/IsaiahAnson?tab=repositories"><img src="assets/cavern/btn-github.svg" width="33%" alt="GitHub: All repositories" /></a>
+</p>

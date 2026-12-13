@@ -1,19 +1,22 @@
 # GitHub profile README
 
-This repo is the public GitHub profile page. `README.md` is a stack of SVG slices from `assets/hud/`, drawn
-by Python scripts in `tools/`, with a plain-text version at the bottom. Everything here is public.
+This repo is the public GitHub profile page. `README.md` is a stack of SVG panels from `assets/cavern/`, drawn
+by Python scripts in `tools/`, with real text and links under each panel. Everything here is public.
 
 ## Parts
 
-- `README.md`: the board images, their links and alt text, and the plain-text block.
-- `assets/`: the drawn slices (`assets/hud/`) and older cards, chips and project images.
-- `tools/build_readme.py`, `tools/build_board.py`: draw the board. They need fontTools and Windows fonts.
+- `README.md`: the panels, their alt text, and the text and links under each one. `build_cavern.py` writes it.
+- `assets/`: the drawn panels (`assets/cavern/`), the earlier board (`assets/hud/`) and older cards and images.
+- `tools/build_cavern.py`: draws the panels and writes `README.md`. It embeds the art in `tools/cavern_art/` and
+  uses `build_readme.py` for lettering. It needs fontTools, Pillow and Windows fonts.
+- `tools/build_readme.py`, `tools/build_board.py`: drew the earlier boards. Running `build_board.py` puts the old
+  README back.
 - `tools/make_mods_downloads_card.py`, `tools/profile_cards.py`: draw the download cards from Thunderstore.
 - `.github/workflows/downloads-card.yml`: redraws those cards daily and force-pushes them to the `stats` branch.
 
 ## Commands
 
-- Board: `python tools/build_board.py` (add `--preview preview.html` for a dark and light preview page).
+- README: `python tools/build_cavern.py` (add `--preview preview.html` for a dark and light preview page).
 - Cards: `python tools/make_mods_downloads_card.py --out-dir out --readme README.md`
 - Tests: `python -m unittest discover -s tools -p "test_*.py"`
 
@@ -21,14 +24,14 @@ by Python scripts in `tools/`, with a plain-text version at the bottom. Everythi
 
 1. **Public page, public facts only.** No email, phone, home address, machine path, token or private
    detail in the README, alt text, SVGs or scripts. Link only to public repos and pages.
-2. **Figures are facts on a snapshot date.** Counts on the board (repos, contributions, mods, downloads) are
-   typed into `build_readme.py` and `build_board.py` with the date they show. A changed figure needs the
-   date and the alt text and plain-text block updated to match. The profiler readout stays labelled as an
-   illustration.
-3. **The text lives in the alt text and the plain-text block.** Every image keeps an alt that says what the
-   image says. A redraw that changes words in an SVG changes the alt and the plain-text block too.
-4. **Rows stay on one line.** Each README row keeps its images on one line with no spaces between them,
-   as the comment at the top of `README.md` says, or the board breaks apart.
+2. **Figures are facts on a snapshot date.** Counts on the panels (mods, downloads) are typed into
+   `build_cavern.py` with the date in `AS_OF`. A changed figure needs the date updated, and the alt text and
+   the text under the panel have to match. The tools dashboard stays labelled as demo data.
+3. **The text lives in the alt text and under each panel.** Text inside an image can't be selected. Every image
+   keeps an alt that says what the image says. A redraw that changes words in an SVG changes the alt and the
+   text under the panel too.
+4. **Rows stay on one line.** The three link buttons at the bottom of `README.md` stay on one line with no
+   spaces between them, or the row breaks apart.
 5. **The card job writes nothing on failure.** `make_mods_downloads_card.py` uses the standard library only,
    and exits with an error when a count cannot be read, so the last good cards stay. Don't add a fallback
    value, a partial write or a pip install to that path.

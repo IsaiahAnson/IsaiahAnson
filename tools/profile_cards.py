@@ -158,13 +158,13 @@ def legend_w(data, s):
 
 
 def project_count(readme_path):
-    """Count distinct project repositories linked from the profile."""
+    """Count distinct project repositories linked from the profile, as Markdown links or as href attributes."""
     with open(readme_path, encoding="utf-8") as f:
         text = f.read()
     projects = {
         name.lower()
         for name in re.findall(
-            r"\]\(https://github\.com/IsaiahAnson/([a-z0-9_.-]+)(?:/[^)]*)?\)",
+            r"(?:\]\(|\bhref=\")https://github\.com/IsaiahAnson/([a-z0-9_.-]+)(?:/[^)\"]*)?[)\"]",
             text,
             flags=re.IGNORECASE,
         )
