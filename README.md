@@ -11,10 +11,10 @@
 
 <p>
 <picture>
-  <source media="(max-width: 960px)" srcset="assets/lookout/runpilot-mobile.svg" />
-  <img src="assets/lookout/runpilot.svg" width="100%" alt="RunPilot. A helmeted pilot looks toward a mountain beacon under a ringed planet." />
+  <source media="(prefers-reduced-motion: reduce)" srcset="assets/lookout/runpilot-banner.webp" />
+  <img src="assets/lookout/runpilot-banner.svg" width="100%" alt="RunPilot. A game controller connects to a test results graph." />
 </picture><br />
-<b>RunPilot</b> lets Claude playtest game mechanics and mods autonomously. Claude can reproduce a bug, use logs and screenshots to track down the cause, then rerun the same test to verify the fix.</p>
+<b>RunPilot</b> lets AI coding agents playtest game mechanics and mods autonomously. They can reproduce bugs, use logs and screenshots to trace the cause, and rerun the same tests to verify fixes.</p>
 
 <h3><picture><source media="(max-width: 600px)" srcset="assets/lookout/range-mobile.svg" /><img src="assets/lookout/range.svg" width="39%" align="right" alt="" /></picture><img src="assets/lookout/tools.svg" alt="" width="26" align="absmiddle" />&nbsp; Developer tools</h3>
 
