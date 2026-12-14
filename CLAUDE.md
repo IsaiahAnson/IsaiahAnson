@@ -21,7 +21,7 @@ The lookout illustration uses desktop and mobile crops. All published content is
 
 ## Commands
 
-- Hero: open `tools/lookout.html` in Chrome on Windows with Baskerville Old Face installed. Save both the default and `?mobile` versions in `assets/lookout/`.
+- Hero: open `tools/lookout.html` in Chrome on Windows with Baskerville Old Face installed. Save both the default and `?mobile` versions in `assets/lookout/`. Run `python tools/animate_lookout.py` to embed both images in the animated SVGs. Keep the lettering still and respect reduced motion.
 - Footer: open `tools/camp.html` and save both SVGs in `assets/lookout/`. Keep the reduced-motion rule.
 - Cards: `python tools/make_mods_downloads_card.py --out-dir out --readme README.md`
 - Tests: `python -m unittest discover -s tools -p "test_*.py"`
