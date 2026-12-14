@@ -9,6 +9,7 @@ from pathlib import Path
 from unittest import mock
 
 import downloads_panel
+import downloads_lookout
 import make_mods_downloads_card as job
 from profile_cards import project_count
 
@@ -89,6 +90,54 @@ class DownloadsPanelTests(unittest.TestCase):
             self.assertTrue((README.parent / "assets" / f"proj-{name.lower()}.png").is_file(), name)
 
 
+class LookoutTests(unittest.TestCase):
+    def test_profile_art_and_role(self):
+        text = README.read_text(encoding="utf-8")
+        self.assertIn("Isaiah Anson · AI Engineer", text)
+        self.assertIn("c.fillText('AI Engineer'", (README.parent / 'tools/lookout.html').read_text(encoding="utf-8"))
+        for asset in re.findall(r'(?:src|srcset)="(assets/[^"]+)"', text):
+            path = README.parent / asset
+            self.assertTrue(path.is_file(), asset)
+            if asset.endswith(".svg"):
+                ET.parse(path)
+
+    def test_both_camp_sizes_are_self_contained_and_respect_reduced_motion(self):
+        for filename in ("camp.svg", "camp-mobile.svg"):
+            svg = ET.parse(README.parent / "assets/lookout" / filename)
+            self.assertIn("prefers-reduced-motion:reduce", svg.find("{*}style").text)
+            self.assertTrue(svg.find("{*}image").get("{http://www.w3.org/1999/xlink}href").startswith("data:image/"))
+
+    def test_both_sizes_show_the_same_split_and_total(self):
+        for mobile in (True, False):
+            svg = ET.fromstring(downloads_lookout.draw(mods(1000, 100), "January 2, 2027", mobile=mobile))
+            title = svg.find("{*}title").text
+            self.assertIn("1,800 across 9 published mods", title)
+            self.assertIn("R.E.P.O. 1,200, Grain Rot 600", title)
+            rects = svg.findall("{*}rect")
+            widths = [float(rect.get("width")) for rect in rects]
+            self.assertAlmostEqual(widths[1], sum(widths[2:]), places=2)
+            self.assertAlmostEqual(widths[2] / widths[1], 2 / 3, places=4)
+
+    def test_empty_counts_do_not_draw_a_fake_share(self):
+        svg = ET.fromstring(downloads_lookout.draw(mods(0, 0), "January 2, 2027"))
+        self.assertEqual(len(svg.findall("{*}rect")), 2)
+
+    def test_unexpected_data_fails(self):
+        for rows in (mods(-1), mods()[:2], mods() + [("Unknown", "Other", 1)]):
+            with self.assertRaises(ValueError):
+                downloads_lookout.draw(rows, "January 2, 2027")
+
+    def test_all_ten_mods_have_one_home(self):
+        text = README.read_text(encoding="utf-8")
+        self.assertEqual(text.count("<details>"), 1)
+        catalog = text.split("<details>")[1].split("</details>")[0]
+        for repo in [x[0] for x in job.MODS] + ["FA-Remaster"]:
+            url = "https://github.com/IsaiahAnson/" + repo
+            self.assertEqual(text.count(url), 1)
+            self.assertIn(url, catalog)
+        self.assertNotIn("IsaiahAnson/RunPilot", text)
+
+
 class DailyJobTests(unittest.TestCase):
     def run_job(self, folder, counts):
         (folder / "counts.json").write_text(json.dumps(counts), encoding="utf-8")
@@ -102,7 +151,9 @@ class DailyJobTests(unittest.TestCase):
             (folder / "counts.json").write_text(json.dumps({pkg: 1000 for _, _, pkg, _ in job.MODS}), encoding="utf-8")
             subprocess.run([sys.executable, "-B", "-S", "-E", job.__file__, "--out-dir", str(folder / "out"), "--readme", str(README),
                             "--counts", str(folder / "counts.json"), "--date", "2027-01-02"], check=True, capture_output=True)
-            self.assertIn("9,000 across 9 published mods as of January 2, 2027", (folder / "out" / "downloads-panel.svg").read_text(encoding="utf-8"))
+            for file in ("downloads-panel.svg", "downloads-mobile.svg"):
+                self.assertIn("9,000 across 9 published mods as of January 2, 2027",
+                              (folder / "out" / file).read_text(encoding="utf-8"))
 
     def test_a_missing_count_writes_nothing(self):
         with tempfile.TemporaryDirectory() as directory:
@@ -111,7 +162,7 @@ class DailyJobTests(unittest.TestCase):
             self.assertFalse((Path(directory) / "out").exists())
 
     def test_a_panel_that_cannot_be_drawn_writes_nothing(self):
-        with tempfile.TemporaryDirectory() as directory, mock.patch.object(downloads_panel, "DATA_FILE", "missing.json"):
+        with tempfile.TemporaryDirectory() as directory, mock.patch.object(downloads_lookout, "draw", side_effect=OSError("render failed")):
             with self.assertRaises(OSError):
                 self.run_job(Path(directory), {pkg: 1000 for _, _, pkg, _ in job.MODS})
             self.assertFalse((Path(directory) / "out").exists())
@@ -119,7 +170,8 @@ class DailyJobTests(unittest.TestCase):
     def test_the_workflow_publishes_the_image_the_readme_loads(self):
         workflow = (README.parent / ".github" / "workflows" / "downloads-card.yml").read_text(encoding="utf-8")
         self.assertIn("IsaiahAnson/stats/downloads-panel.svg", README.read_text(encoding="utf-8"))
-        self.assertIn("git add downloads-panel.svg", workflow)
+        self.assertIn("git add downloads-panel.svg downloads-mobile.svg", workflow)
+        self.assertIn("IsaiahAnson/stats/downloads-mobile.svg", README.read_text(encoding="utf-8"))
 
 
 if __name__ == "__main__":

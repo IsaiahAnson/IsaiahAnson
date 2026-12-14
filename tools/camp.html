@@ -1,0 +1,249 @@
+<!doctype html><meta charset="utf-8"><title>Lakeside camp · Isaiah Anson</title>
+<style>body{background:#0d1117;font:16px system-ui;text-align:center}canvas{display:block;max-width:100%;width:860px;margin:34px auto}a{color:#a7ccd5;margin:10px}</style>
+<canvas width="2580" height="384"></canvas>
+<script>
+const W=860,H=128,S=3,pi=Math.PI,canvas=document.querySelector('canvas'),c=canvas.getContext('2d')
+let seed
+function rand(){seed=(Math.imul(1664525,seed)+1013904223)>>>0;return seed/4294967296}
+const between=(a,b)=>a+(b-a)*rand()
+
+c.scale(S,S)
+
+function grad(g,...colors){colors.forEach((v,i)=>g.addColorStop(i/(colors.length-1),v));return g}
+const vertical=(a,b,...colors)=>grad(c.createLinearGradient(0,a,0,b),...colors)
+function box(x,y,w,h,color){c.fillStyle=color;c.fillRect(x,y,w,h)}
+function dot(x,y,r,color){c.fillStyle=color;c.beginPath();c.arc(x,y,r,0,pi*2);c.fill()}
+function light(x,y,r,color){dot(x,y,r,grad(c.createRadialGradient(x,y,0,x,y,r),color,color.slice(0,7)+'00'))}
+function line(x,y,u,v,color,w=.5){c.strokeStyle=color;c.lineWidth=w;c.beginPath();c.moveTo(x,y);c.lineTo(u,v);c.stroke()}
+function poly(pts,color){c.fillStyle=color;c.beginPath();for(const p of pts)c.lineTo(...p);c.closePath();c.fill()}
+function terrain(pts,roughness){
+    function split(x,y,u,v){
+        if(u-x<.65)return [[x,y]]
+        const a=(x+u)/2,b=(y+v)/2+between(-1,1)*roughness*Math.pow(u-x,.67)
+        return split(x,y,a,b).concat(split(a,b,u,v))
+    }
+    return pts.slice(1).flatMap((p,i)=>split(...pts[i],...p)).concat([pts.at(-1)])
+}
+function pine(x,y,h,color){
+    const w=h*between(.118,.19)
+    const pts=[]
+    for(const d of [-1,1]){
+        let side=[[x,y-h]]
+        for(let j=.06;j<.97;j+=between(.022,.068)){
+            const length=w*Math.pow(j,.73)*between(.6,1.25)
+            const b=y-h+j*h
+            side.push([x+d*length*.15,b-h*.07],[x+d*length*.7,b-h*.018],
+                      [x+d*length,b+between(-.02,.032)*h],[x+d*length*.45,b+.006*h])
+            if(h>18)for(let a=0;a<6;a++){
+                let z=rand()
+                line(x+d*length*z,b-(1-z)*h*.05,x+d*length*(z+.18),b-(1-z)*h*.05+between(-.016,.04)*h,color,h*.007)
+            }
+        }
+        pts.push(...(d<0?side:side.reverse()))
+    }
+    poly(pts,color);line(x,y-h,x,y+1,color,h*.019)
+}
+function ridge(pts,rough,color,size=0){
+    const edge=terrain(pts,rough)
+    poly([[pts[0][0],H],...edge,[pts.at(-1)[0],H]],color)
+    if(size)for(const [x,y] of edge)if(rand()<2.8/size)pine(x,y+1,size*between(.28,1.18),color)
+}
+// Second panorama, farther down the valley. Width of the mobile crop is 420.
+function nightCamp(){
+    seed=309
+    // Deep sky, two broken ribbons of northern lights, scattered stars.
+    box(0,0,W,H,vertical(0,85,'#091629','#13384c','#3b797f','#c6c6ac'))
+    c.save()
+    c.globalCompositeOperation='screen'
+    for(let i=0;i<3;i++){
+        for(let x=0;x<W;x+=.4){
+            const a=x+i*90
+            const y=19+12*Math.sin(a*.016)+6*Math.cos(a*.033)+5*Math.sin(a*.012)+10*Math.sin(a*.004)
+            const fade=Math.pow(.54+.45*Math.cos(a*.016-.9),.7)
+            c.globalAlpha=between(.103,.16)*fade
+            const h=between(22,27)+8*Math.sin(a*.05)
+            const air=vertical(y-h,y+7,'#2049e100','#4366b454','#4bdabeac','#4ef5ace2','#44b2d100')
+            box(x,y-h,.62,h+7,air)
+        }
+    }
+    c.restore()
+    for(let i=0;i<635;i++){
+        const x=rand()*W, y=rand()*79, r=.12+.8*Math.pow(rand(),9)
+        c.globalAlpha=between(.28,1)*(1-y/98)
+        dot(x,y,r,'#fffff2')
+        if(r>.78){light(x,y,5,'#fef6ce39');line(x-2.2,y,x+2.2,y,'#fffde1',.25);line(x,y-2.7,x,y+2.7,'#fffde1',.34)}
+    }
+    c.globalAlpha=1
+    for(let i=0;i<130;i++){
+        const x=rand()*W,y=between(37,66),w=between(18,124)
+        box(x,y,w,between(.15,1.2),grad(c.createLinearGradient(x,y,x+w,y),'#dee7d000','#ffe3bc26','#fbefd200'))
+    }
+    ridge([[0,46],[84,41],[213,60],[260,52],[328,58],[421,41],[493,53],[555,46],[595,56],[783,26],[860,60]],.46,vertical(42,82,'#27435b','#77a1a3'))
+    ridge([[0,67],[135,46],[237,63],[280,59],[317,68],[412,61],[467,51],[508,59],[578,63],[756,54],[860,47]],.21,vertical(50,86,'#243d53','#5d898b'),3)
+    ridge([[0,51],[104,44],[181,61],[306,78],[355,75],[444,64],[490,68],[602,56],[767,56],[860,49]],.25,vertical(34,83,'#0d2333','#345869'),5)
+    ridge([[0,52],[129,70],[226,75],[287,82],[440,84],[508,73],[563,72],[720,57],[860,43]],.15,'#112e3d',7)
+    // A handful of warm windows across the water.
+    for(const x of [146,151,153,181,197,202,242,265,405,420,436,494,502,505]){
+        let y=between(78,81)
+        dot(x,y,between(.5,.8),'#ffe7a3')
+        light(x,y,4,'#ffab4777')
+    }
+    const shore=83
+    c.save()
+    c.translate(0,2*shore)
+    c.scale(1,-1)
+    c.drawImage(canvas,0,0,S*W,S*shore,0,0,W,shore)
+    c.restore()
+    box(0,shore,W,H-shore,vertical(shore,H,'#2e647586','#081e3399','#04111ac9'))
+    for(let i=0;i<2350;i++){
+        let y=between(shore,H),x=between(0,770),w=between(1,(y-shore)*.52+3)
+        c.globalAlpha=between(.03,.28)
+        line(x,y,x+w,y,rand()<.58?'#06172c':'#94d6c9',between(.14,.84))
+    }
+    c.globalAlpha=1
+    for(let x of [152,201,241,405,420,494,503,504]){
+        for(let j=0;j<18;j++){
+            const a=x+between(-1.2,1.2),y=between(84,97)
+            c.globalAlpha=(1-(y-84)/13)*between(.2,.7)
+            line(a,y,a+between(.3,3),y,'#ffd599',.46)
+        }
+    }
+    c.globalAlpha=1
+    const dark='#06141e',black='#040f17'
+    ridge([[0,70],[59,78],[97,90],[113,93],[135,97],[114+30,104],[153,114],[220,139],[344,140],[429,119],[506,107],[563,100],[647,96],[771,73],[860,64]],.29,dark)
+    // Forest silhouettes frame the far shore.
+    for(const [x,y,h] of [[1,84,115],[20,88,108],[28,85,62],[43,87,69],[53,83,43],[64,87,47],[74,89,32],[79,90,42],[89,92,21],[101,93,19],[113,94,12],[480,109,15],[519,106,25],[531,105,18],[536,105,10],[664,97,37],[679,97,48],[754,92,74],[774,98,108],[801,102,72],[816,94,128],[843,98,95],[860,96,126]])pine(x,y,h,dark)
+    // A trail of grasses and low scrub behind the clearing.
+    for(let i=0;i<1050;i++){
+       let x=between(520,W),y=101-.17*(x-550)
+       if(x<680)y=102-.064*(x-550)
+       let size=between(.5,5)
+       dot(x,y,size,dark)
+       line(x,y,x+between(-2,2),y-size*1.9,dark,.44)
+    }
+    ridge([[0,98],[55,108],[148,121],[218,132],[318,135],[398,123],[451,113],[526,107],[561,103],[590,106],[695,100],[762,93],[860,78]],.2,black)
+    for(const [x,h] of [[4,127],[24,90],[45,49],[55,59],[75,31],[482,18],[500,13],[551,23],[783,55],[800,90],[836,148],[859,139]])pine(x,116,h,black)
+    // Foot of the campsite and the low pool of light on the ground.
+    function ellipse(x,y,rx,ry,color){
+        c.save();c.translate(x,y);c.scale(1,ry/rx);dot(0,0,rx,color);c.restore()
+    }
+    function pool(x,y,rx,ry,color){
+        c.save();c.translate(x,y);c.scale(1,ry/rx);light(0,0,rx,color);c.restore()
+    }
+    light(715,87,86,'#ff9a3d39')
+    light(623,98,85,'#f5742157')
+    pool(672,108,156,14,'#ff913f5f')
+    pool(623,110,90,14,'#fe742171')
+    for(let i=0;i<368;i++){
+        let x=between(525,793),y=between(104,121)
+        c.globalAlpha=between(.06,.35)*Math.max(0,1-Math.abs(x-627)/144)
+        line(x,y,x+between(1,7),y,rand()<.62?'#03101c':'#ffb362',between(.35,.88))
+    }
+    c.globalAlpha=1
+    // A small ridge tent. Canvas fly, mesh flap, stakes and seams.
+    ellipse(714,105,62,5,'#04080ec9')
+    line(701,58,651,107,'#b58e5e',.62)
+    line(747,66,789,104,'#ac7846',.5)
+    for(let x of [651,789,670,774])line(x,108,x-1,103,'#b27948',1.1)
+    poly([[699,59],[746,66],[774,103],[729,107],[668,105]],'#773624')
+    poly([[699,59],[746,66],[757,85],[774,103],[729,106],[713,81]],vertical(62,105,'#653128','#ea7333','#a84921'))
+    poly([[700,60],[739,65],[746,82],[759,98],[732,102],[720,91]],vertical(62,105,'#a74729','#fda53e','#bf511b'))
+    poly([[699,58],[715,85],[729,106],[668,105],[686,83]],vertical(59,105,'#ffbd52','#ffe897','#ffb632','#e76622'))
+    poly([[699,65],[678,103],[713,105],[705,94],[701,82]],'#612e20')
+    poly([[699,69],[681,103],[710,104],[702,92]],'#231e1d')
+    poly([[699,66],[700,93],[707,105],[721,105]],'#f6972c')
+    poly([[698,69],[695,88],[687,104],[678,104]],'#ffc358')
+    line(668,105,699,58,'#ffe7a0',1.15)
+    line(699,58,746,66,'#ffb656',.94)
+    line(699,59,729,106,'#863d20',.9)
+    line(729,106,774,103,'#44221c',1.5)
+    line(668,105,729,106,'#6b3217',1.8)
+    for(let i=1;i<4;i++)line(699+i*11.8,59+i*1.8,729+i*11.2,105-i*.74,'#86401e99',.58)
+    box(696,55.6,2,4,'#422d1b')
+    line(677,88,661,107,'#e3af71',.55)
+    line(718,89,746,109,'#714426',.8)
+    // Camp lantern and folded blanket.
+    box(731,100,16,6,'#573c2d');line(731,100,747,100,'#d38943',1)
+    box(736,93,4,6,'#ffbe59');box(735,92,6,1.6,'#382827')
+    light(738,96,12,'#ffa2367a');box(737,94,2,4,'#fff7cb')
+    // Sitting fox silhouetted against the fire, right profile with a white-tipped tail.
+    function shape(d,fill){c.fillStyle=fill;c.fill(new Path2D(d))}
+    ellipse(569,112,24,2,'#130e13')
+    shape('M584 108Q577 116 562 112 Q550 109 543 112 Q551 99 562 102 L580 106Z','#75331c')
+    shape('M577 108Q561 96 549 105Q557 105 563 109L553 105 Q564 112 577 110Z','#d86728')
+    shape('M543 112Q547 105 553 104L556 107 555 106 558 110 Q550 109 543 112','#edcc96')
+    shape('M570 109Q566 104 573 98L577 88 574 76 582 81 587 76 588 86 595 89 589 93 585 99 586 110 589 111 573 112Z',vertical(75,113,'#f3923d','#b55121','#672e19'))
+    shape('M575 78L580 83 576 84Z M586 78L587 83 584 81Z','#301a1d')
+    shape('M578 89Q584 92 588 88L594 89 589 92 587 96 584 101 581 94Z','#ffdb97')
+    shape('M573 99Q582 96 581 108L584 111H572Q577 110 573 99Z','#873318')
+    line(586,98,586,110,'#eb8635',1.25)
+    line(586,110,589,111,'#f4ba60',1.1)
+    dot(594,89,.95,'#1e1612');dot(587.2,85.8,1.02,'#271913')
+    line(587.7,86,588.4,85,'#fdf5c0',.64)
+    line(587,76,588,85,'#ffb74e',.76)
+    line(588,85,594,89,'#ffbe5f',.8)
+    // Fire, heated stones, glowing coals.
+    pool(624,109,46,5,'#ffd881b8')
+    light(624,98,47,'#ff6b0c6e');light(624,98,26,'#ff7c1898')
+    for(let i=0;i<35;i++){
+        let x=between(613,637),y=between(106,111)
+        dot(x,y,between(.6,1.55),i%2?'#ffd055':'#ff722a')
+    }
+    shape('M615 106Q609 102 616 92 Q615 96 619 98 Q617 90 623 80 Q622 85 626 89 Q632 94 627 98 Q632 97 633 90 Q639 100 631 106Z','#ff7b1f')
+    shape('M617 106 Q613 100 616 97 Q617 100 620 100 Q619 96 623 87 Q624 90 626 95 Q627 99 626 101 Q630 101 632 95 Q634 103 629 106Z','#ffd347')
+    shape('M620 107Q618 102 624 95 Q624 102 627 103L629 102 627 107Z','#ffffce')
+    light(624,102,12,'#ffef7988')
+    line(612,109,633,104,'#4e241c',3);line(633,109,616,104,'#55261a',3)
+    line(614,107,632,103,'#ffbd42',.87)
+    for(let [x,y] of [[609,108],[614,111],[637,108],[632,111],[624,112]]){
+        ellipse(x,y,4.6,2.7,vertical(y-3,y+1,'#ed9248','#432623','#1c171a'))
+    }
+    for(let i=0;i<22;i++){
+        let y=between(66,103),x=624+between(-9,9)-(99-y)*.15
+        light(x,y,2.1,'#f689308c');dot(x,y,between(.22,.71),'#ffe089')
+    }
+    for(let i=0;i<1300;i++){
+        let x=rand()*W,y=123+between(-3,7)+5*Math.sin(x*.029)
+        if(x>170 && x<400)y+=9
+        let size=between(1,6)
+        line(x,y,x+between(-3,3),y-size,black,between(.3,1))
+        dot(x,y,size*.63,black)
+    }
+    for(let i=0;i<53;i++){
+        let x=rand()*W,y=between(68,117)
+        if(x>122 && x<479)continue
+        light(x,y,4,'#ffb22755');dot(x,y,between(.2,1),'#ffda85')
+    }
+    const im=c.getImageData(0,0,W*S,H*S)
+    for(let i=0;i<im.data.length;i+=4){
+        let n=(rand()+rand()-1)*11
+        for(let k=0;k<3;k++)im.data[i+k]+=n
+    }
+    c.putImageData(im,0,0)
+}
+
+nightCamp()
+// Embers are isolated from the illustrated base so the view stays crisp when still.
+for(const mobile of [false,true]){
+    const x0=mobile?429:0, w=mobile?420:860
+    const crop=document.createElement('canvas')
+    crop.width=w*S;crop.height=H*S
+    crop.getContext('2d').drawImage(canvas,-x0*S,0)
+    let bits=''
+    for(let i=0;i<10;i++){
+        const x=between(616,632)-x0,y=between(89,101)
+        bits+='<circle class="ember" cx="'+x.toFixed(2)+'" cy="'+y.toFixed(2)+'" r="'+between(.48,1).toFixed(2)+'" style="animation-duration:'+between(2.3,4.1).toFixed(2)+'s;animation-delay:-'+between(0,6).toFixed(2)+'s"/>'
+    }
+    const scene='<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="'+w+'" height="128" viewBox="0 0 '+w+' 128">'+
+      '<title>A fox by a campfire under the northern lights.</title>'+
+      '<style>.ember{fill:#ffd486;opacity:0;animation:drift 3s linear infinite}.flame{animation:warmth 3.6s ease-in-out infinite}@keyframes drift{0%{opacity:0}10%{opacity:1;transform:translate(-1px,-5px)}40%{transform:translate(1px,-14px)}65%{opacity:.84;transform:translate(-5px,-21px)}100%{opacity:0;transform:translate(-9px,-33px)}}@keyframes warmth{0%,100%{opacity:.24}24%,61%{opacity:.65}30%,54%,82%{opacity:.18}37%,95%{opacity:.45}}@media(prefers-reduced-motion:reduce){.ember,.flame{animation:none}}</style>'+
+      '<image width="'+w+'" height="128" xlink:href="'+crop.toDataURL('image/webp',.95)+'"/>'+
+      '<defs><radialGradient id="glow"><stop stop-color="#ffce6b" stop-opacity=".66"/><stop offset="1" stop-color="#f96419" stop-opacity="0"/></radialGradient></defs>'+
+      '<circle class="flame" cx="'+(624-x0)+'" cy="98" r="36" fill="url(#glow)"/>'+bits+'</svg>'
+    const anchor=document.createElement('a')
+    anchor.href='data:image/svg+xml;base64,'+btoa(scene)
+    anchor.download=mobile?'camp-mobile.svg':'camp.svg'
+    anchor.textContent='Save '+anchor.download
+    document.body.appendChild(anchor)
+}
+</script>

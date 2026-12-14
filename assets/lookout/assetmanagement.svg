@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-1 -4 34 53" fill="none" stroke-linecap="round" stroke-linejoin="round">
+<defs>
+<linearGradient id="enamel" x1="0" y1="0" x2=".4" y2="1"><stop stop-color="#28505b"/><stop offset="1" stop-color="#0c1d30"/></linearGradient>
+<linearGradient id="metal" x1="0" y1="0" x2=".54" y2="1"><stop stop-color="#ffe8b6"/><stop offset="1" stop-color="#cc8541"/></linearGradient>
+<radialGradient id="warm"><stop stop-color="#fffadb"/><stop offset=".5" stop-color="#ffd27b"/><stop offset="1" stop-color="#e87a30"/></radialGradient>
+</defs><path d="M16 .8L28 5Q31 6 31 10V21Q30 25 26 27L16 31.5L6 27Q1 25 1 21V10Q1 6 4 5Z" stroke="#537c84" stroke-width="1.1" fill="url(#enamel)"/><path d="M6 11L16 5L26 11L16 17Z" fill="#39616a" stroke="#a9d6cf" stroke-width="1.1"/>
+<path d="M6 11V22L16 28V17Z" fill="#2c515e" stroke="#8dc6c6" stroke-width="1.1"/>
+<path d="M16 17V28L26 22V11Z" fill="#132838" stroke="#8dc6c6" stroke-width="1.1"/>
+<path d="M9.8 8.5L19.8 14.5V19L23 17V12.5L13 6.5Z" fill="url(#metal)"/>
+<path d="M8.6 20L12 22" stroke="#eac08b" stroke-width="1.45"/><path transform="translate(26 6) scale(0.58)" d="M0-5 Q.5-.65 4 0 Q.5.65 0 5 Q-.5.65-4 0Q-.5-.65 0-5" fill="#efba73"/>
+</svg>

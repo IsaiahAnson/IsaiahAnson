@@ -5,7 +5,7 @@ Usage:
     python tools/make_mods_downloads_card.py --out-dir out --readme README.md --counts counts.json --date 2026-11-12   (no network)
 
 Writes downloads-dark.svg and downloads-light.svg (the older all-mods card), and with --readme also the
-README's downloads panel through downloads_panel.py (downloads-panel.svg) and the older hero and Most
+README's downloads panel through downloads_lookout.py (downloads-panel.svg) and the older hero and Most
 downloaded chart through profile_cards.py (hero-*.svg, mods-*.svg; the hero's project count is read from
 the README, so it stays right as rows are added). Standard library only, so a
 scheduled job can run it with no install step. If anything cannot be read the script exits with an error
@@ -18,7 +18,7 @@ import sys
 import urllib.request
 from datetime import datetime, timezone
 
-import downloads_panel  # tools/downloads_panel.py and tools/profile_cards.py, next to this script
+import downloads_lookout  # tools/downloads_lookout.py and tools/profile_cards.py, next to this script
 import profile_cards
 
 # (name shown on the card, Thunderstore namespace, package, game)
@@ -139,7 +139,10 @@ def main():
     files = {f"downloads-{theme}.svg": card(counts, as_of, theme) for theme in THEMES}  # draw all before writing any
     if args.readme:
         files.update(profile_cards.draw(MODS, counts, projects))
-        files["downloads-panel.svg"] = downloads_panel.draw([(name, game, counts[pkg]) for name, _, pkg, game in MODS], f"{day:%B} {day.day}, {day.year}")
+        rows = [(name, game, counts[pkg]) for name, _, pkg, game in MODS]
+        stamp = f"{day:%B} {day.day}, {day.year}"
+        files["downloads-panel.svg"] = downloads_lookout.draw(rows, stamp)
+        files["downloads-mobile.svg"] = downloads_lookout.draw(rows, stamp, mobile=True)
     os.makedirs(args.out_dir, exist_ok=True)
     for name, svg in files.items():
         with open(os.path.join(args.out_dir, name), "w", encoding="utf-8", newline="\n") as f:

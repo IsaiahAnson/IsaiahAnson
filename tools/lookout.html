@@ -1,0 +1,124 @@
+<!doctype html>
+<meta charset="utf-8">
+<title>Lookout · Isaiah Anson</title>
+<style>body{background:#0d1117;color:#dde9ed;font:16px system-ui}canvas{width:min(860px,100%);display:block;margin:40px auto}a{display:block;text-align:center;color:inherit}</style>
+<canvas width="2580" height="516"></canvas>
+<a download="lookout.jpg">Save lookout.jpg</a>
+<script>
+// A deterministic night landscape. Render at three device pixels per point.
+const canvas=document.querySelector('canvas'), c=canvas.getContext('2d')
+const mobile=location.search.includes('mobile')
+const W=860,H=172,S=3,pi=Math.PI
+let seed=784
+function rand(){seed=(Math.imul(1664525,seed)+1013904223)>>>0;return seed/4294967296}
+const between=(a,b)=>a+(b-a)*rand()
+if(mobile)canvas.width=538*S
+c.scale(S,S)
+if(mobile)c.translate(-287,0)
+function grad(g,...colors){colors.forEach((v,i)=>g.addColorStop(i/(colors.length-1),v));return g}
+const vertical=(a,b,...colors)=>grad(c.createLinearGradient(0,a,0,b),...colors)
+function box(x,y,w,h,color){c.fillStyle=color;c.fillRect(x,y,w,h)}
+function dot(x,y,r,color){c.fillStyle=color;c.beginPath();c.arc(x,y,r,0,pi*2);c.fill()}
+function light(x,y,r,color){dot(x,y,r,grad(c.createRadialGradient(x,y,0,x,y,r),color,color.slice(0,7)+'00'))}
+function line(x,y,u,v,color,w=.5){c.strokeStyle=color;c.lineWidth=w;c.beginPath();c.moveTo(x,y);c.lineTo(u,v);c.stroke()}
+function poly(pts,color){c.fillStyle=color;c.beginPath();for(const p of pts)c.lineTo(...p);c.closePath();c.fill()}
+function terrain(pts,roughness){
+    function split(x,y,u,v){
+        if(u-x<.65)return [[x,y]]
+        const a=(x+u)/2,b=(y+v)/2+between(-1,1)*roughness*Math.pow(u-x,.67)
+        return split(x,y,a,b).concat(split(a,b,u,v))
+    }
+    return pts.slice(1).flatMap((p,i)=>split(...pts[i],...p)).concat([pts.at(-1)])
+}
+function pine(x,y,h,color){
+    const w=h*between(.118,.19)
+    const pts=[]
+    for(const d of [-1,1]){
+        let side=[[x,y-h]]
+        for(let j=.06;j<.97;j+=between(.022,.068)){
+            const length=w*Math.pow(j,.73)*between(.6,1.25)
+            const b=y-h+j*h
+            side.push([x+d*length*.15,b-h*.07],[x+d*length*.7,b-h*.018],
+                      [x+d*length,b+between(-.02,.032)*h],[x+d*length*.45,b+.006*h])
+            if(h>18)for(let a=0;a<6;a++){
+                let z=rand()
+                line(x+d*length*z,b-(1-z)*h*.05,x+d*length*(z+.18),b-(1-z)*h*.05+between(-.016,.04)*h,color,h*.007)
+            }
+        }
+        pts.push(...(d<0?side:side.reverse()))
+    }
+    poly(pts,color);line(x,y-h,x,y+1,color,h*.019)
+}
+function ridge(pts,rough,color,size=0){
+    const edge=terrain(pts,rough)
+    poly([[pts[0][0],H],...edge,[pts.at(-1)[0],H]],color)
+    if(size)for(const [x,y] of edge)if(rand()<2.8/size)pine(x,y+1,size*between(.28,1.18),color)
+}
+box(0,0,W,H,vertical(0,145,'#102032','#285066','#6e979f','#d9d4b9'))
+const mx=605,my=54
+light(mx,my,190,'#a7dbc257')
+for(let i=0;i<340;i++){
+    let x=rand()*W,y=rand()*99,r=.15+Math.pow(rand(),6)*.65
+    c.globalAlpha=between(.19,.94)*(1-y/140)
+    dot(x,y,r,'#fffde2')
+    if(r>.71){line(x-2,y,x+2,y,'#fffcd5',.24);line(x,y-2.6,x,y+2.6,'#fffcd5',.24)}
+}
+c.globalAlpha=1
+light(mx,my,82,'#fbefc082');light(mx,my,34,'#ffefb673')
+dot(mx,my,19.4,vertical(35,75,'#fffee6','#f5e6bd'))
+for(let i=0;i<54;i++){
+    const x=between(315,830), y=between(57,115),w=between(8,92)
+    box(x,y,w,between(.28,1.1),grad(c.createLinearGradient(x,y,x+w,y),'#ffe5c000','#ffe5c033','#ffe5c000'))
+}
+ridge([[0,60],[220,84],[400,67],[435,83],[507,66],[555,95],[610,81],[639,84],[734,52],[840,80],[860,72]],.44,vertical(58,122,'#416072','#9cb0ae'))
+ridge([[0,79],[240,83],[385,79],[410,90],[465,83],[568,109],[659,92],[787,59],[860,65]],.36,vertical(78,132,'#314d60','#91a6a7'),2)
+ridge([[0,102],[206,112],[363,83],[428,104],[488,101],[568,122],[660,113],[817,71],[860,80]],.31,vertical(83,139,'#213e51','#65838a'),4)
+ridge([[0,116],[229,110],[370,114],[493,135],[593,145],[642,127],[680,121],[760,100],[860,88]],.26,vertical(105,168,'#143042','#4e6b73'),8)
+ridge([[0,79],[119,106],[270,114],[421,140],[558,158],[625,146],[774,131],[860,88]],.33,vertical(110,182,'#102737','#244656'),13)
+// Lookout, balcony, cross bracing, antenna and lantern.
+const ink='#0a1b26', amber='#ffcc80'
+c.save();c.translate(711,82)
+for(let i of [-1,1]){
+    line(i*10,-1,i*15,40,ink,2.1)
+    line(i*10,1,-i*12,19,ink,1.45)
+    line(i*12,19,-i*15,38,ink,1.45)
+}
+box(-13,18,26,1.7,ink)
+box(-18,-2,36,3,ink);box(-12,-18,24,17,ink)
+box(-11,-16,22,8,'#c68244');box(-11,-15,14,7,amber)
+for(let i=-7;i<=10;i+=5)box(i,-17,.95,10,ink)
+poly([[-16,-17],[0,-24],[16,-17]],ink)
+line(-15,-17,0,-24,'#b6c5b5',.7)
+line(6,-21,6,-36,ink,.85);line(4,-32,8,-32,ink,.6)
+line(-18,-7,18,-7,ink,.8)
+for(let i=-18;i<=18;i+=4)line(i,-7,i,-2,ink,.7)
+line(-18,0,11,18,ink,1.15);line(-18,-3,11,15,ink,.55)
+light(-4,-12,22,'#ffaf4344');light(-6,-12,8,'#ffc56580')
+c.restore()
+ridge([[0,122],[120,136],[238,142],[397,157],[478,176],[562,178],[612,155],[659,143],[689,118],[721,114],[747,128],[830,104],[860,104]],.4,ink,7)
+for(const [x,y,h] of [[636,155,29],[654,151,41],[660,146,27],[681,126,22],[738,132,40],[752,136,34],[772,143,67],[811,140,71],[826,144,130],[848,150,93],[33,155,110],[51,164,88],[90,170,46]])pine(x,y,h,ink)
+const front='#06131c'
+ridge([[0,136],[161,162],[333,175],[617,180],[677,161],[753,151],[860,137]],.24,front,12)
+for(const [x,y,h] of [[739,171,41],[763,173,52],[787,168,94],[802,163,54],[836,163,91],[860,158,157],[7,166,128],[61,187,74]])pine(x,y,h,front)
+for(const [x,y,a] of [[537,59,4],[547,55,3.2],[554,60,2.4]]){
+    c.beginPath();c.moveTo(x-a,y-a*.42);c.quadraticCurveTo(x-1,y-a*.45,x,y+1);c.quadraticCurveTo(x+1,y-a*.53,x+a,y-a*.63);c.strokeStyle='#122935';c.lineWidth=.9;c.stroke()
+}
+if(mobile)c.translate(287,0)
+box(0,0,552,H,grad(c.createLinearGradient(0,0,mobile?355:552,0),'#091725da','#0d1e2dfa','#0d1e2de6','#0d1e2d93','#0d1e2d00'))
+const im=c.getImageData(0,0,W*S,H*S)
+for(let i=0;i<im.data.length;i+=4){
+    const v=(rand()+rand()-1)*10
+    for(let k=0;k<3;k++)im.data[i+k]+=v
+}
+c.putImageData(im,0,0)
+c.fillStyle='#f8f3e7';c.font=(mobile?44:54)+'px "Baskerville Old Face",Georgia,serif'
+c.fillText('Isaiah Anson',mobile?23:46,91)
+c.fillStyle=mobile?'#f4f5ef':'#c2d6d8';c.font='500 '+(mobile?18:16)+'px "Segoe UI",sans-serif';c.letterSpacing='.45px'
+c.fillText('AI Engineer',mobile?25:48,121)
+if(mobile){
+    canvas.style.width='min(538px,100%)'
+    document.querySelector('a').download='lookout-mobile.jpg'
+    document.querySelector('a').textContent='Save lookout-mobile.jpg'
+}
+document.querySelector('a').href=canvas.toDataURL('image/jpeg',.95)
+</script>
