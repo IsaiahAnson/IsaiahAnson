@@ -1,4 +1,11 @@
-<p><picture><source media="(max-width: 960px)" srcset="assets/lookout/lookout-mobile.svg" /><img src="assets/lookout/lookout.svg" width="100%" alt="Isaiah Anson · AI Engineer. A lit lookout tower above a moonlit forest." /></picture></p>
+<p>
+<picture>
+  <source media="(prefers-reduced-motion: reduce) and (max-width: 960px)" srcset="assets/lookout/lookout-mobile.jpg" />
+  <source media="(prefers-reduced-motion: reduce)" srcset="assets/lookout/lookout.jpg" />
+  <source media="(max-width: 960px)" srcset="assets/lookout/lookout-mobile.svg" />
+  <img src="assets/lookout/lookout.svg" width="100%" alt="Isaiah Anson · AI Engineer. A lit lookout tower above a moonlit forest." />
+</picture>
+</p>
 
 <h3><picture><source media="(max-width: 600px)" srcset="assets/lookout/flight-mobile.svg" /><img src="assets/lookout/flight.svg" width="39%" align="right" alt="" /></picture><img src="assets/lookout/pilot.svg" alt="" width="26" align="absmiddle" />&nbsp; Now building</h3>
 

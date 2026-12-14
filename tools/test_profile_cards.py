@@ -95,6 +95,10 @@ class DownloadsPanelTests(unittest.TestCase):
 class LookoutTests(unittest.TestCase):
     def test_animated_hero_reuses_original_art_for_both_sizes(self):
         readme = README.read_text(encoding="utf-8")
+        hero = readme.split("</picture>")[0]
+        self.assertEqual(hero.count("(prefers-reduced-motion: reduce)"), 2)
+        self.assertLess(hero.index("lookout-mobile.jpg"), hero.index("lookout.jpg"))
+        self.assertLess(hero.index("lookout.jpg"), hero.index("lookout-mobile.svg"))
         for mobile, stem in [(False, "lookout"), (True, "lookout-mobile")]:
             path = README.parent / "assets/lookout" / (stem + ".svg")
             self.assertIn("assets/lookout/" + path.name, readme)
@@ -107,7 +111,8 @@ class LookoutTests(unittest.TestCase):
 
     def test_mod_rows_align_icons_links_and_counts(self):
         text = README.read_text(encoding="utf-8")
-        table = ET.fromstring("<table>" + text.split("<details>")[1].split("<table>")[1].split("</table>")[0] + "</table>")
+        catalog = text.split("<details>")[1].split("</details>")[0]
+        table = ET.fromstring(catalog[catalog.index("<table>"):catalog.index("</table>") + len("</table>")])
         rows = [row.findall("td") for row in table.findall("tr") if row.find("td") is not None]
         self.assertEqual(len(rows), 10)
         for icon, description, downloads in rows:
