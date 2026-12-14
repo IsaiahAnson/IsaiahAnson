@@ -2,3 +2,6 @@
 tools/make_mods_downloads_card.py -linguist-detectable
 tools/profile_cards.py -linguist-detectable
 tools/build_readme.py -linguist-detectable
+tools/lookout.html -linguist-detectable
+tools/camp.html -linguist-detectable
+tools/downloads_lookout.py -linguist-detectable

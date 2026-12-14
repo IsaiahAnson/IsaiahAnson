@@ -1,25 +1,28 @@
 # GitHub profile README
 
-This repo is the public GitHub profile page. `README.md` is a stack of SVG panels from `assets/cavern/`, drawn
-by Python scripts in `tools/`, with real text and links under each panel. Everything here is public.
+This repo is the public GitHub profile page. Edit the text and links in `README.md` directly.
+The lookout illustration uses desktop and mobile crops. All published content is public.
 
 ## Parts
 
-- `README.md`: the panels, their alt text, and the text and links under each one. `build_cavern.py` writes it.
+- `README.md`: the profile, including one collapsed catalog of mod repositories.
+- `assets/lookout/`: the hero, project marks, section ornaments and lakeside footer. `tools/lookout.html` renders both hero sizes and `tools/camp.html` renders both campsite sizes.
+- `tools/downloads_lookout.py`: the current two-game graphic, generated for desktop and mobile.
 - `assets/`: the drawn panels (`assets/cavern/`), the earlier board (`assets/hud/`) and older cards and images.
-- `tools/build_cavern.py`: draws the panels and writes `README.md`. It embeds the art in `tools/cavern_art/` and
+- `tools/build_cavern.py`: rebuilds the previous design and overwrites `README.md`. It embeds the art in `tools/cavern_art/` and
   uses `build_readme.py` for lettering. It needs fontTools, Pillow and Windows fonts.
 - `tools/build_readme.py`, `tools/build_board.py`: drew the earlier boards. Running `build_board.py` puts the old
   README back.
-- `tools/downloads_panel.py`: draws the README's downloads panel. The daily job and `build_cavern.py` both use it.
+- `tools/downloads_panel.py`: draws the archived cavern panel for `build_cavern.py`.
   `build_cavern.py` saves the letter shapes and background it needs in `tools/downloads_panel_data.json`.
 - `tools/make_mods_downloads_card.py`, `tools/profile_cards.py`: the daily job and the older download cards.
 - `.github/workflows/downloads-card.yml`: redraws the panel and cards daily from Thunderstore and force-pushes them
-  to the `stats` branch. The README loads `downloads-panel.svg` from there.
+  to the `stats` branch. The README loads `downloads-panel.svg` and `downloads-mobile.svg` from there.
 
 ## Commands
 
-- README: `python tools/build_cavern.py` (add `--preview preview.html` for a dark and light preview page).
+- Hero: open `tools/lookout.html` in Chrome on Windows with Baskerville Old Face installed. Save both the default and `?mobile` versions in `assets/lookout/`.
+- Footer: open `tools/camp.html` and save both SVGs in `assets/lookout/`. Keep the reduced-motion rule.
 - Cards: `python tools/make_mods_downloads_card.py --out-dir out --readme README.md`
 - Tests: `python -m unittest discover -s tools -p "test_*.py"`
 
@@ -28,14 +31,12 @@ by Python scripts in `tools/`, with real text and links under each panel. Everyt
 1. **Public page, public facts only.** No email, phone, home address, machine path, token or private
    detail in the README, alt text, SVGs or scripts. Link only to public repos and pages.
 2. **Figures are live or rounded down.** The downloads panel is live and carries its own date. Counts typed
-   into `build_cavern.py` are a snapshot from the date in `AS_OF`, and the README and the mods panel only show
-   them rounded down ("4.4K+"), so they stay true as downloads grow. Don't put an exact count in README text.
+   into the README are snapshots rounded down ("4.4K+"), so they stay true as downloads grow. Don't put an exact count in README text.
    The tools dashboard stays labelled as demo data.
 3. **The text lives in the alt text and under each panel.** Text inside an image can't be selected. Every image
    keeps an alt that says what the image says. A redraw that changes words in an SVG changes the alt and the
    text under the panel too.
-4. **Rows stay on one line.** The three link buttons at the bottom of `README.md` stay on one line with no
-   spaces between them, or the row breaks apart.
+4. **Mobile layout.** Keep both sizes of the hero and downloads panel. Test the native mod dropdown in both themes.
 5. **The card job writes nothing on failure.** `make_mods_downloads_card.py` and the modules it imports use the
    standard library only, and exit with an error when a count cannot be read or an image cannot be drawn, so the
    last good images stay. Don't add a fallback
