@@ -7,24 +7,40 @@
 </picture>
 </p>
 
-<h3><picture><source media="(max-width: 600px)" srcset="assets/lookout/flight-mobile.svg" /><img src="assets/lookout/flight.svg" width="39%" align="right" alt="" /></picture><img src="assets/lookout/pilot.svg" alt="" width="26" align="absmiddle" />&nbsp; Now building</h3>
+<h3><img src="assets/lookout/pilot.svg" width="22" height="22" align="absmiddle" alt="" />&nbsp; Now building</h3>
+
+<p><b>RunPilot</b> lets AI coding agents playtest game mechanics and mods autonomously. They can reproduce bugs, use logs and screenshots to trace the cause, and rerun the same tests to verify fixes.</p>
 
 <p>
 <picture>
   <source media="(prefers-reduced-motion: reduce)" srcset="assets/lookout/runpilot-banner.webp" />
   <img src="assets/lookout/runpilot-banner.svg" width="100%" alt="RunPilot. A game controller connects to a test results graph." />
-</picture><br />
-<b>RunPilot</b> lets AI coding agents playtest game mechanics and mods autonomously. They can reproduce bugs, use logs and screenshots to trace the cause, and rerun the same tests to verify fixes.</p>
+</picture>
+</p>
 
-<h3><picture><source media="(max-width: 600px)" srcset="assets/lookout/range-mobile.svg" /><img src="assets/lookout/range.svg" width="39%" align="right" alt="" /></picture><img src="assets/lookout/tools.svg" alt="" width="26" align="absmiddle" />&nbsp; Developer tools</h3>
+<h3><img src="assets/lookout/tools.svg" width="22" height="22" align="absmiddle" alt="" />&nbsp; Developer tools</h3>
 
-<p><img src="assets/lookout/agentichq.svg" width="34" align="left" alt="" /><a href="https://github.com/IsaiahAnson/AgenticHQ"><b>AgenticHQ</b></a> &nbsp;·&nbsp; Node.js<br />Run local coding agents, schedule routines and see what each agent worked on.</p>
-
-<p><img src="assets/lookout/assetmanagement.svg" width="34" align="left" alt="" /><a href="https://github.com/IsaiahAnson/AssetManagement"><b>AssetManagement</b></a> &nbsp;·&nbsp; Next.js · PostgreSQL<br />Track equipment handoffs, approvals and custody history. The demo uses sample data.</p>
-
-<p><img src="assets/lookout/databasebuddy.svg" width="34" align="left" alt="" /><a href="https://github.com/IsaiahAnson/DatabaseBuddy"><b>DatabaseBuddy</b></a> &nbsp;·&nbsp; Pipedream · OpenAI<br />Sort OneDrive documents into Notion databases by topic.</p>
-
-<p><img src="assets/lookout/secondnature.svg" width="34" align="left" alt="" /><a href="https://github.com/IsaiahAnson/SecondNature"><b>SecondNature</b></a> &nbsp;·&nbsp; HTML · JavaScript<br />Practice recall with spaced review sessions in a single HTML file.</p>
+<table>
+  <tr>
+    <td width="54" align="center"><img src="assets/lookout/agentichq.svg" width="27" height="36" align="absmiddle" alt="" /></td>
+    <td><a href="https://github.com/IsaiahAnson/AgenticHQ"><b>AgenticHQ</b></a> · Node.js<br />Run local coding agents, schedule routines and review their work.</td>
+  </tr>
+  <tr>
+    <td width="54" align="center"><img src="assets/lookout/assetmanagement.svg" width="27" height="36" align="absmiddle" alt="" /></td>
+    <td><a href="https://github.com/IsaiahAnson/AssetManagement"><b>AssetManagement</b></a> · Next.js · PostgreSQL<br />Track equipment custody, handoffs and approvals. The demo uses sample data.</td>
+  </tr>
+  <tr>
+    <td width="54" align="center"><img src="assets/lookout/databasebuddy.svg" width="27" height="36" align="absmiddle" alt="" /></td>
+    <td><a href="https://github.com/IsaiahAnson/DatabaseBuddy"><b>DatabaseBuddy</b></a> · Pipedream · OpenAI<br />Sort OneDrive documents into Notion databases by topic.</td>
+  </tr>
+  <tr>
+    <td width="54" align="center"><img src="assets/lookout/secondnature.svg" width="27" height="36" align="absmiddle" alt="" /></td>
+    <td><a href="https://github.com/IsaiahAnson/SecondNature"><b>SecondNature</b></a> · HTML · JavaScript<br />Practice recall with spaced review sessions in a single HTML file.</td>
+  </tr>
+  <tr>
+    <td colspan="2" width="940" align="center"><a href="https://github.com/IsaiahAnson?tab=repositories">All repositories →</a></td>
+  </tr>
+</table>
 
 <p>
 <picture>
@@ -96,12 +112,12 @@
 
 </details>
 
-<h3><picture><source media="(max-width: 600px)" srcset="assets/lookout/signal-mobile.svg" /><img src="assets/lookout/signal.svg" width="39%" align="right" alt="" /></picture><img src="assets/lookout/endpoint.svg" alt="" width="26" align="absmiddle" />&nbsp; Endpoint support</h3>
+<h3><img src="assets/lookout/endpoint.svg" width="22" height="22" align="absmiddle" alt="" />&nbsp; Endpoint support</h3>
 
 <p>I’ve worked in federal IT since 2022, supporting DOE and Treasury. My Tier 2/3 work covers Mac, iPad and Windows enrollment, device management and sign-in issues.</p>
 
-<p>Intune · Apple Business Manager · SCCM · Entra ID · BitLocker · Microsoft 365</p>
+<p>Intune · Apple Business Manager · SCCM · Entra ID · BitLocker · Microsoft&nbsp;365</p>
 
-<p><b>Open to Tier 2 and endpoint roles</b> · Washington, D.C. area · <a href="https://linkedin.com/in/isaiah-anson-b6544514b">LinkedIn</a> · <a href="https://github.com/IsaiahAnson?tab=repositories">All repositories</a></p>
+<p><b>Open to Tier 2 and endpoint roles</b> · Washington, D.C.&nbsp;area · <a href="https://linkedin.com/in/isaiah-anson-b6544514b">LinkedIn</a></p>
 
 <p><picture><source media="(max-width: 960px)" srcset="assets/lookout/camp-mobile.svg" /><img src="assets/lookout/camp.svg" width="100%" alt="A fox by the campfire beside a mountain lake under the northern lights." /></picture></p>
