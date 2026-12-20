@@ -236,7 +236,7 @@ for(const mobile of [false,true]){
     }
     const scene='<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="'+w+'" height="128" viewBox="0 0 '+w+' 128">'+
       '<title>A fox by a campfire under the northern lights.</title>'+
-      '<style>.ember{fill:#ffd486;opacity:0;animation:drift 3s linear infinite}.flame{animation:warmth 3.6s ease-in-out infinite}@keyframes drift{0%{opacity:0}10%{opacity:1;transform:translate(-1px,-5px)}40%{transform:translate(1px,-14px)}65%{opacity:.84;transform:translate(-5px,-21px)}100%{opacity:0;transform:translate(-9px,-33px)}}@keyframes warmth{0%,100%{opacity:.24}24%,61%{opacity:.65}30%,54%,82%{opacity:.18}37%,95%{opacity:.45}}@media(prefers-reduced-motion:reduce){.ember,.flame{animation:none}}</style>'+
+      '<style>.ember{fill:#ffd486;opacity:0;animation:drift 3s linear infinite}.flame{opacity:.4;animation:warmth 3.6s ease-in-out infinite}@keyframes drift{0%{opacity:0}10%{opacity:1;transform:translate(-1px,-5px)}40%{transform:translate(1px,-14px)}65%{opacity:.84;transform:translate(-5px,-21px)}100%{opacity:0;transform:translate(-9px,-33px)}}@keyframes warmth{0%,100%{opacity:.24}24%,61%{opacity:.65}30%,54%,82%{opacity:.18}37%,95%{opacity:.45}}@media(prefers-reduced-motion:reduce){.ember{display:none}.flame{animation:none;opacity:.4}}</style>'+
       '<image width="'+w+'" height="128" xlink:href="'+crop.toDataURL('image/webp',.95)+'"/>'+
       '<defs><radialGradient id="glow"><stop stop-color="#ffce6b" stop-opacity=".66"/><stop offset="1" stop-color="#f96419" stop-opacity="0"/></radialGradient></defs>'+
       '<circle class="flame" cx="'+(624-x0)+'" cy="98" r="36" fill="url(#glow)"/>'+bits+'</svg>'

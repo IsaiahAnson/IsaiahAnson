@@ -116,8 +116,12 @@ class LookoutTests(unittest.TestCase):
         rows = [row.findall("td") for row in table.findall("tr") if row.find("td") is not None]
         self.assertEqual(len(rows), 10)
         for icon, description, downloads in rows:
-            self.assertEqual(icon.find("img").get("width"), "18")
-            self.assertIsNotNone(description.find("a"))
+            icon_link = icon.find("a")
+            desc_link = description.find("a")
+            self.assertIsNotNone(icon_link)
+            self.assertIsNotNone(desc_link)
+            self.assertEqual(icon_link.get("href"), desc_link.get("href"))
+            self.assertEqual(icon_link.find("img").get("width"), "24")
             self.assertEqual(downloads.get("align"), "right")
 
     def test_profile_art_and_role(self):
@@ -131,10 +135,39 @@ class LookoutTests(unittest.TestCase):
                 ET.parse(path)
 
     def test_both_camp_sizes_are_self_contained_and_respect_reduced_motion(self):
+        readme = README.read_text(encoding="utf-8")
+        camp = readme.split("<picture>")[-1].split("</picture>")[0]
+        self.assertEqual(camp.count("(prefers-reduced-motion: reduce)"), 2)
+        self.assertLess(camp.index("camp-mobile.webp"), camp.index("camp.webp"))
+        self.assertLess(camp.index("camp.webp"), camp.index("camp-mobile.svg"))
         for filename in ("camp.svg", "camp-mobile.svg"):
-            svg = ET.parse(README.parent / "assets/lookout" / filename)
-            self.assertIn("prefers-reduced-motion:reduce", svg.find("{*}style").text)
-            self.assertTrue(svg.find("{*}image").get("{http://www.w3.org/1999/xlink}href").startswith("data:image/"))
+            path = README.parent / "assets/lookout" / filename
+            svg = ET.parse(path)
+            style = svg.find("{*}style").text
+            self.assertIn("prefers-reduced-motion:reduce", style)
+            self.assertIn(".flame{animation:none;opacity:.4}", style)
+            self.assertIn(".ember{display:none}", style)
+            src = svg.find("{*}image").get("{http://www.w3.org/1999/xlink}href")
+            self.assertTrue(src.startswith("data:image/"))
+            self.assertEqual(base64.b64decode(src.split(",")[1]), path.with_suffix(".webp").read_bytes())
+
+    def test_downloads_lookout_keeps_stars_clear_of_text_zones(self):
+        for mobile in (True, False):
+            svg = ET.fromstring(downloads_lookout.draw(mods(24714, 1000), "December 19, 2026", mobile=mobile))
+            stars = svg.findall("{*}circle")
+            self.assertGreater(len(stars), 0)
+            for star in stars:
+                cx, cy = int(star.get("cx")), int(star.get("cy"))
+                self.assertFalse(downloads_lookout._in_text_zone(cx, cy, mobile), (mobile, cx, cy))
+
+    def test_downloads_lookout_uses_tspan_for_downloads_label_below_one_million(self):
+        for mobile in (True, False):
+            svg = ET.fromstring(downloads_lookout.draw(mods(24714, 1000), "December 19, 2026", mobile=mobile))
+            tspans = svg.findall(".//{*}tspan")
+            self.assertEqual([t.text for t in tspans], ["downloads"])
+            big = ET.fromstring(downloads_lookout.draw(mods(1_234_567, 1000), "December 19, 2026", mobile=mobile))
+            self.assertEqual(big.findall(".//{*}tspan"), [])
+            self.assertIn("downloads", [t.text for t in big.findall("{*}text")])
 
     def test_both_sizes_show_the_same_split_and_total(self):
         for mobile in (True, False):
@@ -160,11 +193,13 @@ class LookoutTests(unittest.TestCase):
         text = README.read_text(encoding="utf-8")
         self.assertEqual(text.count("<details>"), 1)
         catalog = text.split("<details>")[1].split("</details>")[0]
+        outside = text.split("<details>")[0] + text.split("</details>")[1]
         for repo in [x[0] for x in job.MODS] + ["FA-Remaster"]:
             url = "https://github.com/IsaiahAnson/" + repo
-            self.assertEqual(text.count(url), 1)
-            self.assertIn(url, catalog)
-        self.assertNotIn("IsaiahAnson/RunPilot", text)
+            self.assertNotIn(url, outside)
+            self.assertEqual(catalog.count(f'href="{url}"'), 2)  # icon + title link
+        self.assertIn('href="https://github.com/IsaiahAnson/RunPilot"', text)
+        self.assertIn("https://thunderstore.io/c/repo/p/MentalizePez/REPOPathfinder/", catalog)
 
 
 class DailyJobTests(unittest.TestCase):
