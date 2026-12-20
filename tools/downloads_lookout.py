@@ -7,9 +7,29 @@ GAMES = ("R.E.P.O.", "Grain Rot")
 INK, MUTED, GOLD, SEA = "#f8f3e7", "#bed0d8", "#edc58d", "#78b9bb"
 
 
+def _in_text_zone(x, y, mobile):
+    """Keep background stars clear of numbers, labels, subtitle, and bar."""
+    if mobile:
+        return (
+            (12 <= x <= 348 and 8 <= y <= 72)       # total + downloads + subtitle
+            or (12 <= x <= 105 and 72 <= y <= 96)   # R.E.P.O. label
+            or (255 <= x <= 348 and 72 <= y <= 96)  # Grain Rot label
+            or (12 <= x <= 348 and 92 <= y <= 114)  # progress bar
+            or ((x <= 105 or x >= 255) and 112 <= y <= 138)  # counts
+        )
+    return (
+        (16 <= x <= 326 and 12 <= y <= 84)          # total + downloads + subtitle
+        or (348 <= x <= 445 and 24 <= y <= 48)      # R.E.P.O. label
+        or (735 <= x <= 842 and 24 <= y <= 48)      # Grain Rot label
+        or (348 <= x <= 842 and 44 <= y <= 66)      # progress bar
+        or ((348 <= x <= 450 or 730 <= x <= 842) and 64 <= y <= 90)  # counts
+    )
+
+
 def horizon(w, h):
     """Draw the treeline below the numbers. Keep the entire reading area clear."""
     rng = Random(728)
+    mobile = w <= 400
     parts = [
         '<defs><linearGradient id="twilight" x2="0" y2="1">'
         '<stop stop-color="#0b1c2b"/><stop offset=".63" stop-color="#132e40"/>'
@@ -18,8 +38,12 @@ def horizon(w, h):
     ]
     for _ in range(w // 6):
         cx, cy = rng.randrange(w), rng.randrange(h - 12)
-        parts.append(f'<circle cx="{cx}" cy="{cy}" r="{rng.uniform(.26,.85):.1f}" '
-                     f'fill="#e2f5ed" opacity="{rng.uniform(.12,.44):.2f}"/>')
+        r = rng.uniform(.26, .85)
+        op = rng.uniform(.12, .44)
+        if _in_text_zone(cx, cy, mobile):
+            continue
+        parts.append(f'<circle cx="{cx}" cy="{cy}" r="{r:.1f}" '
+                     f'fill="#e2f5ed" opacity="{op:.2f}"/>')
     # Vary the ridges by hand to place the summits between the columns.
     if w > 400:
         behind = 'M0 70L42 99L130 89L211 100L322 83L407 101L499 86L530 92L580 68L619 83L666 78L735 98L860 75'
@@ -66,13 +90,18 @@ def draw(mods, as_of, *, mobile=False):
     y = 104 if mobile else 56
     width = right - left
     split = round(width * games[a] / total, 3) if total else 0
-    label(pad, 39 if mobile else 47, f"{total:,}", 32 if mobile else 36,
-          style='font-family="Georgia, serif"')
-    offset = 18 * len(f"{total:,}") + 12
+    y_num = 39 if mobile else 47
+    sz_num = 32 if mobile else 36
     if total < 1_000_000:
-        label(pad + offset, 37 if mobile else 45, "downloads", 17)
+        out.append(
+            f'<text x="{pad}" y="{y_num}" font-size="{sz_num}" fill="{INK}" '
+            f'text-anchor="start" font-family="Georgia, serif">{escape(f"{total:,}")}'
+            '<tspan dx="10" dy="-2" font-size="17" '
+            'font-family="Segoe UI, Helvetica, Arial, sans-serif">downloads</tspan></text>'
+        )
     else:
-        label(right if mobile else 315, 37 if mobile else 45, "downloads", 15, INK, "end")
+        label(pad, y_num, f"{total:,}", sz_num, style='font-family="Georgia, serif"')
+        label(right if mobile else 315, y_num - 2, "downloads", 15, INK, "end")
     label(pad, 63 if mobile else 74, f"Thunderstore  ·  {len(mods)} mods  ·  {as_of}", 13 if mobile else 14, MUTED)
     if not mobile:
         out.append('<path d="M335 14V40M335 62V86" stroke="#52717b"/>'
