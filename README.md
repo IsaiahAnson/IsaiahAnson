@@ -37,7 +37,7 @@
   </tr>
   <tr>
     <td width="54" align="center"><a href="https://github.com/IsaiahAnson/SecondNature"><img src="assets/lookout/secondnature.svg" width="27" height="36" align="absmiddle" alt="" /></a></td>
-    <td><a href="https://github.com/IsaiahAnson/SecondNature"><b>SecondNature</b></a><br /><sub>HTML · JavaScript</sub><br />Practice recall with spaced review sessions in a single HTML file.</td>
+    <td><a href="https://github.com/IsaiahAnson/SecondNature"><b>SecondNature</b></a><br /><sub>HTML · JavaScript · Template</sub><br />Practice recall with spaced review sessions in a single HTML file.</td>
   </tr>
   <tr>
     <td colspan="2" width="940" align="center"><a href="https://github.com/IsaiahAnson?tab=repositories">All repositories →</a></td>
@@ -47,12 +47,12 @@
 <p>
 <picture>
   <source media="(max-width: 960px)" srcset="https://raw.githubusercontent.com/IsaiahAnson/IsaiahAnson/stats/downloads-mobile.svg" />
-  <img src="https://raw.githubusercontent.com/IsaiahAnson/IsaiahAnson/stats/downloads-panel.svg" width="100%" alt="48K+ Thunderstore downloads across nine mods. R.E.P.O. has 34K+ and Grain Rot has 14K+. Counts update daily." />
+  <img src="https://raw.githubusercontent.com/IsaiahAnson/IsaiahAnson/stats/downloads-panel.svg" width="100%" alt="49K+ Thunderstore downloads across nine mods. R.E.P.O. has 34K+ and Grain Rot has 14K+. Counts update daily." />
 </picture>
 </p>
 
 <details>
-<summary><b>Browse all 10 mods</b> &nbsp;·&nbsp; 9 on Thunderstore · Mentalize</summary>
+<summary><b>Browse all 10 mods</b> &nbsp;·&nbsp; 9 on Thunderstore</summary>
 
 <br />
 
