@@ -47,12 +47,12 @@
 <p>
 <picture>
   <source media="(max-width: 960px)" srcset="https://raw.githubusercontent.com/IsaiahAnson/IsaiahAnson/stats/downloads-mobile.svg" />
-  <img src="https://raw.githubusercontent.com/IsaiahAnson/IsaiahAnson/stats/downloads-panel.svg" width="100%" alt="49K+ Thunderstore downloads across nine mods. R.E.P.O. has 34K+ and Grain Rot has 14K+. Counts update daily." />
+  <img src="https://raw.githubusercontent.com/IsaiahAnson/IsaiahAnson/stats/downloads-panel.svg" width="100%" alt="49K+ Thunderstore downloads across twelve mods. R.E.P.O. has 35K+, Grain Rot has 14K+ and Risk of Rain 2 has 100+. Counts update daily." />
 </picture>
 </p>
 
 <details>
-<summary><b>Browse all 10 mods</b> &nbsp;·&nbsp; 9 on Thunderstore</summary>
+<summary><b>Browse all 13 mods</b> &nbsp;·&nbsp; 12 on Thunderstore</summary>
 
 <br />
 
@@ -61,12 +61,12 @@
   <tr>
     <td width="46" align="center"><a href="https://github.com/IsaiahAnson/REPOPerformanceKit"><img src="assets/proj-repoperformancekit.png" width="24" height="24" alt="" /></a></td>
     <td><a href="https://github.com/IsaiahAnson/REPOPerformanceKit"><b>REPOPerformanceKit</b></a><br />Tune Unity performance from one config file.</td>
-    <td align="right">24K+</td>
+    <td align="right">25K+</td>
   </tr>
   <tr>
     <td width="46" align="center"><a href="https://github.com/IsaiahAnson/REPOPathfinder"><img src="assets/proj-repopathfinder.png" width="24" height="24" alt="" /></a></td>
     <td><a href="https://github.com/IsaiahAnson/REPOPathfinder"><b>REPOPathfinder</b></a><br />Follow a trail to extraction or the truck. (<a href="https://thunderstore.io/c/repo/p/MentalizePez/REPOPathfinder/">MentalizePez on Thunderstore</a>)</td>
-    <td align="right">7.7K+</td>
+    <td align="right">7.8K+</td>
   </tr>
   <tr>
     <td width="46" align="center"><a href="https://github.com/IsaiahAnson/REPOBlacklist"><img src="assets/proj-repoblacklist.png" width="24" height="24" alt="" /></a></td>
@@ -82,7 +82,7 @@
   <tr>
     <td width="46" align="center"><a href="https://github.com/IsaiahAnson/CoinBeams"><img src="assets/proj-coinbeams.png" width="24" height="24" alt="" /></a></td>
     <td><a href="https://github.com/IsaiahAnson/CoinBeams"><b>CoinBeams</b></a><br />Spot coins and artifacts with beams of light.</td>
-    <td align="right">3.5K+</td>
+    <td align="right">3.6K+</td>
   </tr>
   <tr>
     <td width="46" align="center"><a href="https://github.com/IsaiahAnson/RotVitals"><img src="assets/proj-rotvitals.png" width="24" height="24" alt="" /></a></td>
@@ -103,6 +103,22 @@
     <td width="46" align="center"><a href="https://github.com/IsaiahAnson/RotScaling"><img src="assets/proj-rotscaling.png" width="24" height="24" alt="" /></a></td>
     <td><a href="https://github.com/IsaiahAnson/RotScaling"><b>RotScaling</b></a><br />Scale enemy difficulty with dungeon depth.</td>
     <td align="right">800+</td>
+  </tr>
+  <tr><th colspan="2" width="800" align="left">Risk of Rain 2 · <a href="https://thunderstore.io/c/riskofrain2/p/Mentalize/">Thunderstore</a></th><th align="right"><img src="assets/lookout/download.svg" width="16" height="16" alt="Downloads" title="Downloads" /></th></tr>
+  <tr>
+    <td width="46" align="center"><a href="https://github.com/IsaiahAnson/ShamanUnofficialPatch"><img src="assets/proj-shamanunofficialpatch.png" width="24" height="24" alt="" /></a></td>
+    <td><a href="https://github.com/IsaiahAnson/ShamanUnofficialPatch"><b>ShamanUnofficialPatch</b></a><br />Lets the deprecated Shaman mod load on game version 1.5.x.</td>
+    <td align="right">100+</td>
+  </tr>
+  <tr>
+    <td width="46" align="center"><a href="https://github.com/IsaiahAnson/GameGuards"><img src="assets/proj-gameguards.png" width="24" height="24" alt="" /></a></td>
+    <td><a href="https://github.com/IsaiahAnson/GameGuards"><b>GameGuards</b></a><br />Helps mods load, stops repeated errors and cleans up looping sounds. Public beta.</td>
+    <td align="right">5+</td>
+  </tr>
+  <tr>
+    <td width="46" align="center"><a href="https://github.com/IsaiahAnson/HangLimits"><img src="assets/proj-hanglimits.png" width="24" height="24" alt="" /></a></td>
+    <td><a href="https://github.com/IsaiahAnson/HangLimits"><b>HangLimits</b></a><br />Limits damage chains, blasts and enemy spawns to help prevent freezes. Public beta.</td>
+    <td align="right">5+</td>
   </tr>
   <tr><th colspan="3" align="left">Supreme Commander · GitHub only</th></tr>
   <tr>
