@@ -7,7 +7,8 @@ The lookout illustration uses desktop and mobile crops. All published content is
 
 - `README.md`: the profile, including one collapsed catalog of mod repositories.
 - `assets/lookout/`: the hero, project marks, section ornaments and lakeside footer. `tools/lookout.html` renders both hero sizes and `tools/camp.html` renders both campsite sizes.
-- `tools/downloads_lookout.py`: the current two-game graphic, generated for desktop and mobile.
+- `tools/downloads_lookout.py`: the current downloads graphic, one colour per game, generated for desktop and mobile.
+  A new game needs a colour in `GAMES` there and in `tools/profile_cards.py`.
 - `assets/`: the drawn panels (`assets/cavern/`), the earlier board (`assets/hud/`) and older cards and images.
 - `tools/build_cavern.py`: rebuilds the previous design and overwrites `README.md`. It embeds the art in `tools/cavern_art/` and
   uses `build_readme.py` for lettering. It needs fontTools, Pillow and Windows fonts.

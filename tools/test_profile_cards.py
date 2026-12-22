@@ -58,15 +58,20 @@ def mods(top=23709, others=100):
     return [(name, game, top if i == 0 else others) for i, (name, _, _, game) in enumerate(job.MODS)]
 
 
+def archived_mods(top=23709, others=100):
+    """The nine mods on the archived cavern panel, which stays as it was drawn."""
+    return [row for row in mods(top, others) if row[1] in downloads_panel.GAMES]
+
+
 class DownloadsPanelTests(unittest.TestCase):
     def test_shows_the_given_counts_and_date(self):
-        svg = downloads_panel.draw(mods(23709, 100), "January 2, 2027")
+        svg = downloads_panel.draw(archived_mods(23709, 100), "January 2, 2027")
         title = ET.fromstring(svg).find("{http://www.w3.org/2000/svg}title").text
         self.assertIn("24,509 across 9 published mods as of January 2, 2027, 98% of the way to 25,000", title)
         self.assertNotIn("@@", svg)
 
     def test_every_reference_points_at_one_element(self):
-        svg = downloads_panel.draw(mods(), "January 2, 2027")
+        svg = downloads_panel.draw(archived_mods(), "January 2, 2027")
         ids = re.findall(r'\bid="([^"]+)"', svg)
         self.assertEqual(len(ids), len(set(ids)))
         self.assertLessEqual(set(re.findall(r"url\(#([^)]+)\)", svg)) | set(re.findall(r'href="#([^"]+)"', svg)), set(ids))
@@ -76,20 +81,21 @@ class DownloadsPanelTests(unittest.TestCase):
             self.assertEqual(downloads_panel.next_goal(total), goal)
 
     def test_never_says_100_percent_before_the_milestone(self):
-        self.assertIn(", 99% of the way to 50,000", downloads_panel.draw(mods(49_999, 0), "January 2, 2027"))
+        self.assertIn(", 99% of the way to 50,000", downloads_panel.draw(archived_mods(49_999, 0), "January 2, 2027"))
 
     def test_liquid_stays_inside_the_tube_at_any_count(self):
         for top in (0, 7, 950, 23_709, 24_001, 38_000, 1_234_567):
-            svg = downloads_panel.draw(mods(top, 0), "January 2, 2027")
+            svg = downloads_panel.draw(archived_mods(top, 0), "January 2, 2027")
             levels = [float(y) for y in re.findall(r'<rect x="[\d.]+" y="([\d.]+)" width="50" height="[\d.]+" fill="url\(#liq', svg)]
             self.assertEqual(len(levels), 9)
             self.assertTrue(all(340 <= y <= 516 for y in levels), (top, levels))
 
-    def test_every_published_mod_has_a_label_an_icon_and_a_known_game(self):
+    def test_every_published_mod_has_an_icon_and_a_known_game(self):
         for name, _, _, game in job.MODS:
-            self.assertIn(name, downloads_panel.LABELS)
-            self.assertIn(game, downloads_panel.GAMES)
+            self.assertIn(game, downloads_lookout.GAMES)
             self.assertTrue((README.parent / "assets" / f"proj-{name.lower()}.png").is_file(), name)
+        for name, _, _ in archived_mods():
+            self.assertIn(name, downloads_panel.LABELS)
 
 
 class LookoutTests(unittest.TestCase):
@@ -114,7 +120,7 @@ class LookoutTests(unittest.TestCase):
         catalog = text.split("<details>")[1].split("</details>")[0]
         table = ET.fromstring(catalog[catalog.index("<table>"):catalog.index("</table>") + len("</table>")])
         rows = [row.findall("td") for row in table.findall("tr") if row.find("td") is not None]
-        self.assertEqual(len(rows), 10)
+        self.assertEqual(len(rows), len(job.MODS) + 1)  # FA-Remaster is on GitHub only
         for icon, description, downloads in rows:
             icon_link = icon.find("a")
             desc_link = description.find("a")
@@ -169,27 +175,47 @@ class LookoutTests(unittest.TestCase):
             self.assertEqual(big.findall(".//{*}tspan"), [])
             self.assertIn("downloads", [t.text for t in big.findall("{*}text")])
 
+    def bar(self, rows, mobile):
+        """(x, width, colour) of each part of the bar, without the background."""
+        svg = ET.fromstring(downloads_lookout.draw(rows, "January 2, 2027", mobile=mobile))
+        return [(float(r.get("x")), float(r.get("width")), r.get("fill")) for r in svg.findall("{*}rect")[1:]]
+
     def test_both_sizes_show_the_same_split_and_total(self):
         for mobile in (True, False):
             svg = ET.fromstring(downloads_lookout.draw(mods(1000, 100), "January 2, 2027", mobile=mobile))
             title = svg.find("{*}title").text
-            self.assertIn("1,800 across 9 published mods", title)
-            self.assertIn("R.E.P.O. 1,200, Grain Rot 600", title)
-            rects = svg.findall("{*}rect")
-            widths = [float(rect.get("width")) for rect in rects]
-            self.assertAlmostEqual(widths[1], sum(widths[2:]), places=2)
-            self.assertAlmostEqual(widths[2] / widths[1], 2 / 3, places=4)
+            self.assertIn("2,100 across 12 published mods", title)
+            self.assertIn("R.E.P.O.: 1,200. Grain Rot: 600. Risk of Rain 2: 300.", title)
+            texts = [t.text for t in svg.findall("{*}text")]
+            for game, count in (("R.E.P.O.", "1,200"), ("Grain Rot", "600"), ("Risk of Rain 2", "300")):
+                self.assertEqual(texts[texts.index(game) + 1], count)
+            parts = self.bar(mods(1000, 100), mobile)
+            self.assertEqual([p[2] for p in parts], list(downloads_lookout.GAMES.values()))
+            self.assertAlmostEqual(parts[0][1] / parts[1][1], 2, places=3)
+            self.assertAlmostEqual(parts[1][1] / parts[2][1], 2, places=3)
+
+    def test_a_small_share_stays_visible_and_the_bar_keeps_its_length(self):
+        def rows(*counts):
+            return [(game, game, n) for game, n in zip(downloads_lookout.GAMES, counts)]
+        for mobile in (True, False):
+            even, small = self.bar(rows(1, 1, 1), mobile), self.bar(rows(35_000, 14_000, 1), mobile)
+            self.assertGreaterEqual(small[2][1], 4)
+            self.assertEqual(small[0][0], even[0][0])
+            self.assertAlmostEqual(sum(small[2][:2]), sum(even[2][:2]), places=2)
+            for before, after in zip(small, small[1:]):
+                self.assertAlmostEqual(after[0] - sum(before[:2]), 2, places=2)  # a gap between the parts
+            self.assertEqual(len(self.bar(rows(5, 5, 0), mobile)), 2)  # a game at zero draws nothing
 
     def test_empty_counts_do_not_draw_a_fake_share(self):
-        svg = ET.fromstring(downloads_lookout.draw(mods(0, 0), "January 2, 2027"))
-        self.assertEqual(len(svg.findall("{*}rect")), 2)
+        for mobile in (True, False):
+            self.assertEqual(len(self.bar(mods(0, 0), mobile)), 1)  # the empty track
 
     def test_unexpected_data_fails(self):
         for rows in (mods(-1), mods()[:2], mods() + [("Unknown", "Other", 1)]):
             with self.assertRaises(ValueError):
                 downloads_lookout.draw(rows, "January 2, 2027")
 
-    def test_all_ten_mods_have_one_home(self):
+    def test_every_mod_has_one_home(self):
         text = README.read_text(encoding="utf-8")
         self.assertEqual(text.count("<details>"), 1)
         catalog = text.split("<details>")[1].split("</details>")[0]
@@ -200,6 +226,8 @@ class LookoutTests(unittest.TestCase):
             self.assertEqual(catalog.count(f'href="{url}"'), 2)  # icon + title link
         self.assertIn('href="https://github.com/IsaiahAnson/RunPilot"', text)
         self.assertIn("https://thunderstore.io/c/repo/p/MentalizePez/REPOPathfinder/", catalog)
+        published = len(job.MODS)
+        self.assertIn(f"<b>Browse all {published + 1} mods</b> &nbsp;·&nbsp; {published} on Thunderstore", catalog)
 
 
 class DailyJobTests(unittest.TestCase):
@@ -216,7 +244,7 @@ class DailyJobTests(unittest.TestCase):
             subprocess.run([sys.executable, "-B", "-S", "-E", job.__file__, "--out-dir", str(folder / "out"), "--readme", str(README),
                             "--counts", str(folder / "counts.json"), "--date", "2027-01-02"], check=True, capture_output=True)
             for file in ("downloads-panel.svg", "downloads-mobile.svg"):
-                self.assertIn("9,000 across 9 published mods as of January 2, 2027",
+                self.assertIn("12,000 across 12 published mods as of January 2, 2027",
                               (folder / "out" / file).read_text(encoding="utf-8"))
 
     def test_a_missing_count_writes_nothing(self):

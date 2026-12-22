@@ -3,27 +3,16 @@ from collections import Counter
 from html import escape
 from random import Random
 
-GAMES = ("R.E.P.O.", "Grain Rot")
-INK, MUTED, GOLD, SEA = "#f8f3e7", "#bed0d8", "#edc58d", "#78b9bb"
+# In bar order. Each game keeps its colour; the three also stay apart for colour-blind readers.
+GAMES = {"R.E.P.O.": "#edc58d", "Grain Rot": "#78b9bb", "Risk of Rain 2": "#9d8be8"}
+INK, MUTED = "#f8f3e7", "#bed0d8"
 
 
 def _in_text_zone(x, y, mobile):
-    """Keep background stars clear of numbers, labels, subtitle, and bar."""
+    """Keep background stars clear of the numbers, the labels and the bar."""
     if mobile:
-        return (
-            (12 <= x <= 348 and 8 <= y <= 72)       # total + downloads + subtitle
-            or (12 <= x <= 105 and 72 <= y <= 96)   # R.E.P.O. label
-            or (255 <= x <= 348 and 72 <= y <= 96)  # Grain Rot label
-            or (12 <= x <= 348 and 92 <= y <= 114)  # progress bar
-            or ((x <= 105 or x >= 255) and 112 <= y <= 138)  # counts
-        )
-    return (
-        (16 <= x <= 326 and 12 <= y <= 84)          # total + downloads + subtitle
-        or (348 <= x <= 445 and 24 <= y <= 48)      # R.E.P.O. label
-        or (735 <= x <= 842 and 24 <= y <= 48)      # Grain Rot label
-        or (348 <= x <= 842 and 44 <= y <= 66)      # progress bar
-        or ((348 <= x <= 450 or 730 <= x <= 842) and 64 <= y <= 90)  # counts
-    )
+        return 12 <= x <= 348 and 8 <= y <= 134
+    return 12 <= y <= 88 and (16 <= x <= 326 or 348 <= x <= 842)  # total on the left, games on the right
 
 
 def horizon(w, h):
@@ -62,6 +51,21 @@ def horizon(w, h):
     return ''.join(parts)
 
 
+def bar_parts(games, left, width, gap=2, least=4):
+    """(x, width, colour) for each game with downloads. A tiny share still gets a few pixels, so it can be seen."""
+    shown = [game for game in GAMES if games[game]]
+    total = sum(games.values())
+    room = width - gap * (len(shown) - 1)
+    tiny = [game for game in shown if room * games[game] / total < least]
+    rest = total - sum(games[game] for game in tiny)
+    parts, x = [], left
+    for game in shown:
+        length = least if game in tiny else (room - least * len(tiny)) * games[game] / rest
+        parts.append((x, length, GAMES[game]))
+        x += length + gap
+    return parts
+
+
 def draw(mods, as_of, *, mobile=False):
     games = Counter()
     for name, game, count in mods:
@@ -71,10 +75,9 @@ def draw(mods, as_of, *, mobile=False):
     if set(games) != set(GAMES):
         raise ValueError("Missing game metrics")
     total = sum(games.values())
-    a, b = GAMES
     w, h = (360, 150) if mobile else (860, 104)
     title = (f"Thunderstore downloads: {total:,} across {len(mods)} published mods as of {as_of}. "
-             f"{a} {games[a]:,}, {b} {games[b]:,}.")
+             + " ".join(f"{game}: {games[game]:,}." for game in GAMES))
     out = [f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {w} {h}" width="{w}" height="{h}" '
            f'font-family="Segoe UI, Helvetica, Arial, sans-serif" fill="{INK}" role="img">',
            f'<title>{escape(title)}</title>',
@@ -84,12 +87,10 @@ def draw(mods, as_of, *, mobile=False):
         out.append(f'<text x="{x}" y="{y}" font-size="{size}" fill="{color}" '
                    f'text-anchor="{anchor}" {style}>{escape(text)}</text>')
 
-    # One continuous strip shows the proportion attributable to each game.
+    # One bar shows each game's share, and the row under it names the games in the same order.
     pad = 20 if mobile else 30
     left, right = (pad if mobile else 359), w - pad
-    y = 104 if mobile else 56
-    width = right - left
-    split = round(width * games[a] / total, 3) if total else 0
+    y, column = (80, 105) if mobile else (33, 176)
     y_num = 39 if mobile else 47
     sz_num = 32 if mobile else 36
     if total < 1_000_000:
@@ -106,15 +107,11 @@ def draw(mods, as_of, *, mobile=False):
     if not mobile:
         out.append('<path d="M335 14V40M335 62V86" stroke="#52717b"/>'
                    '<path d="M335 42Q336 50 342 51Q336 52 335 60Q334 52 328 51Q334 50 335 42" fill="#f4c47c"/>')
-    label(left, y - 14, a, 15, GOLD)
-    label(right, y - 14, b, 15, SEA, "end")
-    out.append(f'<rect x="{left}" y="{y-4}" width="{width}" height="7" fill="#354957"/>')
-    if total:
-        for x, length, color in ((left, split, GOLD), (left + split, width - split, SEA)):
-            out.append(f'<rect x="{x}" y="{y-4}" width="{length:g}" height="7" fill="{color}"/>')
-        if 7 < split < width - 7:
-            out.append(f'<path transform="translate({left + split} {y-.5})" d="M0-7L5 0L0 7L-5 0Z" '
-                       'stroke="#102332" stroke-width="1.8" fill="#fff2ce"/>')
-    label(left, y + 27, f"{games[a]:,}", 16)
-    label(right, y + 27, f"{games[b]:,}", 16, INK, "end")
+    for x, length, color in bar_parts(games, left, right - left) or [(left, right - left, "#354957")]:
+        out.append(f'<rect x="{x:.3f}" y="{y - 4}" width="{length:.3f}" height="7" fill="{color}"/>')
+    for i, (game, color) in enumerate(GAMES.items()):
+        x = left + column * i
+        out.append(f'<path transform="translate({x + 4} {y + 23})" d="M0-6L4 0L0 6L-4 0Z" fill="{color}"/>')
+        label(x + 15, y + 28, game, 14 if mobile else 15, MUTED)
+        label(x + 15, y + 49, f"{games[game]:,}", 16)
     return "\n".join(out + ["</svg>\n"])

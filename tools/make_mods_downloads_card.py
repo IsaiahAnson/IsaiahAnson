@@ -32,6 +32,9 @@ MODS = [
     ("RotDurability", "Mentalize", "RotDurability", "Grain Rot"),
     ("GripandFlip", "Mentalize", "GripAndFlip", "Grain Rot"),
     ("RotScaling", "Mentalize", "RotScaling", "Grain Rot"),
+    ("ShamanUnofficialPatch", "Mentalize", "Shaman_Unofficial_Patch", "Risk of Rain 2"),
+    ("GameGuards", "Mentalize", "GameGuards", "Risk of Rain 2"),
+    ("HangLimits", "Mentalize", "HangLimits", "Risk of Rain 2"),
 ]
 METRICS_URL = "https://thunderstore.io/api/v1/package-metrics/{ns}/{pkg}/"
 
