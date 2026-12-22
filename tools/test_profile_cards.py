@@ -175,6 +175,15 @@ class LookoutTests(unittest.TestCase):
             if asset.endswith(".svg"):
                 ET.parse(path)
 
+    def test_section_drawings_keep_each_heading_on_one_line(self):
+        text = README.read_text(encoding="utf-8")
+        for heading, art in (("Endpoint support", "signal"), ("Now building", "flight"), ("Game mods", "loot"), ("Developer tools", "range")):
+            head = text.split(f" {heading}</h3>")[0].rsplit("<h3>", 1)[1]
+            # 72 px is what fits beside "Endpoint support" on a 360 px phone. A percentage there breaks the heading.
+            self.assertTrue(head.startswith(
+                f'<picture><source media="(max-width: 600px)" srcset="assets/lookout/{art}-mobile.svg" width="72" />'
+                f'<img src="assets/lookout/{art}.svg" width="50%" align="right" alt="" /></picture>'), heading)
+
     def test_both_camp_sizes_are_self_contained_and_respect_reduced_motion(self):
         readme = README.read_text(encoding="utf-8")
         camp = readme.split("<picture>")[-1].split("</picture>")[0]

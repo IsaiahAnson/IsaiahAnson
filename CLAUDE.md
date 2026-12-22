@@ -40,7 +40,7 @@ The lookout illustration uses desktop and mobile crops. All published content is
    keeps an alt that says what the image says. A redraw that changes words in an SVG changes the alt and the
    text under the panel too. Every image link needs a name. Put an unlinked image inside `<picture>`: GitHub links any
    other image to its own file, and with an empty alt that link has no name.
-4. **Mobile layout.** Keep both sizes of the hero, RunPilot banner and downloads panel. Write `&nbsp;` for a space inside `<code>`, or the tag splits on phones. Test the native mod dropdown in both themes.
+4. **Mobile layout.** Keep both sizes of the hero, section drawings, RunPilot banner and downloads panel. Write `&nbsp;` for a space inside `<code>`, or the tag splits on phones. Test the native mod dropdown in both themes.
 5. **The card job writes nothing on failure.** `make_mods_downloads_card.py` and the modules it imports use the
    standard library only, and exit with an error when a count cannot be read or an image cannot be drawn, so the
    last good images stay. Don't add a fallback
