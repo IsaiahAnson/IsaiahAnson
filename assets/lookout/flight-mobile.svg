@@ -1,5 +1,5 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 140 29" fill="none" stroke-linecap="round" stroke-linejoin="round">
-<defs><linearGradient id="fade"><stop stop-color="#54848c" stop-opacity="0"/><stop offset=".78" stop-color="#54848c" stop-opacity=".8"/><stop offset="1" stop-color="#54848c"/></linearGradient></defs><rect x="0" y="14.3" width="12" height="1.15" fill="url(#fade)"/><g transform="translate(0 0)"><path d="M11 15C35 15 42 26 65 20C87 14 78 2 68 6C54 12 74 33 108 12" stroke="#ad8754" stroke-width="1.25" stroke-dasharray="3 4"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="56 0 84 29" fill="none" stroke-linecap="round" stroke-linejoin="round">
+<defs><linearGradient id="fade" gradientUnits="userSpaceOnUse" x1="56" x2="65"><stop stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#fff"/></linearGradient><mask id="edge" maskUnits="userSpaceOnUse" x="56" y="0" width="84" height="29"><path fill="url(#fade)" d="M56 0H140V29H56Z"/></mask></defs><g mask="url(#edge)"><path d="M11 15C35 15 42 26 65 20C87 14 78 2 68 6C54 12 74 33 108 12" stroke="#ad8754" stroke-width="1.25" stroke-dasharray="3 4"/>
 <path d="M107 12L137 1L125 26L120 17L114 21L114 15Z" fill="#db934c" stroke="#cc9150"/>
 <path d="M107 12L137 1L115 15Z" fill="#fbe0aa"/>
 <path d="M115 15L137 1L119 17L115 21Z" fill="#775a48"/>

@@ -1,5 +1,5 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 140 29" fill="none" stroke-linecap="round" stroke-linejoin="round">
-<defs><linearGradient id="fade"><stop stop-color="#54848c" stop-opacity="0"/><stop offset=".78" stop-color="#54848c" stop-opacity=".8"/><stop offset="1" stop-color="#54848c"/></linearGradient></defs><rect x="0" y="14.3" width="12" height="1.15" fill="url(#fade)"/><g transform="translate(0 0)"><circle cx="88" cy="12" r="8" fill="#eab46c"/><path d="M11 15H26L39 10L55 16L71 8L78 15L88 11L104 22H136L136 24H5L25 19Z" fill="#4f868e" opacity=".33"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="56 0 84 29" fill="none" stroke-linecap="round" stroke-linejoin="round">
+<defs><linearGradient id="fade" gradientUnits="userSpaceOnUse" x1="56" x2="70"><stop stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#fff"/></linearGradient><mask id="edge" maskUnits="userSpaceOnUse" x="56" y="0" width="84" height="29"><path fill="url(#fade)" d="M56 0H140V29H56Z"/></mask></defs><g mask="url(#edge)"><circle cx="88" cy="12" r="8" fill="#eab46c"/><path d="M11 15H26L39 10L55 16L71 8L78 15L88 11L104 22H136L136 24H5L25 19Z" fill="#4f868e" opacity=".33"/>
 <path d="M8 24L33 16L47 18L67 3L86 21L99 14L120 24Z" fill="#275065"/>
 <path d="M67 3L57 16L64 12L67 15L70 12L79 15Z" fill="#9fc9c4"/>
 <path d="M37 24L68 8L56 21L76 15L84 21L93 18L101 14L118 24Z" fill="#457783"/>
