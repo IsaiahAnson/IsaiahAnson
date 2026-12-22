@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" fill="none" stroke-linecap="round" stroke-linejoin="round">
+<defs>
+<linearGradient id="enamel" x1="0" y1="0" x2=".4" y2="1"><stop stop-color="#28505b"/><stop offset="1" stop-color="#0c1d30"/></linearGradient>
+<linearGradient id="metal" x1="0" y1="0" x2=".54" y2="1"><stop stop-color="#ffe8b6"/><stop offset="1" stop-color="#cc8541"/></linearGradient>
+<radialGradient id="warm"><stop stop-color="#fffadb"/><stop offset=".5" stop-color="#ffd27b"/><stop offset="1" stop-color="#e87a30"/></radialGradient>
+</defs><path d="M10.5 9.5H21.5Q26 9.5 27.5 14L29.6 21.5Q30.4 25.4 27.2 25.9Q25 26.2 23.4 24L21.4 21.2H10.6L8.6 24Q7 26.2 4.8 25.9Q1.6 25.4 2.4 21.5L4.5 14Q6 9.5 10.5 9.5Z" fill="url(#enamel)" stroke="#c99758" stroke-width="2"/><path d="M11 13V18M8.5 15.5H13.5" stroke="#70afb4" stroke-width="1.8"/><circle cx="20" cy="17" r="1.5" fill="url(#warm)"/><circle cx="23.2" cy="14" r="1.5" fill="url(#warm)"/></svg>

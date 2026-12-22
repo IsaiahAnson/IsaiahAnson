@@ -7,42 +7,40 @@
 </picture>
 </p>
 
-<h3><img src="assets/lookout/pilot.svg" width="22" height="22" align="absmiddle" alt="" />&nbsp; Now building</h3>
+<p>I build AI tools and game mods, and I come from federal IT support.<br /><b>Open to Tier 2/3 and endpoint roles</b> · Washington, D.C.&nbsp;area · <a href="https://www.linkedin.com/in/isaiah-anson-b6544514b/">LinkedIn</a></p>
 
-<p><a href="https://github.com/IsaiahAnson/RunPilot"><b>RunPilot</b></a><br /><sub>MCP server · BepInEx 5 · Python 3 · Windows</sub><br />Lets AI coding agents playtest game mechanics and mods autonomously. They can reproduce bugs, use logs and screenshots to trace the cause, and rerun the same tests to verify fixes.</p>
+<h3><picture><img src="assets/lookout/endpoint.svg" width="22" height="22" align="absmiddle" alt="" /></picture>&nbsp; Endpoint support</h3>
+
+<table>
+  <tr><td colspan="2" width="940">I’ve worked in federal IT since 2022, supporting DOE and Treasury. My Tier 2/3 work covers:</td></tr>
+  <tr>
+    <td width="70" align="center"><picture><img src="assets/lookout/endpoint-apple.svg" width="40" height="40" alt="" /></picture></td>
+    <td><b>Apple &amp; mobile</b><br />macOS, iPhone and iPad enrollment with Intune and Apple Business Manager</td>
+  </tr>
+  <tr>
+    <td width="70" align="center"><picture><img src="assets/lookout/endpoint-windows.svg" width="40" height="40" alt="" /></picture></td>
+    <td><b>Windows fleet</b><br />Windows 10 and 11, SCCM, Group Policy and BitLocker</td>
+  </tr>
+  <tr>
+    <td width="70" align="center"><picture><img src="assets/lookout/endpoint-identity.svg" width="40" height="40" alt="" /></picture></td>
+    <td><b>Identity &amp; Microsoft 365</b><br />Entra ID, Active Directory, Conditional Access, MFA and PIV/CAC sign-in</td>
+  </tr>
+</table>
+
+<h3><picture><img src="assets/lookout/pilot.svg" width="22" height="22" align="absmiddle" alt="" /></picture>&nbsp; Now building</h3>
 
 <p>
 <a href="https://github.com/IsaiahAnson/RunPilot">
 <picture>
-  <source media="(prefers-reduced-motion: reduce)" srcset="assets/lookout/runpilot-banner.webp" />
-  <img src="assets/lookout/runpilot-banner.svg" width="100%" alt="RunPilot. A game controller connects to a test results graph." />
+  <source media="(max-width: 960px)" srcset="assets/lookout/runpilot-mobile.svg" />
+  <img src="assets/lookout/runpilot.svg" width="100%" alt="RunPilot. A helmeted pilot looks toward a mountain beacon under a ringed planet." />
 </picture>
 </a>
 </p>
 
-<h3><img src="assets/lookout/tools.svg" width="22" height="22" align="absmiddle" alt="" />&nbsp; Developer tools</h3>
+<p><a href="https://github.com/IsaiahAnson/RunPilot"><b>RunPilot</b></a> lets AI coding agents playtest games and mods on their own.<br />They can reproduce a bug, trace the cause, then rerun the same test to verify the fix.<br /><code>MCP&nbsp;server</code> <code>BepInEx&nbsp;5</code> <code>Python&nbsp;3</code> <code>Windows</code></p>
 
-<table>
-  <tr>
-    <td width="54" align="center"><a href="https://github.com/IsaiahAnson/AgenticHQ"><img src="assets/lookout/agentichq.svg" width="27" height="36" align="absmiddle" alt="" /></a></td>
-    <td><a href="https://github.com/IsaiahAnson/AgenticHQ"><b>AgenticHQ</b></a><br /><sub>Node.js · No build step</sub><br />Run local coding agents (Claude Code, Codex, Copilot CLI &amp; API), schedule routines and review their work.</td>
-  </tr>
-  <tr>
-    <td width="54" align="center"><a href="https://github.com/IsaiahAnson/AssetManagement"><img src="assets/lookout/assetmanagement.svg" width="27" height="36" align="absmiddle" alt="" /></a></td>
-    <td><a href="https://github.com/IsaiahAnson/AssetManagement"><b>AssetManagement</b></a><br /><sub>Next.js · PostgreSQL</sub><br />Track equipment custody, handoffs and approvals. Runs locally with fictional sample data.</td>
-  </tr>
-  <tr>
-    <td width="54" align="center"><a href="https://github.com/IsaiahAnson/DatabaseBuddy"><img src="assets/lookout/databasebuddy.svg" width="27" height="36" align="absmiddle" alt="" /></a></td>
-    <td><a href="https://github.com/IsaiahAnson/DatabaseBuddy"><b>DatabaseBuddy</b></a><br /><sub>Pipedream · OpenAI · Prototype</sub><br />Sort OneDrive documents into Notion databases by topic.</td>
-  </tr>
-  <tr>
-    <td width="54" align="center"><a href="https://github.com/IsaiahAnson/SecondNature"><img src="assets/lookout/secondnature.svg" width="27" height="36" align="absmiddle" alt="" /></a></td>
-    <td><a href="https://github.com/IsaiahAnson/SecondNature"><b>SecondNature</b></a><br /><sub>HTML · JavaScript · Template</sub><br />Practice recall with spaced review sessions in a single HTML file.</td>
-  </tr>
-  <tr>
-    <td colspan="2" width="940" align="center"><a href="https://github.com/IsaiahAnson?tab=repositories">All repositories →</a></td>
-  </tr>
-</table>
+<h3><picture><img src="assets/lookout/mods.svg" width="22" height="22" align="absmiddle" alt="" /></picture>&nbsp; Game mods</h3>
 
 <p>
 <picture>
@@ -51,78 +49,94 @@
 </picture>
 </p>
 
+<p>
+<a href="https://github.com/IsaiahAnson/REPOPerformanceKit"><img src="assets/proj-repoperformancekit.png" width="48" height="48" alt="REPOPerformanceKit" title="REPOPerformanceKit (R.E.P.O.): Tune Unity performance from one config file" /></a>&nbsp;
+<a href="https://github.com/IsaiahAnson/REPOPathfinder"><img src="assets/proj-repopathfinder.png" width="48" height="48" alt="REPOPathfinder" title="REPOPathfinder (R.E.P.O.): Follow a trail to extraction or the truck" /></a>&nbsp;
+<a href="https://github.com/IsaiahAnson/REPOBlacklist"><img src="assets/proj-repoblacklist.png" width="48" height="48" alt="REPOBlacklist" title="REPOBlacklist (R.E.P.O.): Control which items, valuables and enemies can spawn" /></a>&nbsp;
+<a href="https://github.com/IsaiahAnson/RotRadarMinimap"><img src="assets/proj-rotradarminimap.png" width="48" height="48" alt="RotRadarMinimap" title="RotRadarMinimap (Grain Rot): Track nearby activity on a live minimap" /></a>&nbsp;
+<a href="https://github.com/IsaiahAnson/CoinBeams"><img src="assets/proj-coinbeams.png" width="48" height="48" alt="CoinBeams" title="CoinBeams (Grain Rot): Spot coins and artifacts with beams of light" /></a>&nbsp;
+<a href="https://github.com/IsaiahAnson/RotVitals"><img src="assets/proj-rotvitals.png" width="48" height="48" alt="RotVitals" title="RotVitals (Grain Rot): See enemy health bars" /></a>&nbsp;
+<a href="https://github.com/IsaiahAnson/RotDurability"><img src="assets/proj-rotdurability.png" width="48" height="48" alt="RotDurability" title="RotDurability (Grain Rot): Check remaining uses and damage per second" /></a>&nbsp;
+<a href="https://github.com/IsaiahAnson/GripandFlip"><img src="assets/proj-gripandflip.png" width="48" height="48" alt="GripandFlip" title="GripandFlip (Grain Rot): Rotate held objects on three axes" /></a>&nbsp;
+<a href="https://github.com/IsaiahAnson/RotScaling"><img src="assets/proj-rotscaling.png" width="48" height="48" alt="RotScaling" title="RotScaling (Grain Rot): Scale enemy difficulty with dungeon depth" /></a>&nbsp;
+<a href="https://github.com/IsaiahAnson/ShamanUnofficialPatch"><img src="assets/proj-shamanunofficialpatch.png" width="48" height="48" alt="ShamanUnofficialPatch" title="ShamanUnofficialPatch (Risk of Rain 2): Lets the deprecated Shaman mod load on game version 1.5.x" /></a>&nbsp;
+<a href="https://github.com/IsaiahAnson/GameGuards"><img src="assets/proj-gameguards.png" width="48" height="48" alt="GameGuards" title="GameGuards (Risk of Rain 2): Helps mods load, stops repeated errors and cleans up looping sounds" /></a>&nbsp;
+<a href="https://github.com/IsaiahAnson/HangLimits"><img src="assets/proj-hanglimits.png" width="48" height="48" alt="HangLimits" title="HangLimits (Risk of Rain 2): Limits damage chains, blasts and enemy spawns to help prevent freezes" /></a>&nbsp;
+<a href="https://github.com/IsaiahAnson/FA-Remaster"><img src="assets/proj-fa-remaster.png" width="48" height="48" alt="FA-Remaster" title="FA-Remaster (Supreme Commander): Fixes for modded games and a Lag Watch tool" /></a>
+</p>
+
 <details>
-<summary><b>Browse all 13 mods</b> &nbsp;·&nbsp; 12 on Thunderstore</summary>
+<summary><b>What each mod does</b> &nbsp;·&nbsp; 13 mods, 12 on Thunderstore</summary>
 
 <br />
 
 <table>
-  <tr><th colspan="2" width="800" align="left">R.E.P.O. · <a href="https://thunderstore.io/c/repo/p/Mentalize/">Thunderstore</a></th><th align="right"><img src="assets/lookout/download.svg" width="16" height="16" alt="Downloads" title="Downloads" /></th></tr>
+  <tr><th colspan="2" width="800" align="left"><a href="https://thunderstore.io/c/repo/p/Mentalize/">R.E.P.O. on Thunderstore</a></th><th align="right"><picture><img src="assets/lookout/download.svg" width="16" height="16" alt="Downloads" title="Downloads" /></picture></th></tr>
   <tr>
-    <td width="46" align="center"><a href="https://github.com/IsaiahAnson/REPOPerformanceKit"><img src="assets/proj-repoperformancekit.png" width="24" height="24" alt="" /></a></td>
+    <td width="52" align="center"><a href="https://github.com/IsaiahAnson/REPOPerformanceKit"><img src="assets/proj-repoperformancekit.png" width="24" height="24" alt="REPOPerformanceKit" /></a></td>
     <td><a href="https://github.com/IsaiahAnson/REPOPerformanceKit"><b>REPOPerformanceKit</b></a><br />Tune Unity performance from one config file.</td>
     <td align="right">25K+</td>
   </tr>
   <tr>
-    <td width="46" align="center"><a href="https://github.com/IsaiahAnson/REPOPathfinder"><img src="assets/proj-repopathfinder.png" width="24" height="24" alt="" /></a></td>
+    <td width="52" align="center"><a href="https://github.com/IsaiahAnson/REPOPathfinder"><img src="assets/proj-repopathfinder.png" width="24" height="24" alt="REPOPathfinder" /></a></td>
     <td><a href="https://github.com/IsaiahAnson/REPOPathfinder"><b>REPOPathfinder</b></a><br />Follow a trail to extraction or the truck. (<a href="https://thunderstore.io/c/repo/p/MentalizePez/REPOPathfinder/">MentalizePez on Thunderstore</a>)</td>
     <td align="right">7.8K+</td>
   </tr>
   <tr>
-    <td width="46" align="center"><a href="https://github.com/IsaiahAnson/REPOBlacklist"><img src="assets/proj-repoblacklist.png" width="24" height="24" alt="" /></a></td>
+    <td width="52" align="center"><a href="https://github.com/IsaiahAnson/REPOBlacklist"><img src="assets/proj-repoblacklist.png" width="24" height="24" alt="REPOBlacklist" /></a></td>
     <td><a href="https://github.com/IsaiahAnson/REPOBlacklist"><b>REPOBlacklist</b></a><br />Control which items, valuables and enemies can spawn.</td>
     <td align="right">2.4K+</td>
   </tr>
-  <tr><th colspan="2" width="800" align="left">Grain Rot · <a href="https://thunderstore.io/c/grain-rot/p/Mentalize/">Thunderstore</a></th><th align="right"><img src="assets/lookout/download.svg" width="16" height="16" alt="Downloads" title="Downloads" /></th></tr>
+  <tr><th colspan="2" width="800" align="left"><a href="https://thunderstore.io/c/grain-rot/p/Mentalize/">Grain Rot on Thunderstore</a></th><th align="right"><picture><img src="assets/lookout/download.svg" width="16" height="16" alt="Downloads" title="Downloads" /></picture></th></tr>
   <tr>
-    <td width="46" align="center"><a href="https://github.com/IsaiahAnson/RotRadarMinimap"><img src="assets/proj-rotradarminimap.png" width="24" height="24" alt="" /></a></td>
+    <td width="52" align="center"><a href="https://github.com/IsaiahAnson/RotRadarMinimap"><img src="assets/proj-rotradarminimap.png" width="24" height="24" alt="RotRadarMinimap" /></a></td>
     <td><a href="https://github.com/IsaiahAnson/RotRadarMinimap"><b>RotRadarMinimap</b></a><br />Track nearby activity on a live minimap.</td>
     <td align="right">4.5K+</td>
   </tr>
   <tr>
-    <td width="46" align="center"><a href="https://github.com/IsaiahAnson/CoinBeams"><img src="assets/proj-coinbeams.png" width="24" height="24" alt="" /></a></td>
+    <td width="52" align="center"><a href="https://github.com/IsaiahAnson/CoinBeams"><img src="assets/proj-coinbeams.png" width="24" height="24" alt="CoinBeams" /></a></td>
     <td><a href="https://github.com/IsaiahAnson/CoinBeams"><b>CoinBeams</b></a><br />Spot coins and artifacts with beams of light.</td>
     <td align="right">3.6K+</td>
   </tr>
   <tr>
-    <td width="46" align="center"><a href="https://github.com/IsaiahAnson/RotVitals"><img src="assets/proj-rotvitals.png" width="24" height="24" alt="" /></a></td>
+    <td width="52" align="center"><a href="https://github.com/IsaiahAnson/RotVitals"><img src="assets/proj-rotvitals.png" width="24" height="24" alt="RotVitals" /></a></td>
     <td><a href="https://github.com/IsaiahAnson/RotVitals"><b>RotVitals</b></a><br />See enemy health bars.</td>
     <td align="right">2.6K+</td>
   </tr>
   <tr>
-    <td width="46" align="center"><a href="https://github.com/IsaiahAnson/RotDurability"><img src="assets/proj-rotdurability.png" width="24" height="24" alt="" /></a></td>
+    <td width="52" align="center"><a href="https://github.com/IsaiahAnson/RotDurability"><img src="assets/proj-rotdurability.png" width="24" height="24" alt="RotDurability" /></a></td>
     <td><a href="https://github.com/IsaiahAnson/RotDurability"><b>RotDurability</b></a><br />Check remaining uses and damage per second.</td>
     <td align="right">1.4K+</td>
   </tr>
   <tr>
-    <td width="46" align="center"><a href="https://github.com/IsaiahAnson/GripandFlip"><img src="assets/proj-gripandflip.png" width="24" height="24" alt="" /></a></td>
+    <td width="52" align="center"><a href="https://github.com/IsaiahAnson/GripandFlip"><img src="assets/proj-gripandflip.png" width="24" height="24" alt="GripandFlip" /></a></td>
     <td><a href="https://github.com/IsaiahAnson/GripandFlip"><b>GripandFlip</b></a><br />Rotate held objects on three axes.</td>
     <td align="right">1.3K+</td>
   </tr>
   <tr>
-    <td width="46" align="center"><a href="https://github.com/IsaiahAnson/RotScaling"><img src="assets/proj-rotscaling.png" width="24" height="24" alt="" /></a></td>
+    <td width="52" align="center"><a href="https://github.com/IsaiahAnson/RotScaling"><img src="assets/proj-rotscaling.png" width="24" height="24" alt="RotScaling" /></a></td>
     <td><a href="https://github.com/IsaiahAnson/RotScaling"><b>RotScaling</b></a><br />Scale enemy difficulty with dungeon depth.</td>
     <td align="right">800+</td>
   </tr>
-  <tr><th colspan="2" width="800" align="left">Risk of Rain 2 · <a href="https://thunderstore.io/c/riskofrain2/p/Mentalize/">Thunderstore</a></th><th align="right"><img src="assets/lookout/download.svg" width="16" height="16" alt="Downloads" title="Downloads" /></th></tr>
+  <tr><th colspan="2" width="800" align="left"><a href="https://thunderstore.io/c/riskofrain2/p/Mentalize/">Risk of Rain 2 on Thunderstore</a></th><th align="right"><picture><img src="assets/lookout/download.svg" width="16" height="16" alt="Downloads" title="Downloads" /></picture></th></tr>
   <tr>
-    <td width="46" align="center"><a href="https://github.com/IsaiahAnson/ShamanUnofficialPatch"><img src="assets/proj-shamanunofficialpatch.png" width="24" height="24" alt="" /></a></td>
+    <td width="52" align="center"><a href="https://github.com/IsaiahAnson/ShamanUnofficialPatch"><img src="assets/proj-shamanunofficialpatch.png" width="24" height="24" alt="ShamanUnofficialPatch" /></a></td>
     <td><a href="https://github.com/IsaiahAnson/ShamanUnofficialPatch"><b>ShamanUnofficialPatch</b></a><br />Lets the deprecated Shaman mod load on game version 1.5.x.</td>
     <td align="right">100+</td>
   </tr>
   <tr>
-    <td width="46" align="center"><a href="https://github.com/IsaiahAnson/GameGuards"><img src="assets/proj-gameguards.png" width="24" height="24" alt="" /></a></td>
+    <td width="52" align="center"><a href="https://github.com/IsaiahAnson/GameGuards"><img src="assets/proj-gameguards.png" width="24" height="24" alt="GameGuards" /></a></td>
     <td><a href="https://github.com/IsaiahAnson/GameGuards"><b>GameGuards</b></a><br />Helps mods load, stops repeated errors and cleans up looping sounds. Public beta.</td>
     <td align="right">5+</td>
   </tr>
   <tr>
-    <td width="46" align="center"><a href="https://github.com/IsaiahAnson/HangLimits"><img src="assets/proj-hanglimits.png" width="24" height="24" alt="" /></a></td>
+    <td width="52" align="center"><a href="https://github.com/IsaiahAnson/HangLimits"><img src="assets/proj-hanglimits.png" width="24" height="24" alt="HangLimits" /></a></td>
     <td><a href="https://github.com/IsaiahAnson/HangLimits"><b>HangLimits</b></a><br />Limits damage chains, blasts and enemy spawns to help prevent freezes. Public beta.</td>
     <td align="right">5+</td>
   </tr>
   <tr><th colspan="3" align="left">Supreme Commander · GitHub only</th></tr>
   <tr>
-    <td width="46" align="center"><a href="https://github.com/IsaiahAnson/FA-Remaster"><img src="assets/proj-fa-remaster.png" width="24" height="24" alt="" /></a></td>
+    <td width="52" align="center"><a href="https://github.com/IsaiahAnson/FA-Remaster"><img src="assets/proj-fa-remaster.png" width="24" height="24" alt="FA-Remaster" /></a></td>
     <td><a href="https://github.com/IsaiahAnson/FA-Remaster"><b>FA-Remaster</b></a><br />Fixes for modded games and a Lag Watch tool.</td>
     <td align="right">—</td>
   </tr>
@@ -130,13 +144,20 @@
 
 </details>
 
-<h3><img src="assets/lookout/endpoint.svg" width="22" height="22" align="absmiddle" alt="" />&nbsp; Endpoint support</h3>
+<h3><picture><img src="assets/lookout/tools.svg" width="22" height="22" align="absmiddle" alt="" /></picture>&nbsp; Developer tools</h3>
 
-<p>I’ve worked in federal IT since 2022, supporting DOE and Treasury. My Tier 2/3 work covers Mac, iPad and Windows enrollment, device management and sign-in issues.</p>
+<table>
+  <tr>
+    <td width="423" valign="top"><a href="https://github.com/IsaiahAnson/AgenticHQ"><picture><img src="assets/lookout/agentichq.svg" width="44" height="44" alt="" /></picture><br /><b>AgenticHQ</b></a><br />Run local coding agents, schedule them and review the work.<br /><code>Node.js</code> <code>No&nbsp;build&nbsp;step</code></td>
+    <td width="423" valign="top"><a href="https://github.com/IsaiahAnson/AssetManagement"><picture><img src="assets/lookout/assetmanagement.svg" width="44" height="44" alt="" /></picture><br /><b>AssetManagement</b></a><br />Track equipment custody, handoffs and approvals.<br /><code>Next.js</code> <code>PostgreSQL</code> <code>Fictional&nbsp;data</code></td>
+  </tr>
+  <tr>
+    <td width="423" valign="top"><a href="https://github.com/IsaiahAnson/DatabaseBuddy"><picture><img src="assets/lookout/databasebuddy.svg" width="44" height="44" alt="" /></picture><br /><b>DatabaseBuddy</b></a><br />Sort OneDrive documents into Notion databases by topic.<br /><code>Pipedream</code> <code>OpenAI</code> <code>Prototype</code></td>
+    <td width="423" valign="top"><a href="https://github.com/IsaiahAnson/SecondNature"><picture><img src="assets/lookout/secondnature.svg" width="44" height="44" alt="" /></picture><br /><b>SecondNature</b></a><br />Practice recall with spaced review sessions in one file.<br /><code>HTML</code> <code>JavaScript</code> <code>Template</code></td>
+  </tr>
+</table>
 
-<p>Intune · Apple Business Manager · SCCM · Entra ID · BitLocker · Microsoft&nbsp;365</p>
-
-<p><b>Open to Tier 2/3 and endpoint roles</b> · Washington, D.C.&nbsp;area · <a href="https://www.linkedin.com/in/isaiah-anson-b6544514b/">LinkedIn</a></p>
+<p><a href="https://github.com/IsaiahAnson?tab=repositories">All repositories →</a></p>
 
 <p>
 <picture>

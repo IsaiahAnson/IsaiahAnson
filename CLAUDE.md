@@ -5,8 +5,10 @@ The lookout illustration uses desktop and mobile crops. All published content is
 
 ## Parts
 
-- `README.md`: the profile, including one collapsed catalog of mod repositories.
-- `assets/lookout/`: the hero, project marks, section ornaments and lakeside footer. `tools/lookout.html` renders both hero sizes and `tools/camp.html` renders both campsite sizes.
+- `README.md`: the profile, including the mod icon shelf and one collapsed catalog of the same mods. A new mod needs
+  `assets/proj-<name>.png` (128 px, rounded like the others), a shelf icon, a catalog row and, if it is on Thunderstore,
+  a line in `MODS` in `tools/make_mods_downloads_card.py`.
+- `assets/lookout/`: the hero, project marks, section ornaments and lakeside footer. `tools/lookout.html` renders both hero sizes and `tools/camp.html` renders both campsite sizes. `runpilot-banner.*` is the earlier RunPilot banner, kept but not shown.
 - `tools/downloads_lookout.py`: the current downloads graphic, one colour per game, generated for desktop and mobile.
   A new game needs a colour in `GAMES` there and in `tools/profile_cards.py`.
 - `assets/`: the drawn panels (`assets/cavern/`), the earlier board (`assets/hud/`) and older cards and images.
@@ -36,8 +38,9 @@ The lookout illustration uses desktop and mobile crops. All published content is
    The tools dashboard stays labelled as demo data.
 3. **The text lives in the alt text and under each panel.** Text inside an image can't be selected. Every image
    keeps an alt that says what the image says. A redraw that changes words in an SVG changes the alt and the
-   text under the panel too.
-4. **Mobile layout.** Keep both sizes of the hero and downloads panel. Test the native mod dropdown in both themes.
+   text under the panel too. Every image link needs a name. Put an unlinked image inside `<picture>`: GitHub links any
+   other image to its own file, and with an empty alt that link has no name.
+4. **Mobile layout.** Keep both sizes of the hero, RunPilot banner and downloads panel. Write `&nbsp;` for a space inside `<code>`, or the tag splits on phones. Test the native mod dropdown in both themes.
 5. **The card job writes nothing on failure.** `make_mods_downloads_card.py` and the modules it imports use the
    standard library only, and exit with an error when a count cannot be read or an image cannot be drawn, so the
    last good images stay. Don't add a fallback
