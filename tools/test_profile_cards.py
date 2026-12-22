@@ -6,6 +6,7 @@ import sys
 import tempfile
 import unittest
 import xml.etree.ElementTree as ET
+from html.parser import HTMLParser
 from pathlib import Path
 from unittest import mock
 
@@ -98,6 +99,39 @@ class DownloadsPanelTests(unittest.TestCase):
             self.assertIn(name, downloads_panel.LABELS)
 
 
+class Links(HTMLParser):
+    """Every link in the README with the name a screen reader reads out.
+
+    GitHub links an image to its own file when it is outside both a link and a <picture>; those are kept in `loose`.
+    """
+    def __init__(self, text):
+        super().__init__()
+        self.found, self.loose, self.link, self.in_picture = [], [], None, False
+        self.feed(text)
+
+    def handle_starttag(self, tag, attrs):
+        attrs = dict(attrs)
+        if tag == "a":
+            self.link = [attrs["href"], ""]
+        elif tag == "picture":
+            self.in_picture = True
+        elif tag == "img" and self.link:
+            self.link[1] += attrs["alt"]
+        elif tag == "img" and not self.in_picture:
+            self.loose.append(attrs["src"])
+
+    def handle_data(self, data):
+        if self.link:
+            self.link[1] += data
+
+    def handle_endtag(self, tag):
+        if tag == "a":
+            self.found.append((self.link[0], self.link[1].strip()))
+            self.link = None
+        elif tag == "picture":
+            self.in_picture = False
+
+
 class LookoutTests(unittest.TestCase):
     def test_animated_hero_reuses_original_art_for_both_sizes(self):
         readme = README.read_text(encoding="utf-8")
@@ -128,6 +162,7 @@ class LookoutTests(unittest.TestCase):
             self.assertIsNotNone(desc_link)
             self.assertEqual(icon_link.get("href"), desc_link.get("href"))
             self.assertEqual(icon_link.find("img").get("width"), "24")
+            self.assertEqual(icon_link.find("img").get("alt"), desc_link.find("b").text)
             self.assertEqual(downloads.get("align"), "right")
 
     def test_profile_art_and_role(self):
@@ -215,19 +250,44 @@ class LookoutTests(unittest.TestCase):
             with self.assertRaises(ValueError):
                 downloads_lookout.draw(rows, "January 2, 2027")
 
-    def test_every_mod_has_one_home(self):
+    def test_every_mod_is_on_the_shelf_and_in_the_catalog(self):
         text = README.read_text(encoding="utf-8")
         self.assertEqual(text.count("<details>"), 1)
-        catalog = text.split("<details>")[1].split("</details>")[0]
-        outside = text.split("<details>")[0] + text.split("</details>")[1]
-        for repo in [x[0] for x in job.MODS] + ["FA-Remaster"]:
-            url = "https://github.com/IsaiahAnson/" + repo
-            self.assertNotIn(url, outside)
-            self.assertEqual(catalog.count(f'href="{url}"'), 2)  # icon + title link
-        self.assertIn('href="https://github.com/IsaiahAnson/RunPilot"', text)
+        before, rest = text.split("<details>")
+        catalog = rest.split("</details>")[0]
+        games = {name: game for name, _, _, game in job.MODS} | {"FA-Remaster": "Supreme Commander"}
+        shelf = ET.fromstring(before[before.rindex("<p>"):].replace("&nbsp;", " ")).findall("a")
+        self.assertEqual([link.find("img").get("alt") for link in shelf], list(games))
+        for link in shelf:
+            icon = link.find("img")
+            name = icon.get("alt")
+            self.assertEqual(link.get("href"), "https://github.com/IsaiahAnson/" + name)
+            self.assertEqual(icon.get("src"), f"assets/proj-{name.lower()}.png")
+            self.assertEqual((icon.get("width"), icon.get("height")), ("48", "48"))
+            label, words = icon.get("title").split(": ", 1)
+            self.assertEqual(label, f"{name} ({games[name]})")
+            self.assertIn(f"<b>{name}</b></a><br />{words}.", catalog)  # the tooltip matches the mod's row
+            self.assertEqual(text.count(f'href="{link.get("href")}"'), 3)  # shelf, row icon and row title
         self.assertIn("https://thunderstore.io/c/repo/p/MentalizePez/REPOPathfinder/", catalog)
-        published = len(job.MODS)
-        self.assertIn(f"<b>Browse all {published + 1} mods</b> &nbsp;·&nbsp; {published} on Thunderstore", catalog)
+        self.assertIn(f"<b>What each mod does</b> &nbsp;·&nbsp; {len(games)} mods, {len(job.MODS)} on Thunderstore", catalog)
+
+    def test_every_link_has_a_name_that_leads_to_one_page(self):
+        links = Links(README.read_text(encoding="utf-8"))
+        self.assertEqual(links.loose, [])
+        pages = {}
+        for href, name in links.found:
+            self.assertTrue(name, href)
+            self.assertEqual(pages.setdefault(name, href), href, name)
+
+    def test_runpilot_banner_has_both_sizes_and_respects_reduced_motion(self):
+        text = README.read_text(encoding="utf-8")
+        banner = text.split("Now building</h3>")[1].split("</a>")[0]
+        self.assertIn('href="https://github.com/IsaiahAnson/RunPilot"', banner)
+        self.assertLess(banner.index("assets/lookout/runpilot-mobile.svg"), banner.index("assets/lookout/runpilot.svg"))
+        for filename in ("runpilot.svg", "runpilot-mobile.svg"):
+            svg = ET.parse(README.parent / "assets/lookout" / filename)
+            self.assertIn("prefers-reduced-motion: reduce", svg.find("{*}style").text)
+            self.assertIn(f'alt="{svg.find("{*}title").text}"', banner)
 
 
 class DailyJobTests(unittest.TestCase):
