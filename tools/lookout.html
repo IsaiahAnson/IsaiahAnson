@@ -100,11 +100,9 @@ for(const [x,y,h] of [[636,155,29],[654,151,41],[660,146,27],[681,126,22],[738,1
 const front='#06131c'
 ridge([[0,136],[161,162],[333,175],[617,180],[677,161],[753,151],[860,137]],.24,front,12)
 for(const [x,y,h] of [[739,171,41],[763,173,52],[787,168,94],[802,163,54],[836,163,91],[860,158,157],[7,166,128],[61,187,74]])pine(x,y,h,front)
-for(const [x,y,a] of [[537,59,4],[547,55,3.2],[554,60,2.4]]){
-    c.beginPath();c.moveTo(x-a,y-a*.42);c.quadraticCurveTo(x-1,y-a*.45,x,y+1);c.quadraticCurveTo(x+1,y-a*.53,x+a,y-a*.63);c.strokeStyle='#122935';c.lineWidth=.9;c.stroke()
-}
 if(mobile)c.translate(287,0)
-box(0,0,552,H,grad(c.createLinearGradient(0,0,mobile?355:552,0),'#091725da','#0d1e2dfa','#0d1e2de6','#0d1e2d93','#0d1e2d00'))
+// The shade behind the name ends before the moon on both sizes.
+box(0,0,552,H,grad(c.createLinearGradient(0,0,mobile?298:552,0),'#091725da','#0d1e2dfa','#0d1e2de6',mobile?'#0d1e2da6':'#0d1e2d93','#0d1e2d00'))
 const im=c.getImageData(0,0,W*S,H*S)
 for(let i=0;i<im.data.length;i+=4){
     const v=(rand()+rand()-1)*10

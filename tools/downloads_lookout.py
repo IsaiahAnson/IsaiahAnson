@@ -6,6 +6,25 @@ from random import Random
 # In bar order. Each game keeps its colour; the three also stay apart for colour-blind readers.
 GAMES = {"R.E.P.O.": "#edc58d", "Grain Rot": "#78b9bb", "Risk of Rain 2": "#9d8be8"}
 INK, MUTED = "#f8f3e7", "#bed0d8"
+SHINE = 90  # width of the light that crosses the bar
+
+# The numbers never move. Once every 16 seconds a light crosses the bar, and each game's mark answers when it is reached.
+# Any change makes the browser redraw the whole panel, so the stars, haze and spark change five times a second, together.
+STYLE = """<style>
+.shine{opacity:0}
+@media (prefers-reduced-motion:no-preference){
+.star{animation:star 4.8s steps(12) infinite}
+.haze{animation:haze 23s steps(115) infinite alternate}
+.spark{animation:spark 4s steps(10) infinite}
+.shine{animation:shine 16s linear infinite}
+.mark{animation:mark 16s ease-out infinite}
+}
+@keyframes star{50%{opacity:.95}}
+@keyframes haze{to{transform:translateX(46px)}}
+@keyframes spark{50%{transform:scale(.62);opacity:.7}}
+@keyframes shine{0%,78%{opacity:0;transform:none}79.5%,85.5%{opacity:1}87%,100%{opacity:0;transform:translateX(var(--x))}}
+@keyframes mark{1.5%{transform:scale(1.75)}7%{transform:none}}
+</style>"""
 
 
 def _in_text_zone(x, y, mobile):
@@ -22,16 +41,19 @@ def horizon(w, h):
     parts = [
         '<defs><linearGradient id="twilight" x2="0" y2="1">'
         '<stop stop-color="#0b1c2b"/><stop offset=".63" stop-color="#132e40"/>'
-        '<stop offset="1" stop-color="#2c535c"/></linearGradient></defs>',
-        f'<rect width="{w}" height="{h}" fill="url(#twilight)"/>',
+        '<stop offset="1" stop-color="#2c535c"/></linearGradient>'
+        '<radialGradient id="haze"><stop stop-color="#b9dedb" stop-opacity=".3"/><stop offset="1" stop-color="#b9dedb" stop-opacity="0"/></radialGradient>'
+        f'<clipPath id="card"><rect width="{w}" height="{h}" rx="{7 if mobile else 8}"/></clipPath></defs>',
+        f'<g clip-path="url(#card)"><rect width="{w}" height="{h}" fill="url(#twilight)"/>',
     ]
-    for _ in range(w // 6):
+    for i in range(w // 6):
         cx, cy = rng.randrange(w), rng.randrange(h - 12)
         r = rng.uniform(.26, .85)
         op = rng.uniform(.12, .44)
         if _in_text_zone(cx, cy, mobile):
             continue
-        parts.append(f'<circle cx="{cx}" cy="{cy}" r="{r:.1f}" '
+        twinkle = f'class="star" style="animation-delay:-{i % 7 * .8:.1f}s" ' if i % 3 == 0 else ""
+        parts.append(f'<circle {twinkle}cx="{cx}" cy="{cy}" r="{r:.1f}" '
                      f'fill="#e2f5ed" opacity="{op:.2f}"/>')
     # Vary the ridges by hand to place the summits between the columns.
     if w > 400:
@@ -40,15 +62,17 @@ def horizon(w, h):
     else:
         behind = 'M0 128L60 142L140 123L165 130L200 115L234 133L272 128L328 145L360 125'
         near = 'M0 144L50 149L108 137L148 140L185 129L253 145L304 149L360 140'
-    for ridge, color in ((behind, "#1e404f"), (near, "#142e3c")):
-        parts.append(f'<path d="{ridge}V{h}H0Z" fill="{color}"/>')
+    parts.append(f'<path d="{behind}V{h}H0Z" fill="#1e404f"/>')
+    for x, wide in ((.1, .17), (.47, .2), (.8, .16)):  # low cloud between the ridges
+        parts.append(f'<ellipse class="haze" cx="{w * x:.0f}" cy="{h - 9}" rx="{w * wide:.0f}" ry="6" fill="url(#haze)"/>')
+    parts.append(f'<path d="{near}V{h}H0Z" fill="#142e3c"/>')
     for x in range(0,w + 4,4):
         height = rng.uniform(3,11)
         if min(x,w-x)<18 or abs(x-w*.64)<w*.07:
             height *= 1.8
         parts.append(f'<path transform="translate({x} {h}) scale({height/10:.2f})" '
                      'd="M-3 0L-1-4H-2L0-10L2-4H1L3 0Z" fill="#091d28"/>')
-    return ''.join(parts)
+    return ''.join(parts) + '</g>'
 
 
 def bar_parts(games, left, width, gap=2, least=4):
@@ -81,6 +105,7 @@ def draw(mods, as_of, *, mobile=False):
     out = [f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {w} {h}" width="{w}" height="{h}" '
            f'font-family="Segoe UI, Helvetica, Arial, sans-serif" fill="{INK}" role="img">',
            f'<title>{escape(title)}</title>',
+           STYLE,
            horizon(w, h)]
 
     def label(x, y, text, size=15, color=INK, anchor="start", style=""):
@@ -106,12 +131,20 @@ def draw(mods, as_of, *, mobile=False):
     label(pad, 63 if mobile else 74, f"Thunderstore  ·  {len(mods)} mods  ·  {as_of}", 13 if mobile else 14, MUTED)
     if not mobile:
         out.append('<path d="M335 14V40M335 62V86" stroke="#52717b"/>'
-                   '<path d="M335 42Q336 50 342 51Q336 52 335 60Q334 52 328 51Q334 50 335 42" fill="#f4c47c"/>')
-    for x, length, color in bar_parts(games, left, right - left) or [(left, right - left, "#354957")]:
-        out.append(f'<rect x="{x:.3f}" y="{y - 4}" width="{length:.3f}" height="7" fill="{color}"/>')
+                   '<g transform="translate(335 51)"><path class="spark" d="M0-9Q1-1 7 0Q1 1 0 9Q-1 1-7 0Q-1-1 0-9" fill="#f4c47c"/></g>')
+    bar = bar_parts(games, left, right - left)
+    for x, length, color in bar or [(left, right - left, "#354957")]:
+        out.append(f'<rect x="{x:.3f}" y="{y - 4}" width="{length:.3f}" height="7" clip-path="url(#bar)" fill="{color}"/>')
+    out.append(f'<defs><clipPath id="bar"><rect x="{left}" y="{y - 4}" width="{right - left}" height="7" rx="2.5"/></clipPath>'
+               '<linearGradient id="shine"><stop stop-color="#fff" stop-opacity="0"/><stop offset=".7" stop-color="#fff" stop-opacity=".7"/>'
+               '<stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient></defs>'
+               f'<g clip-path="url(#bar)"><rect class="shine" style="--x:{right - left + SHINE}px" x="{left - SHINE}" y="{y - 4}" '
+               f'width="{SHINE}" height="7" fill="url(#shine)"/></g>')
+    reached = {color: 12.6 + 1.3 * (x - left) / (right - left) for x, _, color in bar}  # seconds into the cycle
     for i, (game, color) in enumerate(GAMES.items()):
         x = left + column * i
-        out.append(f'<path transform="translate({x + 4} {y + 23})" d="M0-6L4 0L0 6L-4 0Z" fill="{color}"/>')
+        wait = f' class="mark" style="animation-delay:-{16 - reached[color]:.2f}s"' if color in reached else ""
+        out.append(f'<g transform="translate({x + 4} {y + 23})"><path{wait} d="M0-6L4 0L0 6L-4 0Z" fill="{color}"/></g>')
         label(x + 15, y + 28, game, 14 if mobile else 15, MUTED)
         label(x + 15, y + 49, f"{games[game]:,}", 16)
     return "\n".join(out + ["</svg>\n"])

@@ -1,4 +1,5 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" fill="none" stroke-linecap="round" stroke-linejoin="round">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" preserveAspectRatio="xMidYMax" fill="none" stroke-linecap="round" stroke-linejoin="round">
+<style>@media (prefers-reduced-motion:no-preference){.needle{transform-origin:16px 17.5px;animation:needle 7s steps(14) infinite}@keyframes needle{0%,100%{transform:none}20%{transform:rotate(18deg)}40%{transform:rotate(-11deg)}60%{transform:rotate(6deg)}80%{transform:rotate(-3deg)}}}</style>
 <defs>
 <linearGradient id="enamel" x1="0" y1="0" x2=".4" y2="1"><stop stop-color="#28505b"/><stop offset="1" stop-color="#0c1d30"/></linearGradient>
 <linearGradient id="metal" x1="0" y1="0" x2=".54" y2="1"><stop stop-color="#ffe8b6"/><stop offset="1" stop-color="#cc8541"/></linearGradient>
@@ -7,7 +8,7 @@
 <circle cx="16" cy="17.5" r="13" stroke="#d8a561" stroke-width="1.8" fill="url(#enamel)"/>
 <circle cx="16" cy="17.5" r="10.8" stroke="#b6c6b3" stroke-width=".58"/>
 <path d="M16 7V10M16 25V28M5.5 17.5H9M23 17.5H26.5" stroke="#edc28a" stroke-width="1.35"/>
-<path d="M8.6 24.9L13.75 15.25L18.25 19.75Z" fill="#83c3c3"/>
-<path d="M23.5 10L13.75 15.25L18.25 19.75Z" fill="#ffd193"/>
+<g class="needle"><path d="M8.6 24.9L13.75 15.25L18.25 19.75Z" fill="#83c3c3"/>
+<path d="M23.5 10L13.75 15.25L18.25 19.75Z" fill="#ffd193"/></g>
 <circle cx="16" cy="17.5" r="1.4" fill="#172f3b" stroke="#fff0c6"/>
 </svg>
