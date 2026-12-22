@@ -10,10 +10,13 @@ from html.parser import HTMLParser
 from pathlib import Path
 from unittest import mock
 
+import animate_camp
 import animate_lookout
+import animate_runpilot
 import downloads_panel
 import downloads_lookout
 import make_mods_downloads_card as job
+import section_art
 from profile_cards import project_count
 
 README = Path(__file__).resolve().parent.parent / "README.md"
@@ -132,6 +135,18 @@ class Links(HTMLParser):
             self.in_picture = False
 
 
+def without_motion(css):
+    """The rules left for a reader who asks for reduced motion. The CSS comes without spaces."""
+    start = css.find("@media(prefers-reduced-motion:no-preference){")
+    if start < 0:
+        return css
+    depth, end = 1, css.index("{", start) + 1
+    while depth:
+        depth += {"{": 1, "}": -1}.get(css[end], 0)
+        end += 1
+    return css[:start] + without_motion(css[end:])
+
+
 class LookoutTests(unittest.TestCase):
     def test_animated_hero_reuses_original_art_for_both_sizes(self):
         readme = README.read_text(encoding="utf-8")
@@ -181,8 +196,10 @@ class LookoutTests(unittest.TestCase):
             head = text.split(f" {heading}</h3>")[0].rsplit("<h3>", 1)[1]
             # 72 px is what fits beside "Endpoint support" on a 360 px phone. A percentage there breaks the heading.
             self.assertTrue(head.startswith(
-                f'<picture><source media="(max-width: 600px)" srcset="assets/lookout/{art}-mobile.svg" width="72" />'
-                f'<img src="assets/lookout/{art}.svg" width="50%" align="right" alt="" /></picture>'), heading)
+                f'<picture><source media="(max-width: 600px)" srcset="assets/lookout/{art}-mobile.svg" width="72" height="45" />'
+                f'<img src="assets/lookout/{art}.svg" width="46%" height="45" align="right" alt="" /></picture>'), heading)
+            for mobile, file in ((False, f"{art}.svg"), (True, f"{art}-mobile.svg")):
+                self.assertEqual((README.parent / "assets/lookout" / file).read_text(encoding="utf-8"), section_art.draw(art, mobile), file)
 
     def test_both_camp_sizes_are_self_contained_and_respect_reduced_motion(self):
         readme = README.read_text(encoding="utf-8")
@@ -190,13 +207,15 @@ class LookoutTests(unittest.TestCase):
         self.assertEqual(camp.count("(prefers-reduced-motion: reduce)"), 2)
         self.assertLess(camp.index("camp-mobile.webp"), camp.index("camp.webp"))
         self.assertLess(camp.index("camp.webp"), camp.index("camp-mobile.svg"))
-        for filename in ("camp.svg", "camp-mobile.svg"):
+        for mobile, filename in ((False, "camp.svg"), (True, "camp-mobile.svg")):
             path = README.parent / "assets/lookout" / filename
-            svg = ET.parse(path)
+            data = path.read_text(encoding="utf-8")
+            self.assertEqual(data, animate_camp.draw(mobile))
+            svg = ET.fromstring(data)
             style = svg.find("{*}style").text
-            self.assertIn("prefers-reduced-motion:reduce", style)
-            self.assertIn(".flame{animation:none;opacity:.4}", style)
-            self.assertIn(".ember{display:none}", style)
+            self.assertIn("prefers-reduced-motion:no-preference", style)
+            self.assertIn(".flame{opacity:.4}", style)  # without motion the fire still burns, and nothing else is added
+            self.assertIn(".fx{opacity:0}", style)
             src = svg.find("{*}image").get("{http://www.w3.org/1999/xlink}href")
             self.assertTrue(src.startswith("data:image/"))
             self.assertEqual(base64.b64decode(src.split(",")[1]), path.with_suffix(".webp").read_bytes())
@@ -204,7 +223,7 @@ class LookoutTests(unittest.TestCase):
     def test_downloads_lookout_keeps_stars_clear_of_text_zones(self):
         for mobile in (True, False):
             svg = ET.fromstring(downloads_lookout.draw(mods(24714, 1000), "December 19, 2026", mobile=mobile))
-            stars = svg.findall("{*}circle")
+            stars = svg.findall("{*}g/{*}circle")
             self.assertGreater(len(stars), 0)
             for star in stars:
                 cx, cy = int(star.get("cx")), int(star.get("cy"))
@@ -220,9 +239,9 @@ class LookoutTests(unittest.TestCase):
             self.assertIn("downloads", [t.text for t in big.findall("{*}text")])
 
     def bar(self, rows, mobile):
-        """(x, width, colour) of each part of the bar, without the background."""
+        """(x, width, colour) of each part of the bar."""
         svg = ET.fromstring(downloads_lookout.draw(rows, "January 2, 2027", mobile=mobile))
-        return [(float(r.get("x")), float(r.get("width")), r.get("fill")) for r in svg.findall("{*}rect")[1:]]
+        return [(float(r.get("x")), float(r.get("width")), r.get("fill")) for r in svg.findall("{*}rect")]
 
     def test_both_sizes_show_the_same_split_and_total(self):
         for mobile in (True, False):
@@ -259,26 +278,48 @@ class LookoutTests(unittest.TestCase):
             with self.assertRaises(ValueError):
                 downloads_lookout.draw(rows, "January 2, 2027")
 
+    def test_every_drawing_stands_still_for_readers_who_ask_for_less_motion(self):
+        files = set(re.findall(r'"(assets/lookout/[^"]+[.]svg)"', README.read_text(encoding="utf-8")))
+        drawings = {file: (README.parent / file).read_text(encoding="utf-8") for file in files}
+        for mobile in (True, False):
+            drawings["downloads", mobile] = downloads_lookout.draw(mods(), "January 2, 2027", mobile=mobile)
+        moving = 0
+        for name, data in drawings.items():
+            svg = ET.fromstring(data)
+            self.assertEqual(svg.findall(".//{*}animate") + svg.findall(".//{*}animateTransform") + svg.findall(".//{*}script"), [], name)
+            css = "".join("".join(style.text.split()) for style in svg.findall(".//{*}style"))
+            moving += "animation:" in css
+            self.assertNotIn("animation:", without_motion(css), name)
+        self.assertGreater(moving, 15)
+
+    def test_downloads_numbers_never_move(self):
+        for mobile in (True, False):
+            svg = ET.fromstring(downloads_lookout.draw(mods(), "January 2, 2027", mobile=mobile))
+            words = svg.findall(".//{*}text")
+            self.assertEqual(words, svg.findall("{*}text"))  # none sits in a group that could be animated
+            self.assertEqual({word.get("class") for word in words}, {None})
+
     def test_every_mod_is_on_the_shelf_and_in_the_catalog(self):
         text = README.read_text(encoding="utf-8")
         self.assertEqual(text.count("<details>"), 1)
         before, rest = text.split("<details>")
         catalog = rest.split("</details>")[0]
         games = {name: game for name, _, _, game in job.MODS} | {"FA-Remaster": "Supreme Commander"}
-        shelf = ET.fromstring(before[before.rindex("<p>"):].replace("&nbsp;", " ")).findall("a")
-        self.assertEqual([link.find("img").get("alt") for link in shelf], list(games))
+        shelf = ET.fromstring(before[before.rindex('<p align="center">'):]).findall("a")
+        self.assertEqual([link.find("picture/img").get("alt") for link in shelf], list(games))
         for link in shelf:
-            icon = link.find("img")
+            icon, phone = link.find("picture/img"), link.find("picture/source")
             name = icon.get("alt")
             self.assertEqual(link.get("href"), "https://github.com/IsaiahAnson/" + name)
             self.assertEqual(icon.get("src"), f"assets/proj-{name.lower()}.png")
-            self.assertEqual((icon.get("width"), icon.get("height")), ("48", "48"))
+            self.assertEqual((icon.get("width"), icon.get("hspace")), ("5.6%", "1%"))  # one row of 13
+            self.assertEqual((phone.get("srcset"), phone.get("width")), (icon.get("src"), "11.6%"))  # two rows, 7 and 6
             label, words = icon.get("title").split(": ", 1)
             self.assertEqual(label, f"{name} ({games[name]})")
             self.assertIn(f"<b>{name}</b></a><br />{words}.", catalog)  # the tooltip matches the mod's row
             self.assertEqual(text.count(f'href="{link.get("href")}"'), 3)  # shelf, row icon and row title
         self.assertIn("https://thunderstore.io/c/repo/p/MentalizePez/REPOPathfinder/", catalog)
-        self.assertIn(f"<b>What each mod does</b> &nbsp;·&nbsp; {len(games)} mods, {len(job.MODS)} on Thunderstore", catalog)
+        self.assertIn(f"<b>What each mod does</b> &nbsp;·&nbsp; {len(games)} mods</summary>", catalog)
 
     def test_every_link_has_a_name_that_leads_to_one_page(self):
         links = Links(README.read_text(encoding="utf-8"))
@@ -294,8 +335,9 @@ class LookoutTests(unittest.TestCase):
         self.assertIn('href="https://github.com/IsaiahAnson/RunPilot"', banner)
         self.assertLess(banner.index("assets/lookout/runpilot-mobile.svg"), banner.index("assets/lookout/runpilot.svg"))
         for filename in ("runpilot.svg", "runpilot-mobile.svg"):
-            svg = ET.parse(README.parent / "assets/lookout" / filename)
-            self.assertIn("prefers-reduced-motion: reduce", svg.find("{*}style").text)
+            data = (README.parent / "assets/lookout" / filename).read_text(encoding="utf-8")
+            self.assertEqual(data, animate_runpilot.draw(filename))
+            svg = ET.fromstring(data)
             self.assertIn(f'alt="{svg.find("{*}title").text}"', banner)
 
 

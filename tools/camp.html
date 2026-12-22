@@ -223,26 +223,15 @@ function nightCamp(){
 }
 
 nightCamp()
-// Embers are isolated from the illustrated base so the view stays crisp when still.
+// Save both crops in assets/lookout/, then run tools/animate_camp.py: it draws the motion over them.
 for(const mobile of [false,true]){
     const x0=mobile?429:0, w=mobile?420:860
     const crop=document.createElement('canvas')
     crop.width=w*S;crop.height=H*S
     crop.getContext('2d').drawImage(canvas,-x0*S,0)
-    let bits=''
-    for(let i=0;i<10;i++){
-        const x=between(616,632)-x0,y=between(89,101)
-        bits+='<circle class="ember" cx="'+x.toFixed(2)+'" cy="'+y.toFixed(2)+'" r="'+between(.48,1).toFixed(2)+'" style="animation-duration:'+between(2.3,4.1).toFixed(2)+'s;animation-delay:-'+between(0,6).toFixed(2)+'s"/>'
-    }
-    const scene='<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="'+w+'" height="128" viewBox="0 0 '+w+' 128">'+
-      '<title>A fox by a campfire under the northern lights.</title>'+
-      '<style>.ember{fill:#ffd486;opacity:0;animation:drift 3s linear infinite}.flame{opacity:.4;animation:warmth 3.6s ease-in-out infinite}@keyframes drift{0%{opacity:0}10%{opacity:1;transform:translate(-1px,-5px)}40%{transform:translate(1px,-14px)}65%{opacity:.84;transform:translate(-5px,-21px)}100%{opacity:0;transform:translate(-9px,-33px)}}@keyframes warmth{0%,100%{opacity:.24}24%,61%{opacity:.65}30%,54%,82%{opacity:.18}37%,95%{opacity:.45}}@media(prefers-reduced-motion:reduce){.ember{display:none}.flame{animation:none;opacity:.4}}</style>'+
-      '<image width="'+w+'" height="128" xlink:href="'+crop.toDataURL('image/webp',.95)+'"/>'+
-      '<defs><radialGradient id="glow"><stop stop-color="#ffce6b" stop-opacity=".66"/><stop offset="1" stop-color="#f96419" stop-opacity="0"/></radialGradient></defs>'+
-      '<circle class="flame" cx="'+(624-x0)+'" cy="98" r="36" fill="url(#glow)"/>'+bits+'</svg>'
     const anchor=document.createElement('a')
-    anchor.href='data:image/svg+xml;base64,'+btoa(scene)
-    anchor.download=mobile?'camp-mobile.svg':'camp.svg'
+    anchor.href=crop.toDataURL('image/webp',.95)
+    anchor.download=mobile?'camp-mobile.webp':'camp.webp'
     anchor.textContent='Save '+anchor.download
     document.body.appendChild(anchor)
 }

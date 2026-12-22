@@ -8,7 +8,10 @@ The lookout illustration uses desktop and mobile crops. All published content is
 - `README.md`: the profile, including the mod icon shelf and one collapsed catalog of the same mods. A new mod needs
   `assets/proj-<name>.png` (128 px, rounded like the others), a shelf icon, a catalog row and, if it is on Thunderstore,
   a line in `MODS` in `tools/make_mods_downloads_card.py`.
-- `assets/lookout/`: the hero, project marks, section ornaments and lakeside footer. `tools/lookout.html` renders both hero sizes and `tools/camp.html` renders both campsite sizes. `runpilot-banner.*` is the earlier RunPilot banner, kept but not shown.
+- `assets/lookout/`: the hero, LinkedIn button, project marks, heading drawings, RunPilot banner and lakeside footer.
+  `tools/lookout.html` and `tools/camp.html` draw the hero and campsite pictures, both sizes of each. The `tools/animate_*.py`
+  scripts draw the motion over the pictures. `tools/section_art.py` draws the four heading drawings.
+  `runpilot-banner.*` is the earlier RunPilot banner, kept but not shown.
 - `tools/downloads_lookout.py`: the current downloads graphic, one colour per game, generated for desktop and mobile.
   A new game needs a colour in `GAMES` there and in `tools/profile_cards.py`.
 - `assets/`: the drawn panels (`assets/cavern/`), the earlier board (`assets/hud/`) and older cards and images.
@@ -25,7 +28,9 @@ The lookout illustration uses desktop and mobile crops. All published content is
 ## Commands
 
 - Hero: open `tools/lookout.html` in Chrome on Windows with Baskerville Old Face installed. Save both the default and `?mobile` versions in `assets/lookout/`. Run `python tools/animate_lookout.py` to embed both images in the animated SVGs. Keep the lettering still and respect reduced motion.
-- Footer: open `tools/camp.html` and save both SVGs in `assets/lookout/`. Keep the reduced-motion rule.
+- Heading drawings: `python tools/section_art.py` draws all eight files.
+- RunPilot banner: `python tools/animate_runpilot.py` draws the motion again and keeps the picture that is in each file.
+- Footer: open `tools/camp.html` and save both pictures in `assets/lookout/`. Then run `python tools/animate_camp.py`.
 - Cards: `python tools/make_mods_downloads_card.py --out-dir out --readme README.md`
 - Tests: `python -m unittest discover -s tools -p "test_*.py"`
 
@@ -51,6 +56,11 @@ The lookout illustration uses desktop and mobile crops. All published content is
 7. **Main gets no bot commits.** The daily job pushes only to the `stats` branch.
 8. **Claude workflows.** Both Claude workflows run `claude-opus-5-5`. `claude.yml` skips pull requests
    from forks and only answers the owner, members and collaborators; keep those guards.
+9. **Motion is decoration.** The still drawing is the default, and every animation sits inside
+   `@media (prefers-reduced-motion: no-preference)`. Names, words and numbers never move. The images share one clock
+   that starts when the page loads, so a light can travel down the page every 16 seconds: keep new motion in step with that cycle.
+   Any change inside a picture makes the browser redraw all of it, so slow motion (twinkles, water, mist, flames) runs in `steps()`
+   that change five to twenty times a second, together. Only the travelling lights move on every frame.
 
 ## Working rules
 

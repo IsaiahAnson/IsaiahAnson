@@ -1,9 +1,11 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" fill="none" stroke-linecap="round" stroke-linejoin="round">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" preserveAspectRatio="xMidYMax" fill="none" stroke-linecap="round" stroke-linejoin="round">
+<style>@media (prefers-reduced-motion:no-preference){.near,.far{animation:wave 3.2s steps(8) infinite}.far{animation-delay:.3s}@keyframes wave{0%,50%,100%{opacity:1}25%{opacity:.2}}}</style>
 <defs>
 <linearGradient id="enamel" x1="0" y1="0" x2=".4" y2="1"><stop stop-color="#28505b"/><stop offset="1" stop-color="#0c1d30"/></linearGradient>
 <linearGradient id="metal" x1="0" y1="0" x2=".54" y2="1"><stop stop-color="#ffe8b6"/><stop offset="1" stop-color="#cc8541"/></linearGradient>
 <radialGradient id="warm"><stop stop-color="#fffadb"/><stop offset=".5" stop-color="#ffd27b"/><stop offset="1" stop-color="#e87a30"/></radialGradient>
 </defs><path d="M7 30L16 11L25 30M10 24L20 19M22 24L12 19M10 25H22M6 30H26" stroke="#c99758" stroke-width="2"/>
-<path d="M9 3Q2 10 9 17M23 3Q30 10 23 17M12 6Q8 10 12 14M20 6Q24 10 20 14" stroke="#70afb4" stroke-width="1.8"/>
+<path class="far" d="M9 3Q2 10 9 17M23 3Q30 10 23 17" stroke="#70afb4" stroke-width="1.8"/>
+<path class="near" d="M12 6Q8 10 12 14M20 6Q24 10 20 14" stroke="#70afb4" stroke-width="1.8"/>
 <circle cx="16" cy="10" r="3" fill="url(#warm)"/>
 </svg>
