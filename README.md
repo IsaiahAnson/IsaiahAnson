@@ -14,7 +14,7 @@
 <h3><picture><source media="(max-width: 600px)" srcset="assets/lookout/signal-mobile.svg" width="72" height="45" /><img src="assets/lookout/signal.svg" width="46%" height="45" align="right" alt="" /></picture><picture><img src="assets/lookout/endpoint.svg" width="22" height="45" align="absbottom" alt="" /></picture>&nbsp; Endpoint support</h3>
 
 <table>
-  <tr><td colspan="2" width="940">I’ve worked in federal IT since 2022, supporting DOE and Treasury. My Tier 2/3 work covers:</td></tr>
+  <tr><td colspan="2" width="940">I’ve worked in federal IT since 2022. My Tier 2/3 work covers:</td></tr>
   <tr>
     <td width="70" align="center"><picture><img src="assets/lookout/endpoint-apple.svg" width="40" height="40" align="top" alt="" /></picture></td>
     <td><b>Apple &amp; mobile</b><br />macOS, iPhone and iPad enrollment with Intune and Apple Business Manager</td>
