@@ -358,6 +358,22 @@ class LookoutTests(unittest.TestCase):
             svg = ET.fromstring(data)
             self.assertIn(f'alt="{svg.find("{*}title").text}"', banner)
 
+    def test_faultranger_follows_runpilot_and_keeps_both_crops(self):
+        section = README.read_text(encoding="utf-8").split("Now building</h3>")[1].split("Game mods</h3>")[0]
+        banner = section[section.index("<b>RunPilot</b>"):section.index("<b>FaultRanger</b>")]
+        source, image = ET.fromstring(banner[banner.index("<picture>"):banner.index("</picture>") + len("</picture>")])
+        self.assertEqual((source.tag, image.tag), ("source", "img"))
+        self.assertEqual(source.get("media"), "(max-width: 960px)")
+        self.assertIn("FaultRanger", image.get("alt"))
+        for file, name, height in [(source.get("srcset"), "faultranger-mobile", "780"),
+                                   (image.get("src"), "faultranger", "680")]:
+            self.assertEqual(file, f"assets/lookout/{name}.svg")
+            svg = ET.parse(README.parent / file).getroot()
+            self.assertEqual((svg.get("width"), svg.get("height")), ("2040", height))
+            css = "".join(svg.find("{*}style").text.split())
+            self.assertIn("animation-duration:16s", css)
+            self.assertNotIn("animation-", without_motion(css))
+
 
 class DailyJobTests(unittest.TestCase):
     def run_job(self, folder, counts):
