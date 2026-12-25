@@ -123,18 +123,15 @@
   <g transform="translate(721 27) scale(0.52)"><use class="star" xlink:href="#spark" style="--time:3.2s;--steps:4;--start:-22.8s"/></g>
   <g transform="translate(769 12) scale(0.65)"><use class="star" xlink:href="#spark" style="--time:4.0s;--steps:5;--start:-24.7s"/></g>
   <g transform="translate(797 33) scale(0.78)"><use class="star" xlink:href="#spark" style="--time:4.8s;--steps:6;--start:-26.6s"/></g>
-  <g transform="translate(565 155)"><g class="fly" style="--dx:-9px;--bend:-5px;--end:-18px;--time:7.5s;--steps:15;--start:-13.0s"><use xlink:href="#light" transform="scale(0.78)"/></g></g>
-  <g transform="translate(583 115)"><g class="fly" style="--dx:4px;--bend:2px;--end:8px;--time:8.0s;--steps:16;--start:-15.5s"><use xlink:href="#light" transform="scale(0.94)"/></g></g>
-  <g transform="translate(613 149)"><g class="fly" style="--dx:-5px;--bend:-3px;--end:-10px;--time:5.0s;--steps:10;--start:-18.0s"><use xlink:href="#light" transform="scale(1.10)"/></g></g>
-  <g transform="translate(632 122)"><g class="fly" style="--dx:6px;--bend:3px;--end:12px;--time:5.5s;--steps:11;--start:-20.5s"><use xlink:href="#light" transform="scale(0.62)"/></g></g>
-  <g transform="translate(651 141)"><g class="fly" style="--dx:-7px;--bend:-4px;--end:-14px;--time:6.0s;--steps:12;--start:-23.0s"><use xlink:href="#light" transform="scale(0.78)"/></g></g>
-  <g transform="translate(674 111)"><g class="fly" style="--dx:8px;--bend:4px;--end:16px;--time:6.5s;--steps:13;--start:-25.5s"><use xlink:href="#light" transform="scale(0.94)"/></g></g>
-  <g transform="translate(683 151)"><g class="fly" style="--dx:-9px;--bend:-5px;--end:-18px;--time:7.0s;--steps:14;--start:-28.0s"><use xlink:href="#light" transform="scale(1.10)"/></g></g>
-  <g transform="translate(715 131)"><g class="fly" style="--dx:4px;--bend:2px;--end:8px;--time:7.5s;--steps:15;--start:-30.5s"><use xlink:href="#light" transform="scale(0.62)"/></g></g>
-  <g transform="translate(738 108)"><g class="fly" style="--dx:-5px;--bend:-3px;--end:-10px;--time:8.0s;--steps:16;--start:-33.0s"><use xlink:href="#light" transform="scale(0.78)"/></g></g>
-  <g transform="translate(761 151)"><g class="fly" style="--dx:6px;--bend:3px;--end:12px;--time:5.0s;--steps:10;--start:-35.5s"><use xlink:href="#light" transform="scale(0.94)"/></g></g>
-  <g transform="translate(776 128)"><g class="fly" style="--dx:-7px;--bend:-4px;--end:-14px;--time:5.5s;--steps:11;--start:-38.0s"><use xlink:href="#light" transform="scale(1.10)"/></g></g>
-  <g transform="translate(793 93)"><g class="fly" style="--dx:8px;--bend:4px;--end:16px;--time:6.0s;--steps:12;--start:-40.5s"><use xlink:href="#light" transform="scale(0.62)"/></g></g>
-  <g transform="translate(819 143)"><g class="fly" style="--dx:-9px;--bend:-5px;--end:-18px;--time:6.5s;--steps:13;--start:-43.0s"><use xlink:href="#light" transform="scale(0.78)"/></g></g>
+  <g transform="translate(565 155)"><g class="fly" style="--dx:8px;--bend:4px;--end:16px;--time:7.0s;--steps:14;--start:-10.5s"><use xlink:href="#light" transform="scale(0.62)"/></g></g>
+  <g transform="translate(583 115)"><g class="fly" style="--dx:-9px;--bend:-5px;--end:-18px;--time:7.5s;--steps:15;--start:-13.0s"><use xlink:href="#light" transform="scale(0.78)"/></g></g>
+  <g transform="translate(613 149)"><g class="fly" style="--dx:4px;--bend:2px;--end:8px;--time:8.0s;--steps:16;--start:-15.5s"><use xlink:href="#light" transform="scale(0.94)"/></g></g>
+  <g transform="translate(651 141)"><g class="fly" style="--dx:-5px;--bend:-3px;--end:-10px;--time:5.0s;--steps:10;--start:-18.0s"><use xlink:href="#light" transform="scale(1.10)"/></g></g>
+  <g transform="translate(674 111)"><g class="fly" style="--dx:6px;--bend:3px;--end:12px;--time:5.5s;--steps:11;--start:-20.5s"><use xlink:href="#light" transform="scale(0.62)"/></g></g>
+  <g transform="translate(715 131)"><g class="fly" style="--dx:-7px;--bend:-4px;--end:-14px;--time:6.0s;--steps:12;--start:-23.0s"><use xlink:href="#light" transform="scale(0.78)"/></g></g>
+  <g transform="translate(738 108)"><g class="fly" style="--dx:8px;--bend:4px;--end:16px;--time:6.5s;--steps:13;--start:-25.5s"><use xlink:href="#light" transform="scale(0.94)"/></g></g>
+  <g transform="translate(761 151)"><g class="fly" style="--dx:-9px;--bend:-5px;--end:-18px;--time:7.0s;--steps:14;--start:-28.0s"><use xlink:href="#light" transform="scale(1.10)"/></g></g>
+  <g transform="translate(793 93)"><g class="fly" style="--dx:4px;--bend:2px;--end:8px;--time:7.5s;--steps:15;--start:-30.5s"><use xlink:href="#light" transform="scale(0.62)"/></g></g>
+  <g transform="translate(819 143)"><g class="fly" style="--dx:-5px;--bend:-3px;--end:-10px;--time:8.0s;--steps:16;--start:-33.0s"><use xlink:href="#light" transform="scale(0.78)"/></g></g>
 </g>
 </svg>

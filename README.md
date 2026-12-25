@@ -11,7 +11,7 @@
 
 <p><a href="https://www.linkedin.com/in/isaiah-anson-b6544514b/"><picture><img src="assets/lookout/linkedin.svg" width="212" height="44" align="top" alt="Connect on LinkedIn" /></picture></a></p>
 
-<h3><picture><source media="(max-width: 600px)" srcset="assets/lookout/signal-mobile.svg" width="72" height="45" /><img src="assets/lookout/signal.svg" width="46%" height="45" align="right" alt="" /></picture><picture><img src="assets/lookout/endpoint.svg" width="22" height="45" align="absbottom" alt="" /></picture>&nbsp; Endpoint support</h3>
+<h3><picture><source media="(max-width: 359px)" srcset="assets/lookout/signal-mobile.svg" width="36" height="45" /><source media="(max-width: 600px)" srcset="assets/lookout/signal-mobile.svg" width="72" height="45" /><img src="assets/lookout/signal.svg" width="46%" height="45" align="right" alt="" /></picture><picture><img src="assets/lookout/endpoint.svg" width="22" height="45" align="absbottom" alt="" /></picture>&nbsp; Endpoint support</h3>
 
 <table>
   <tr><td colspan="2" width="940">I’ve worked in federal IT since 2022. My Tier 2/3 work covers:</td></tr>
@@ -29,7 +29,7 @@
   </tr>
 </table>
 
-<h3><picture><source media="(max-width: 600px)" srcset="assets/lookout/flight-mobile.svg" width="72" height="45" /><img src="assets/lookout/flight.svg" width="46%" height="45" align="right" alt="" /></picture><picture><img src="assets/lookout/pilot.svg" width="22" height="45" align="absbottom" alt="" /></picture>&nbsp; Now building</h3>
+<h3><picture><source media="(max-width: 359px)" srcset="assets/lookout/flight-mobile.svg" width="36" height="45" /><source media="(max-width: 600px)" srcset="assets/lookout/flight-mobile.svg" width="72" height="45" /><img src="assets/lookout/flight.svg" width="46%" height="45" align="right" alt="" /></picture><picture><img src="assets/lookout/pilot.svg" width="22" height="45" align="absbottom" alt="" /></picture>&nbsp; Now building</h3>
 
 <p>
 <a href="https://github.com/IsaiahAnson/RunPilot">
@@ -42,7 +42,7 @@
 
 <p><a href="https://github.com/IsaiahAnson/RunPilot"><b>RunPilot</b></a> lets AI coding agents playtest games and mods on their own.<br />They can reproduce a bug, trace the cause, then rerun the same test to verify the fix.<br /><code>MCP&nbsp;server</code> <code>BepInEx&nbsp;5</code> <code>Python&nbsp;3</code> <code>Windows</code></p>
 
-<h3><picture><source media="(max-width: 600px)" srcset="assets/lookout/loot-mobile.svg" width="72" height="45" /><img src="assets/lookout/loot.svg" width="46%" height="45" align="right" alt="" /></picture><picture><img src="assets/lookout/mods.svg" width="22" height="45" align="absbottom" alt="" /></picture>&nbsp; Game mods</h3>
+<h3><picture><source media="(max-width: 359px)" srcset="assets/lookout/loot-mobile.svg" width="36" height="45" /><source media="(max-width: 600px)" srcset="assets/lookout/loot-mobile.svg" width="72" height="45" /><img src="assets/lookout/loot.svg" width="46%" height="45" align="right" alt="" /></picture><picture><img src="assets/lookout/mods.svg" width="22" height="45" align="absbottom" alt="" /></picture>&nbsp; Game mods</h3>
 
 <p>
 <picture>
@@ -146,7 +146,7 @@
 
 </details>
 
-<h3><picture><source media="(max-width: 600px)" srcset="assets/lookout/range-mobile.svg" width="72" height="45" /><img src="assets/lookout/range.svg" width="46%" height="45" align="right" alt="" /></picture><picture><img src="assets/lookout/tools.svg" width="22" height="45" align="absbottom" alt="" /></picture>&nbsp; Developer tools</h3>
+<h3><picture><source media="(max-width: 359px)" srcset="assets/lookout/range-mobile.svg" width="36" height="45" /><source media="(max-width: 600px)" srcset="assets/lookout/range-mobile.svg" width="72" height="45" /><img src="assets/lookout/range.svg" width="46%" height="45" align="right" alt="" /></picture><picture><img src="assets/lookout/tools.svg" width="22" height="45" align="absbottom" alt="" /></picture>&nbsp; Developer tools</h3>
 
 <table>
   <tr>
