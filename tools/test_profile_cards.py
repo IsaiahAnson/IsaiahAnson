@@ -194,12 +194,28 @@ class LookoutTests(unittest.TestCase):
         text = README.read_text(encoding="utf-8")
         for heading, art in (("Endpoint support", "signal"), ("Now building", "flight"), ("Game mods", "loot"), ("Developer tools", "range")):
             head = text.split(f" {heading}</h3>")[0].rsplit("<h3>", 1)[1]
-            # 72 px is what fits beside "Endpoint support" on a 360 px phone. A percentage there breaks the heading.
+            # GitHub adds 20 px of padding beside right-aligned images. Allow for that even at 320 px.
             self.assertTrue(head.startswith(
-                f'<picture><source media="(max-width: 600px)" srcset="assets/lookout/{art}-mobile.svg" width="72" height="45" />'
+                f'<picture><source media="(max-width: 359px)" srcset="assets/lookout/{art}-mobile.svg" width="36" height="45" />'
+                f'<source media="(max-width: 600px)" srcset="assets/lookout/{art}-mobile.svg" width="72" height="45" />'
                 f'<img src="assets/lookout/{art}.svg" width="46%" height="45" align="right" alt="" /></picture>'), heading)
             for mobile, file in ((False, f"{art}.svg"), (True, f"{art}-mobile.svg")):
                 self.assertEqual((README.parent / "assets/lookout" / file).read_text(encoding="utf-8"), section_art.draw(art, mobile), file)
+
+    def test_divider_art_scales_as_a_unit_with_room_for_motion(self):
+        for mobile in (False, True):
+            for name in section_art.HEADINGS:
+                with self.subTest(name=name, mobile=mobile):
+                    svg = ET.fromstring(section_art.draw(name, mobile))
+                    scene = svg if mobile else svg.find("{*}svg")
+                    self.assertEqual(scene.get("preserveAspectRatio"), "xMaxYMax meet")
+                    left, top, width, height = map(float, scene.get("viewBox").split())
+                    ground, start, *_ = section_art.DRAWINGS[name](mobile)
+                    self.assertLess(left, start)
+                    self.assertGreater(left + width, 140)  # rightmost tick of the compass
+                    self.assertLess(top, -4)  # room above the open chest and its glow
+                    self.assertGreater(top + height, ground + 7)  # pulse and lake ripples
+                    self.assertIsNone(scene.find(".//{*}mask[@id='fade']"))
 
     def test_both_camp_sizes_are_self_contained_and_respect_reduced_motion(self):
         readme = README.read_text(encoding="utf-8")
@@ -211,6 +227,7 @@ class LookoutTests(unittest.TestCase):
             path = README.parent / "assets/lookout" / filename
             data = path.read_text(encoding="utf-8")
             self.assertEqual(data, animate_camp.draw(mobile))
+            self.assertNotRegex(data, r"@keyframes (fall|leap|flare|burst)\b")
             svg = ET.fromstring(data)
             style = svg.find("{*}style").text
             self.assertIn("prefers-reduced-motion:no-preference", style)
@@ -337,6 +354,7 @@ class LookoutTests(unittest.TestCase):
         for filename in ("runpilot.svg", "runpilot-mobile.svg"):
             data = (README.parent / "assets/lookout" / filename).read_text(encoding="utf-8")
             self.assertEqual(data, animate_runpilot.draw(filename))
+            self.assertNotIn("@keyframes orbit", data)
             svg = ET.fromstring(data)
             self.assertIn(f'alt="{svg.find("{*}title").text}"', banner)
 

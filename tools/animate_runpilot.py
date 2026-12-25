@@ -4,7 +4,6 @@ Play lights up, a light climbs the ridge, the beacon flares and the visor catche
 The picture is read back from each file and written out unchanged. Readers who ask for reduced motion see only that.
 Run: python tools/animate_runpilot.py
 """
-from math import cos, pi, radians, sin
 import re
 
 from section_art import ASSETS, Track, frames, num
@@ -20,27 +19,10 @@ BEACON = (1449, 291)
 RIDGE = Track("M1073 449L1100 440L1130 428L1160 413L1183 417L1203 402L1216 406L1244 384L1272 391L1298 373"
               "L1322 364L1350 347L1372 353L1403 321L1415 320L1432 307L1449 291")
 VISOR = "M1650 289Q1690 279 1732 289Q1741 322 1727 360Q1714 378 1682 392Q1664 402 1651 418Q1629 378 1629 348Q1632 312 1650 289Z"
-RINGS = (1326, 255.5, 286, 26, -19.8)  # centre, half width, half height, tilt
-PLANET = (1322, 285, 138)
 # Rain keeps to the open sky, away from the lettering: x, y, length, quarter seconds, delay.
 RAIN = [(1010, 96, 84, 5, 0), (1118, 70, 66, 4, .6), (1196, 110, 92, 6, .3), (1322, 84, 70, 5, .9),
         (1436, 100, 88, 5, .15), (1540, 74, 74, 4, .75), (1612, 104, 80, 6, .45), (2010, 92, 86, 5, .55),
         (2104, 76, 70, 6, .1)]
-
-
-def moon():
-    """A small moon that follows the rings and goes behind the planet."""
-    cx, cy, rx, ry, tilt = RINGS
-    px, py, pr = PLANET
-    steps, turns = [], 32
-    for i in range(turns + 1):
-        a = 2 * pi * i / turns
-        u, v = rx * cos(a), ry * sin(a)  # v > 0 is the near side
-        x = cx + u * cos(radians(tilt)) - v * sin(radians(tilt))
-        y = cy + u * sin(radians(tilt)) + v * cos(radians(tilt))
-        hidden = v < 0 and (x - px) ** 2 + (y - py) ** 2 < pr ** 2
-        steps.append((i * 16 / turns, f"transform:translate({num(x)}px,{num(y)}px);opacity:{0 if hidden else num(.62 + .38 * sin(a))}"))
-    return frames("orbit", *steps, tick=TICK)
 
 
 def overlay(corner, top, height):
@@ -61,7 +43,6 @@ def overlay(corner, top, height):
   .glint {{animation:glint {RUN}s infinite}}
   .catch {{animation:catch {RUN}s infinite}}
   .rain {{animation:rain var(--time) steps(var(--fall)) var(--start) infinite,wet var(--time) steps(var(--n)) var(--start) infinite}}
-  .moon {{animation:orbit 16s linear infinite}}
 }}
 {frames("play", (0, "opacity:0"), (.35, "opacity:1"), (1.1, "opacity:.45"), (3.4, "opacity:.3"), ((4, RUN), "opacity:0"), cycle=RUN, tick=TICK)}
 {frames("climb", ((0, .5), "opacity:0;stroke-dashoffset:var(--tail)"), (.7, f"opacity:1;stroke-dashoffset:calc(var(--tail) - {num(RIDGE.length / 15)}px)"), (3.5, "opacity:1;stroke-dashoffset:var(--end)"), ((3.7, RUN), "opacity:0;stroke-dashoffset:var(--end)"), cycle=RUN, tick=TICK)}
@@ -71,7 +52,6 @@ def overlay(corner, top, height):
 {frames("catch", ((0, 3.5), "opacity:0;transform:scale(.3)"), (3.8, "opacity:1;transform:scale(1)"), (5, "opacity:.5;transform:scale(.8)"), ((6.4, RUN), "opacity:0;transform:scale(.6)"), cycle=RUN, tick=TICK)}
 @keyframes rain {{from {{translate:0 0}} to {{translate:-105px 324px}}}}
 @keyframes wet {{0%,100% {{opacity:0}} 20%,60% {{opacity:.34}}}}
-{moon()}
 </style>
 <defs>
 <clipPath id="card"><rect y="{top}" width="2172" height="{height}" rx="{corner}"/></clipPath>
@@ -90,7 +70,6 @@ def overlay(corner, top, height):
 </defs>
 <g clip-path="url(#card)">
 <g stroke="#a9d9d6" stroke-width="2.4" stroke-linecap="round">{rain}</g>
-<g class="fx moon"><circle r="13" fill="url(#glow)" opacity=".7"/><circle r="4.6" fill="#fff6d8"/></g>
 <g fill="none" stroke-linecap="round" stroke-linejoin="round">{climb}</g>
 <g transform="translate({BEACON[0]} {BEACON[1]})">
   <circle class="fx ring" r="92" fill="none" stroke="#ffdf9a" stroke-width="3"/>
