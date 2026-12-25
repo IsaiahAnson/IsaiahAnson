@@ -4,6 +4,7 @@ Play lights up, a light climbs the ridge, the beacon flares and the visor catche
 The picture is read back from each file and written out unchanged. Readers who ask for reduced motion see only that.
 Run: python tools/animate_runpilot.py
 """
+import random
 import re
 
 from section_art import ASSETS, Track, frames, num
@@ -19,10 +20,32 @@ BEACON = (1449, 291)
 RIDGE = Track("M1073 449L1100 440L1130 428L1160 413L1183 417L1203 402L1216 406L1244 384L1272 391L1298 373"
               "L1322 364L1350 347L1372 353L1403 321L1415 320L1432 307L1449 291")
 VISOR = "M1650 289Q1690 279 1732 289Q1741 322 1727 360Q1714 378 1682 392Q1664 402 1651 418Q1629 378 1629 348Q1632 312 1650 289Z"
-# Rain keeps to the open sky, away from the lettering: x, y, length, quarter seconds, delay.
-RAIN = [(1010, 96, 84, 5, 0), (1118, 70, 66, 4, .6), (1196, 110, 92, 6, .3), (1322, 84, 70, 5, .9),
-        (1436, 100, 88, 5, .15), (1540, 74, 74, 4, .75), (1612, 104, 80, 6, .45), (2010, 92, 86, 5, .55),
-        (2104, 76, 70, 6, .1)]
+# Depth, drops, seconds per pass, wind angle, typical length, width and peak alpha.
+RAIN = [
+    ("far", 112, 2, 18, 37, 1.8, .38),
+    ("mid", 64, 1.6, 19, 64, 2.5, .49),
+    ("near", 27, 1, 20, 90, 3.6, .56),
+]
+PITCH = 544  # Taller than the sky plus the longest streak, so two copies always cover it.
+
+
+def rainfall():
+    """Tile along the wind. Only the three enclosing groups need to move."""
+    rng = random.Random(173)
+    layers = []
+    for name, count, period, angle, length, width, alpha in RAIN:
+        drops = []
+        for i in range(count):
+            x = round((i + rng.random()) * 2340 / count)
+            y = round(rng.random() * PITCH) - 120
+            w = num(width * rng.uniform(.76, 1.2))
+            h = round(length * rng.uniform(.68, 1.29))
+            opacity = num(alpha * rng.uniform(.5, 1))
+            drops.append(f'<use xlink:href="#drop" transform="translate({x} {y}) scale({w} {h})" opacity="{opacity}"/>')
+        steps = round(period / TICK)
+        layers.append(f'<g transform="skewX(-{angle})"><g class="fx rain" style="--time:{period}s;--fall:{steps}">'
+                      f'<g id="rain-{name}">' + "\n".join(drops) + f'</g><use xlink:href="#rain-{name}" y="-{PITCH}"/></g></g>')
+    return "\n".join(layers)
 
 
 def overlay(corner, top, height):
@@ -31,8 +54,6 @@ def overlay(corner, top, height):
     climb = "".join(
         f'<path class="fx climb" style="--tail:{num(tail)}px;--end:{num(tail - RIDGE.length)}px" d="{RIDGE.d}" stroke="{color}" '
         f'stroke-width="{width}" stroke-opacity="{alpha}" stroke-dasharray="{num(tail)} {length}"/>' for tail, width, color, alpha in tails)
-    rain = "".join(f'<path class="fx rain" style="--time:{num(n / 4)}s;--start:-{delay}s;--n:{n};--fall:{n * 5}" transform="translate({x} {y})" '
-                   f'd="M0 0L{num(-.325 * long)} {long}"/>' for x, y, long, n, delay in RAIN)
     return f"""<style>
 .fx {{opacity:0}}
 @media (prefers-reduced-motion: no-preference) {{
@@ -42,7 +63,7 @@ def overlay(corner, top, height):
   .ring {{animation:ring {RUN}s infinite}}
   .glint {{animation:glint {RUN}s infinite}}
   .catch {{animation:catch {RUN}s infinite}}
-  .rain {{animation:rain var(--time) steps(var(--fall)) var(--start) infinite,wet var(--time) steps(var(--n)) var(--start) infinite}}
+  .rain {{opacity:1;animation:rain var(--time) steps(var(--fall)) infinite}}
 }}
 {frames("play", (0, "opacity:0"), (.35, "opacity:1"), (1.1, "opacity:.45"), (3.4, "opacity:.3"), ((4, RUN), "opacity:0"), cycle=RUN, tick=TICK)}
 {frames("climb", ((0, .5), "opacity:0;stroke-dashoffset:var(--tail)"), (.7, f"opacity:1;stroke-dashoffset:calc(var(--tail) - {num(RIDGE.length / 15)}px)"), (3.5, "opacity:1;stroke-dashoffset:var(--end)"), ((3.7, RUN), "opacity:0;stroke-dashoffset:var(--end)"), cycle=RUN, tick=TICK)}
@@ -50,12 +71,27 @@ def overlay(corner, top, height):
 {frames("ring", ((0, 3.55), "opacity:0;transform:scale(.2)"), (3.7, "opacity:.8;transform:scale(.36)"), (4.4, "opacity:.45;transform:scale(.74)"), ((5.6, RUN), "opacity:0;transform:scale(1)"), cycle=RUN, tick=TICK)}
 {frames("glint", ((0, 3.6), "opacity:0;transform:translateX(0)"), (3.9, "opacity:.9;transform:translateX(35px)"), (4.9, "opacity:.9;transform:translateX(155px)"), ((5.2, RUN), "opacity:0;transform:translateX(190px)"), cycle=RUN, tick=TICK)}
 {frames("catch", ((0, 3.5), "opacity:0;transform:scale(.3)"), (3.8, "opacity:1;transform:scale(1)"), (5, "opacity:.5;transform:scale(.8)"), ((6.4, RUN), "opacity:0;transform:scale(.6)"), cycle=RUN, tick=TICK)}
-@keyframes rain {{from {{translate:0 0}} to {{translate:-105px 324px}}}}
-@keyframes wet {{0%,100% {{opacity:0}} 20%,60% {{opacity:.34}}}}
+@keyframes rain {{from {{transform:translateY(0)}} to {{transform:translateY({PITCH}px)}}}}
 </style>
 <defs>
 <clipPath id="card"><rect y="{top}" width="2172" height="{height}" rx="{corner}"/></clipPath>
 <clipPath id="visor"><path d="{VISOR}"/></clipPath>
+<linearGradient id="rain-light" x2="0" y2="1">
+  <stop stop-color="#66bdcd" stop-opacity="0"/>
+  <stop offset=".5" stop-color="#88d7e0" stop-opacity=".6"/>
+  <stop offset=".87" stop-color="#d7fcff"/>
+  <stop offset="1" stop-color="#e7feff" stop-opacity=".25"/>
+</linearGradient>
+<path id="drop" fill="url(#rain-light)" d="M0 0Q.55 .53 .5 .92Q0 1.08 -.5 .92Q-.55 .53 0 0Z"/>
+<linearGradient id="sky-fade" x2="0" y2="1">
+  <stop offset=".56" stop-color="white"/>
+  <stop offset="1" stop-color="white" stop-opacity="0"/>
+</linearGradient>
+<mask id="open-sky" maskUnits="userSpaceOnUse" x="0" y="0" width="2172" height="410">
+  <rect width="2172" height="310" fill="url(#sky-fade)"/>
+  <path d="M910 0H1710L1570 300L1440 268L1190 410H924Z" fill="url(#sky-fade)"/>
+  <path d="M1950 0H2172V370H2020Z" fill="url(#sky-fade)"/>
+</mask>
 <radialGradient id="glow">
   <stop stop-color="#fffcd2" stop-opacity=".98"/>
   <stop offset=".18" stop-color="#ffdc77" stop-opacity=".78"/>
@@ -69,7 +105,7 @@ def overlay(corner, top, height):
 </linearGradient>
 </defs>
 <g clip-path="url(#card)">
-<g stroke="#a9d9d6" stroke-width="2.4" stroke-linecap="round">{rain}</g>
+<g mask="url(#open-sky)">{rainfall()}</g>
 <g fill="none" stroke-linecap="round" stroke-linejoin="round">{climb}</g>
 <g transform="translate({BEACON[0]} {BEACON[1]})">
   <circle class="fx ring" r="92" fill="none" stroke="#ffdf9a" stroke-width="3"/>
