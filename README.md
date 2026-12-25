@@ -42,6 +42,15 @@
 
 <p><a href="https://github.com/IsaiahAnson/RunPilot"><b>RunPilot</b></a> lets AI coding agents playtest games and mods on their own.<br />They can reproduce a bug, trace the cause, then rerun the same test to verify the fix.<br /><code>MCP&nbsp;server</code> <code>BepInEx&nbsp;5</code> <code>Python&nbsp;3</code> <code>Windows</code></p>
 
+<p>
+<picture>
+  <source media="(max-width: 960px)" srcset="assets/lookout/faultranger-mobile.svg" />
+  <img src="assets/lookout/faultranger.svg" width="100%" align="top" alt="FaultRanger. A silver owl glides over a golden spark reflected in the water under the northern lights." />
+</picture>
+</p>
+
+<p><b>FaultRanger</b> checks code for security and reliability issues.<br />It grades the project and shows what to fix first, down to the file and line.<br /><code>Python&nbsp;3</code> <code>C#</code> <code>.NET&nbsp;10</code> <code>Windows</code></p>
+
 <h3><picture><source media="(max-width: 359px)" srcset="assets/lookout/loot-mobile.svg" width="36" height="45" /><source media="(max-width: 600px)" srcset="assets/lookout/loot-mobile.svg" width="72" height="45" /><img src="assets/lookout/loot.svg" width="46%" height="45" align="right" alt="" /></picture><picture><img src="assets/lookout/mods.svg" width="22" height="45" align="absbottom" alt="" /></picture>&nbsp; Game mods</h3>
 
 <p>
