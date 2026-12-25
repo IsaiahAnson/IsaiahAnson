@@ -357,6 +357,15 @@ class LookoutTests(unittest.TestCase):
             self.assertNotIn("@keyframes orbit", data)
             svg = ET.fromstring(data)
             self.assertIn(f'alt="{svg.find("{*}title").text}"', banner)
+            tracks = svg.findall('.//{*}g[@class="fx rain"]')
+            self.assertEqual(len(tracks), 3)
+            for track in tracks:
+                tile, repeat = track
+                self.assertEqual(repeat.get("{http://www.w3.org/1999/xlink}href"), "#" + tile.get("id"))
+                self.assertEqual(int(repeat.get("y")), -animate_runpilot.PITCH)
+                period = float(re.search(r"--time:([.\d]+)s", track.get("style"))[1])
+                passes = animate_runpilot.RUN / period
+                self.assertAlmostEqual(passes, round(passes))
 
     def test_faultranger_follows_runpilot_and_keeps_both_crops(self):
         section = README.read_text(encoding="utf-8").split("Now building</h3>")[1].split("Game mods</h3>")[0]
@@ -365,13 +374,22 @@ class LookoutTests(unittest.TestCase):
         self.assertEqual((source.tag, image.tag), ("source", "img"))
         self.assertEqual(source.get("media"), "(max-width: 960px)")
         self.assertIn("FaultRanger", image.get("alt"))
-        for file, name, height in [(source.get("srcset"), "faultranger-mobile", "780"),
-                                   (image.get("src"), "faultranger", "680")]:
-            self.assertEqual(file, f"assets/lookout/{name}.svg")
+        for file, suffix in [(source.get("srcset"), "-mobile"), (image.get("src"), "")]:
+            self.assertEqual(file, f"assets/lookout/faultranger{suffix}.svg")
             svg = ET.parse(README.parent / file).getroot()
-            self.assertEqual((svg.get("width"), svg.get("height")), ("2040", height))
+            pilot = ET.parse(README.parent / f"assets/lookout/runpilot{suffix}.svg").getroot()
+            for attr in ("width", "height"):
+                self.assertEqual(svg.get(attr), pilot.get(attr))
+            _, _, width, height = map(float, svg.get("viewBox").split())
+            self.assertAlmostEqual(width / height, int(svg.get("width")) / int(svg.get("height")), places=6)
+            wordmark = svg.find('.//{*}g[@id="wordmark"]')
+            self.assertEqual(wordmark.get("aria-label"), "FaultRanger")
+            self.assertIsNone(wordmark.find('.//*[@class]'))
             css = "".join(svg.find("{*}style").text.split())
             self.assertIn("animation-duration:16s", css)
+            self.assertRegex(svg.find("{*}style").text, r"\.polar\s+\.fx\s*\{\s*animation-duration:\s*8s")
+            self.assertEqual({g.get("id") for g in svg.findall('.//{*}g[@class="polar"]')},
+                             {"northern-lights", "reflected-light"})
             self.assertNotIn("animation-", without_motion(css))
 
 
