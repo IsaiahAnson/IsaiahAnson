@@ -9,8 +9,6 @@
 
 <p>I build AI tools and game mods, and I come from federal IT support.<br /><b>Open to Tier 2/3 and endpoint roles</b> · Washington, D.C.&nbsp;area</p>
 
-<p><a href="https://www.linkedin.com/in/isaiah-anson-b6544514b/"><picture><img src="assets/lookout/linkedin.svg" width="212" height="44" align="top" alt="Connect on LinkedIn" /></picture></a></p>
-
 <h3><picture><source media="(max-width: 359px)" srcset="assets/lookout/signal-mobile.svg" width="36" height="45" /><source media="(max-width: 600px)" srcset="assets/lookout/signal-mobile.svg" width="72" height="45" /><img src="assets/lookout/signal.svg" width="46%" height="45" align="right" alt="" /></picture><picture><img src="assets/lookout/endpoint.svg" width="22" height="45" align="absbottom" alt="" /></picture>&nbsp; Endpoint support</h3>
 
 <table>
