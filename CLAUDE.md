@@ -34,7 +34,7 @@ The lookout illustration uses desktop and mobile crops. All published content is
   Use only the public demo screenshot from the AgenticHQ repository (`docs/screenshots/home.webp`). Update
   the full-size link and the local preview together. Keep the demo data label.
 - Project banners: `python tools/animate_runpilot.py` redraws the RunPilot motion and retains the underlying picture.
-  When the resting art changes for RunPilot or FaultRanger, export both SVGs at their native sizes with reduced motion
+  When the resting art changes for RunPilot, export both SVGs at their native sizes with reduced motion
   enabled in Chrome. Save the canvas as WebP at quality 0.95 alongside each SVG with the same stem.
 - Footer: open `tools/camp.html` and save both pictures in `assets/lookout/`. Then run `python tools/animate_camp.py`.
 - Cards: `python tools/make_mods_downloads_card.py --out-dir out --readme README.md`

@@ -7,7 +7,7 @@
 </picture>
 </p>
 
-<p>I’m building <a href="https://github.com/IsaiahAnson/AgenticHQ"><b>Agentic HQ</b></a>, a local dashboard for AI coding agents. My game plugins have <b>50K+&nbsp;downloads</b>.<br /><b>Open to Tier&nbsp;2/3 and endpoint roles near D.C.</b></p>
+<p>I’m building <a href="https://github.com/IsaiahAnson/AgenticHQ"><b>Agentic HQ</b></a>, a local dashboard for AI coding agents. My game plugins have <b>50K+&nbsp;downloads</b>.</p>
 
 <h3><picture><source media="(prefers-reduced-motion: reduce) and (max-width: 359px)" srcset="assets/lookout/flight-mobile-still.svg" width="36" height="30" /><source media="(prefers-reduced-motion: reduce) and (max-width: 600px)" srcset="assets/lookout/flight-mobile-still.svg" width="72" height="30" /><source media="(prefers-reduced-motion: reduce)" srcset="assets/lookout/flight-still.svg" width="46%" height="30" /><source media="(max-width: 359px)" srcset="assets/lookout/flight-mobile.svg" width="36" height="30" /><source media="(max-width: 600px)" srcset="assets/lookout/flight-mobile.svg" width="72" height="30" /><img src="assets/lookout/flight.svg" width="46%" height="30" align="right" alt="" /></picture><picture><source media="(prefers-reduced-motion: reduce)" srcset="assets/lookout/pilot-still.svg" /><img src="assets/lookout/pilot.svg" width="22" height="30" align="absbottom" alt="" /></picture>&nbsp; Now building</h3>
 
@@ -46,18 +46,7 @@
 </a>
 </p>
 
-<p><b>RunPilot</b> lets AI agents reproduce bugs in games and plugins, trace the cause and replay the test after a fix.<br /><a href="RunPilot.md">Walk through a sample playtest →</a><br /><br /></p>
-
-<p>
-<picture>
-  <source media="(prefers-reduced-motion: reduce) and (max-width: 960px)" srcset="assets/lookout/faultranger-mobile.webp" />
-  <source media="(prefers-reduced-motion: reduce)" srcset="assets/lookout/faultranger.webp" />
-  <source media="(max-width: 960px)" srcset="assets/lookout/faultranger-mobile.svg" />
-  <img src="assets/lookout/faultranger.svg" width="100%" align="top" alt="FaultRanger. A silver owl glides over a golden spark reflected in the water under the northern lights." />
-</picture>
-</p>
-
-<p><b>FaultRanger</b> ranks security and reliability issues in your code and points to the files and lines to fix first.<br /><sub>Source not public</sub></p>
+<p><b>RunPilot</b> lets AI agents reproduce bugs in games and plugins, trace the cause and replay the test after a fix.<br /><a href="RunPilot.md">Walk through a sample playtest →</a></p>
 
 <h3><picture><source media="(prefers-reduced-motion: reduce) and (max-width: 359px)" srcset="assets/lookout/signal-mobile-still.svg" width="36" height="30" /><source media="(prefers-reduced-motion: reduce) and (max-width: 600px)" srcset="assets/lookout/signal-mobile-still.svg" width="72" height="30" /><source media="(prefers-reduced-motion: reduce)" srcset="assets/lookout/signal-still.svg" width="46%" height="30" /><source media="(max-width: 359px)" srcset="assets/lookout/signal-mobile.svg" width="36" height="30" /><source media="(max-width: 600px)" srcset="assets/lookout/signal-mobile.svg" width="72" height="30" /><img src="assets/lookout/signal.svg" width="46%" height="30" align="right" alt="" /></picture><picture><source media="(prefers-reduced-motion: reduce)" srcset="assets/lookout/endpoint-still.svg" /><img src="assets/lookout/endpoint.svg" width="22" height="30" align="absbottom" alt="" /></picture>&nbsp; Endpoint support</h3>
 
