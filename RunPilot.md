@@ -9,7 +9,7 @@
 
 # RunPilot
 
-**Game and mod playtesting for AI coding agents** · Source not public
+**AI-assisted playtesting for games and plugins** · Source not public
 
 RunPilot lets an agent play through a bug report, trace what went wrong and repeat the same test after a code change.
 

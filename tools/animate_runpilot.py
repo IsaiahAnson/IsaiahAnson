@@ -7,12 +7,12 @@ Run: python tools/animate_runpilot.py
 import random
 import re
 
-from section_art import ASSETS, Track, frames, num
+from section_art import ASSETS, CYCLE, Track, frames, num
 
 TITLE = "RunPilot. A helmeted pilot looks toward a mountain beacon under a ringed planet."
 # file, top of the crop, height, corner radius. The phone shows the same picture seven times smaller.
 SIZES = {"runpilot.svg": (122, 418, 20), "runpilot-mobile.svg": (0, 724, 42)}
-RUN = 8  # seconds, half of the cycle the headings share
+RUN = CYCLE  # one trip per cycle, following the observatory signal
 TICK = .05  # seconds. Everything here changes twenty times a second, together (see TICK in section_art for why).
 
 # Everything below is in the picture's own 2172 x 724 pixels.
@@ -63,6 +63,7 @@ def overlay(corner, top, height):
   .ring {{animation:ring {RUN}s infinite}}
   .glint {{animation:glint {RUN}s infinite}}
   .catch {{animation:catch {RUN}s infinite}}
+  .play,.climb,.flare,.ring,.glint,.catch {{animation-delay:4.5s}}
   .rain {{opacity:1;animation:rain var(--time) steps(var(--fall)) infinite}}
 }}
 {frames("play", (0, "opacity:0"), (.35, "opacity:1"), (1.1, "opacity:.45"), (3.4, "opacity:.3"), ((4, RUN), "opacity:0"), cycle=RUN, tick=TICK)}

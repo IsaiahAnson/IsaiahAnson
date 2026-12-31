@@ -43,6 +43,7 @@ STYLE = f"""
   .fly{{animation:fly var(--t) steps(var(--n)) var(--s) infinite}}
   .ember{{animation:drift var(--t) steps(var(--n)) var(--s) infinite}}
   .flame{{animation:warmth 4s steps(4) infinite}}
+  .firelight{{animation:home 16s infinite}}
   .fire{{opacity:1}}
   .lick{{animation:lick var(--t) steps(var(--n)) var(--s) infinite alternate}}
   .blink{{animation:blink 16s step-end infinite}}
@@ -56,6 +57,7 @@ STYLE = f"""
 @keyframes warmth{{0%,100%{{opacity:.24}}10%{{opacity:.5}}20%{{opacity:.3}}30%{{opacity:.65}}40%{{opacity:.2}}50%{{opacity:.45}}60%{{opacity:.25}}70%{{opacity:.6}}80%{{opacity:.18}}90%{{opacity:.45}}}}
 @keyframes lick{{0%{{transform:none}}33.33%{{transform:scale(1.02,1.12) skewX(-3deg)}}66.67%{{transform:scale(1.05,1.02) skewX(3deg)}}100%{{transform:scale(1,1.2) skewX(-1deg)}}}}
 {frames("blink", (0, "opacity:0"), (5, "opacity:1"), (5.16, "opacity:0"), (12, "opacity:1"), (12.16, "opacity:0"), (16, "opacity:0"))}
+{frames("home", ((0, 13.2), "opacity:0"), (14.6, "opacity:.46"), (16, "opacity:0"), tick=TICK)}
 """
 
 DEFS = """<defs>
@@ -116,6 +118,7 @@ def draw(mobile):
 <g fill="#f1fbf2">{stars}</g>
 <g fill="none" stroke-width=".8" stroke-linecap="round">{seen(lake())}</g>
 <circle class="flame" cx="624" cy="98" r="36" fill="url(#glow)"/>
+<ellipse class="fx firelight" cx="624" cy="100" rx="51" ry="28" fill="url(#glow)"/>
 <g class="fx blink"><circle cx="587.2" cy="85.7" r="1.7" fill="#d2742f"/><path d="M585.9 85.9Q587.2 86.8 588.5 85.8" fill="none" stroke="#3a1d12" stroke-width=".55" stroke-linecap="round"/></g>
 <g transform="translate({FIRE[0]} {FIRE[1]})">
 <g class="fx fire">{flames}<path d="M-10 1.5L7.5-2.6M7.5 1.4L-7.5-2.8" stroke="#4e241c" stroke-width="3"/><path d="M-9-.2L7.6-3.9" stroke="#ffbd42" stroke-width=".87"/></g>
