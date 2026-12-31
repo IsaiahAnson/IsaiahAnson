@@ -9,9 +9,10 @@ The lookout illustration uses desktop and mobile crops. All published content is
   source repositories. Add new plugins to the catalog,
   update the totals in the text and include `assets/proj-<name>.png` (128 px, rounded like the others).
   Add Thunderstore releases to `MODS` in `tools/make_mods_downloads_card.py`.
-- `assets/lookout/`: the hero, project marks, heading drawings, project banners, demo screenshot and lakeside footer.
+- `assets/agentic-hq/` holds the desktop and Android screenshots for the two demo galleries.
+- `assets/lookout/`: the hero, project marks, heading drawings, project banners and lakeside footer.
   `tools/lookout.html` and `tools/camp.html` draw the hero and campsite pictures, both sizes of each. The `tools/animate_*.py`
-  scripts draw the motion over the pictures. `tools/section_art.py` draws the four heading drawings.
+  scripts draw the motion over the pictures. `tools/section_art.py` draws the three heading drawings.
   `runpilot-banner.*` is the earlier RunPilot banner, kept but not shown.
 - `tools/downloads_lookout.py`: the current downloads graphic, one colour per game, generated for desktop and mobile.
   A new game needs a colour in `GAMES` there and in `tools/profile_cards.py`.
@@ -29,10 +30,11 @@ The lookout illustration uses desktop and mobile crops. All published content is
 ## Commands
 
 - Hero: open `tools/lookout.html` in Chrome on Windows with Baskerville Old Face installed. Save both the default and `?mobile` versions in `assets/lookout/`. Run `python tools/animate_lookout.py` to embed both images in the animated SVGs. Keep the lettering still and respect reduced motion.
-- Heading drawings: `python tools/section_art.py` draws both sizes, their stills and the four still icons.
+- Heading drawings: `python tools/section_art.py` draws both sizes, their stills and the three still icons.
 - Agentic HQ: `python tools/animate_hq.py` adds the observatory lights over both WebP stills.
-  Use only the public demo screenshot from the AgenticHQ repository (`docs/screenshots/home.webp`). Update
-  the full-size link and the local preview together. Keep the demo data label.
+  Capture the desktop and Android interfaces in isolated browser sessions with fictional data only.
+  Check each capture for private details. Label local builds and demo data in both galleries.
+  Link each preview to the full-size screenshot.
 - Project banners: `python tools/animate_runpilot.py` redraws the RunPilot motion and retains the underlying picture.
   When the resting art changes for RunPilot, export both SVGs at their native sizes with reduced motion
   enabled in Chrome. Save the canvas as WebP at quality 0.95 alongside each SVG with the same stem.

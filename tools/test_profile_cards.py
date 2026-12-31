@@ -172,7 +172,7 @@ class LookoutTests(unittest.TestCase):
 
     def test_plugin_catalog_fits_one_column_with_counts_under_the_description(self):
         text = README.read_text(encoding="utf-8")
-        self.assertEqual(text.count("<details>"), 2)
+        self.assertEqual(text.count("<details>"), 3)
         catalog = text.split("Game plugins</h3>")[1].split("<details>")[1].split("</details>")[0]
         table = ET.fromstring(catalog[catalog.index("<table>"):catalog.index("</table>") + len("</table>")])
         names = []
@@ -210,11 +210,11 @@ class LookoutTests(unittest.TestCase):
         self.assertNotIn("github.com/IsaiahAnson/RunPilot", text)
         overview = (README.parent / "RunPilot.md").read_text(encoding="utf-8")
         self.assertIn("Source not public", overview)
-        self.assertEqual(project_count(README), len(job.MODS) + 5)  # GitHub-only mod and four developer tools
+        self.assertEqual(project_count(README), len(job.MODS) + 4)  # GitHub-only plugin and three developer tools
         self.assertNotRegex(re.sub("<[^>]+>", "", text + overview), r"(?i)\bmods?\b")
         self.assertNotIn("<code>", text)
         self.assertEqual(re.findall(r"&nbsp; ([^<]+)</h3>", text),
-                         ["Now building", "Endpoint support", "Game plugins", "More tools"])
+                         ["Now building", "Game plugins", "More tools"])
         for asset in re.findall(r'(?:src|srcset)="(assets/[^"]+)"', text):
             path = README.parent / asset
             self.assertTrue(path.is_file(), asset)
@@ -226,7 +226,7 @@ class LookoutTests(unittest.TestCase):
         assets = README.parent / "assets/lookout"
         self.assertEqual([text.index(f"/{name}.svg") for name in section_art.HEADINGS],
                          sorted(text.index(f"/{name}.svg") for name in section_art.HEADINGS))
-        for title, art, icon in (("Endpoint support", "signal", "endpoint"), ("Now building", "flight", "pilot"),
+        for title, art, icon in (("Now building", "flight", "pilot"),
                                  ("Game plugins", "loot", "mods"), ("More tools", "range", "tools")):
             heading = text.split(f" {title}</h3>")[0].rsplit("<h3>", 1)[1]
             scenes, icons = ET.fromstring("<h3>" + heading.replace("&nbsp;", " ") + "</h3>")
@@ -388,6 +388,7 @@ class LookoutTests(unittest.TestCase):
     def test_project_banners_offer_two_stills_before_animation(self):
         text = README.read_text(encoding="utf-8")
         section = text.split("Now building</h3>")[1].split("<h3>")[0]
+        section = re.sub(r"<details>.*?</details>", "", section, flags=re.S)
         banners = re.findall(r"<picture>.*?</picture>", section, re.S)
         self.assertEqual(len(banners), 2)
         self.assertIn(banners[1], (README.parent / "RunPilot.md").read_text(encoding="utf-8"))
@@ -406,15 +407,30 @@ class LookoutTests(unittest.TestCase):
             self.assertEqual(motion.get("srcset"), f"assets/lookout/{stem}-mobile.svg")
             self.assertEqual(image.get("src"), f"assets/lookout/{stem}.svg")
 
-    def test_hq_leads_with_a_labeled_demo_and_stationary_wordmark(self):
+    def test_hq_galleries_link_to_full_size_demo_screenshots(self):
+        text = README.read_text(encoding="utf-8")
+        first = text.split("Now building</h3>")[1].split('href="RunPilot.md"')[0]
+        galleries = re.findall(r"<details>(.*?)</details>", first, re.S)
+        self.assertEqual(len(galleries), 2)
+        for gallery, title, stems in zip(galleries, ("Desktop", "Android"),
+                                        (("floor", "orb", "routines"), ("apps", "today", "activity"))):
+            self.assertIn(f"<summary><b>{title} screenshots</b>", gallery)
+            self.assertIn("local", gallery)
+            self.assertIn("Demo data</summary>", gallery)
+            files = [f"assets/agentic-hq/{stem}.webp" for stem in stems]
+            self.assertEqual(re.findall(r'<img src="([^"]+)"', gallery), files)
+            raw = "https://raw.githubusercontent.com/IsaiahAnson/IsaiahAnson/main/"
+            self.assertEqual([href for href, _ in Links(gallery).found], [raw + file for file in files])
+            for file in files:
+                data = (README.parent / file).read_bytes()
+                self.assertEqual(data[8:12], b"WEBP")
+                self.assertNotIn(b"ANIM", data[:40])
+
+    def test_hq_leads_with_a_stationary_wordmark(self):
         text = README.read_text(encoding="utf-8")
         first = text.split("Now building</h3>")[1].split('href="RunPilot.md"')[0]
         self.assertIn('href="https://github.com/IsaiahAnson/AgenticHQ"', first)
         self.assertIn(animate_hq.TITLE, first)
-        demo = first.split("<details>")[1].split("</details>")[0]
-        self.assertIn("Demo data</summary>", demo)
-        self.assertIn('src="assets/lookout/agentic-hq-dashboard.webp"', demo)
-        self.assertIn('/docs/screenshots/home.webp"', demo)
         for mobile, stem in ((False, "agentic-hq"), (True, "agentic-hq-mobile")):
             path = README.parent / "assets/lookout" / (stem + ".svg")
             self.assertEqual(path.read_text(encoding="utf-8"), animate_hq.draw(mobile))
@@ -437,7 +453,7 @@ class LookoutTests(unittest.TestCase):
 
     def test_runpilot_banner_has_both_sizes_and_respects_reduced_motion(self):
         text = README.read_text(encoding="utf-8")
-        banner = text.split("Now building</h3>")[1].split("</details>")[1].split("</a>")[0]
+        banner = text.split("Now building</h3>")[1].split("<h3>")[0].rsplit("</details>", 1)[1].split("</a>")[0]
         self.assertIn('href="RunPilot.md"', banner)
         self.assertLess(banner.index("assets/lookout/runpilot-mobile.svg"), banner.index("assets/lookout/runpilot.svg"))
         for filename in ("runpilot.svg", "runpilot-mobile.svg"):
