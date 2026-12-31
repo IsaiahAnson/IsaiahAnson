@@ -2,19 +2,21 @@
 <meta charset="utf-8">
 <title>Lookout · Isaiah Anson</title>
 <style>body{background:#0d1117;color:#dde9ed;font:16px system-ui}canvas{width:min(860px,100%);display:block;margin:40px auto}a{display:block;text-align:center;color:inherit}</style>
-<canvas width="2580" height="516"></canvas>
+<canvas></canvas>
 <a download="lookout.jpg">Save lookout.jpg</a>
 <script>
 // A deterministic night landscape. Render at three device pixels per point.
 const canvas=document.querySelector('canvas'), c=canvas.getContext('2d')
 const mobile=location.search.includes('mobile')
 const W=860,H=172,S=3,pi=Math.PI
+const width=mobile?480:860,height=mobile?184:178,offset=mobile?322:0
 let seed=784
 function rand(){seed=(Math.imul(1664525,seed)+1013904223)>>>0;return seed/4294967296}
 const between=(a,b)=>a+(b-a)*rand()
-if(mobile)canvas.width=538*S
+canvas.width=width*S
+canvas.height=height*S
 c.scale(S,S)
-if(mobile)c.translate(-287,0)
+c.translate(-offset,height-H)
 function grad(g,...colors){colors.forEach((v,i)=>g.addColorStop(i/(colors.length-1),v));return g}
 const vertical=(a,b,...colors)=>grad(c.createLinearGradient(0,a,0,b),...colors)
 function box(x,y,w,h,color){c.fillStyle=color;c.fillRect(x,y,w,h)}
@@ -54,18 +56,18 @@ function ridge(pts,rough,color,size=0){
     poly([[pts[0][0],H],...edge,[pts.at(-1)[0],H]],color)
     if(size)for(const [x,y] of edge)if(rand()<2.8/size)pine(x,y+1,size*between(.28,1.18),color)
 }
-box(0,0,W,H,vertical(0,145,'#102032','#285066','#6e979f','#d9d4b9'))
-const mx=605,my=54
+box(0,-60,W,H+60,vertical(-40,145,'#081725','#1d475c','#63979e','#e0dabd'))
+const mx=mobile?628:603,my=45
 light(mx,my,190,'#a7dbc257')
 for(let i=0;i<340;i++){
-    let x=rand()*W,y=rand()*99,r=.15+Math.pow(rand(),6)*.65
+    let x=rand()*W,y=rand()*138-39,r=.15+Math.pow(rand(),6)*.65
     c.globalAlpha=between(.19,.94)*(1-y/140)
     dot(x,y,r,'#fffde2')
     if(r>.71){line(x-2,y,x+2,y,'#fffcd5',.24);line(x,y-2.6,x,y+2.6,'#fffcd5',.24)}
 }
 c.globalAlpha=1
 light(mx,my,82,'#fbefc082');light(mx,my,34,'#ffefb673')
-dot(mx,my,19.4,vertical(35,75,'#fffee6','#f5e6bd'))
+dot(mx,my,18,vertical(25,76,'#fffee6','#f5e6bd'))
 for(let i=0;i<54;i++){
     const x=between(315,830), y=between(57,115),w=between(8,92)
     box(x,y,w,between(.28,1.1),grad(c.createLinearGradient(x,y,x+w,y),'#ffe5c000','#ffe5c033','#ffe5c000'))
@@ -93,30 +95,50 @@ line(6,-21,6,-36,ink,.85);line(4,-32,8,-32,ink,.6)
 line(-18,-7,18,-7,ink,.8)
 for(let i=-18;i<=18;i+=4)line(i,-7,i,-2,ink,.7)
 line(-18,0,11,18,ink,1.15);line(-18,-3,11,15,ink,.55)
-light(-4,-12,22,'#ffaf4344');light(-6,-12,8,'#ffc56580')
+light(-4,-12,22,'#ffa52b99');light(-6,-12,8,'#ffc56580')
 c.restore()
 ridge([[0,122],[120,136],[238,142],[397,157],[478,176],[562,178],[612,155],[659,143],[689,118],[721,114],[747,128],[830,104],[860,104]],.4,ink,7)
 for(const [x,y,h] of [[636,155,29],[654,151,41],[660,146,27],[681,126,22],[738,132,40],[752,136,34],[772,143,67],[811,140,71],[826,144,130],[848,150,93],[33,155,110],[51,164,88],[90,170,46]])pine(x,y,h,ink)
 const front='#06131c'
 ridge([[0,136],[161,162],[333,175],[617,180],[677,161],[753,151],[860,137]],.24,front,12)
 for(const [x,y,h] of [[739,171,41],[763,173,52],[787,168,94],[802,163,54],[836,163,91],[860,158,157],[7,166,128],[61,187,74]])pine(x,y,h,front)
-if(mobile)c.translate(287,0)
+c.translate(offset,0)
 // The shade behind the name ends before the moon on both sizes.
-box(0,0,552,H,grad(c.createLinearGradient(0,0,mobile?298:552,0),'#091725da','#0d1e2dfa','#0d1e2de6',mobile?'#0d1e2da6':'#0d1e2d93','#0d1e2d00'))
-const im=c.getImageData(0,0,W*S,H*S)
+const shade=c.createLinearGradient(0,0,mobile?314:555,0)
+for(const [n,k] of [[0,'b8'],[.26,'f6'],[.60,'eb'],[.84,'8c'],[1,'00']])shade.addColorStop(n,'#091a29'+k)
+box(0,-60,width,240,shade)
+const im=c.getImageData(0,0,width*S,height*S)
 for(let i=0;i<im.data.length;i+=4){
-    const v=(rand()+rand()-1)*10
+    const v=(rand()+rand()-1)*12
     for(let k=0;k<3;k++)im.data[i+k]+=v
 }
 c.putImageData(im,0,0)
-c.fillStyle='#f8f3e7';c.font=(mobile?44:54)+'px "Baskerville Old Face",Georgia,serif'
-c.fillText('Isaiah Anson',mobile?23:46,91)
-c.fillStyle=mobile?'#f4f5ef':'#c2d6d8';c.font='500 '+(mobile?18:16)+'px "Segoe UI",sans-serif';c.letterSpacing='.45px'
-c.fillText('AI Engineer',mobile?25:48,121)
+const x=mobile?20:43,base=H-height/2+18
+c.fillStyle='#fffae9';c.font=(mobile?51:66)+'px "Baskerville Old Face",Georgia,serif'
+c.textAlign='left';c.letterSpacing='-.8px'
+c.fillText('Isaiah Anson',x,base)
+function sparkle(x,y,r,col){
+    c.fillStyle=col;c.beginPath();c.moveTo(x,y-r)
+    for(let j=0;j<4;j++){
+        const a=j*pi/2,b=a+pi/2
+        c.quadraticCurveTo(x+Math.sin(a+pi/4)*r*.22,y-Math.cos(a+pi/4)*r*.22,
+                           x+Math.sin(b)*r,y-Math.cos(b)*r)
+    }
+    c.fill()
+}
+const center=x+c.measureText('Isaiah Anson').width*.5,y=base+(mobile?24:26)
+for(const s of [-1,1]){
+    const g=c.createLinearGradient(center+s*12,0,center+s*81,0)
+    g.addColorStop(0,'#ffc67cca');g.addColorStop(1,'#ffc67c00')
+    line(center+s*12,y,center+s*81,y,g,.85)
+    dot(center+s*18,y,1.3,'#ffc67c')
+}
+sparkle(center,y,7,'#ffce84')
+light(center,y,17,'#ffb23528')
 if(mobile){
-    canvas.style.width='min(538px,100%)'
+    canvas.style.width='min(480px,100%)'
     document.querySelector('a').download='lookout-mobile.jpg'
     document.querySelector('a').textContent='Save lookout-mobile.jpg'
 }
-document.querySelector('a').href=canvas.toDataURL('image/jpeg',.95)
+document.querySelector('a').href=canvas.toDataURL('image/jpeg',.91)
 </script>

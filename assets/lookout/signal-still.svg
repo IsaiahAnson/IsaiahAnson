@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="100%" height="30" fill="none" stroke-linecap="round" stroke-linejoin="round">
+<defs><linearGradient id="line"><stop stop-color="#54848c" stop-opacity="0" /><stop offset="1" stop-color="#54848c" stop-opacity=".85" /></linearGradient></defs>
+<rect y="20.62" height="1" fill="url(#line)" style="width:max(0px, 100% - 111.2px)" />
+<svg width="100%" height="30" viewBox="-4 -5 152 37.5" preserveAspectRatio="xMaxYMax meet">
+<path d="M9 21.4L28 11L45 20L68 7L79 10L90 24L102 19L124 13" stroke="#608b96" stroke-width="1.05" />
+<path d="M68 7L64 20L90 24M64 20L45 20" stroke="#568692" opacity=".6" />
+<circle cx="64" cy="20" r="1.75" fill="#83b4b9" />
+<path transform="translate(45 20)scale(.84)" d="M0-5Q.5-.65 4 0Q.5.65 0 5Q-.5.65-4 0Q-.5-.65 0-5" fill="#efba73" />
+<circle cx="28" cy="11" r="1.75" fill="#83b4b9" />
+<circle cx="45" cy="20" r="1.75" fill="#83b4b9" />
+<circle cx="68" cy="7" r="1.75" fill="#83b4b9" />
+<circle cx="79" cy="10" r="1.75" fill="#83b4b9" />
+<circle cx="90" cy="24" r="1.75" fill="#83b4b9" />
+<circle cx="102" cy="19" r="1.75" fill="#83b4b9" />
+<path transform="translate(68 7)scale(1.18)" d="M0-5Q.5-.65 4 0Q.5.65 0 5Q-.5.65-4 0Q-.5-.65 0-5" fill="#efba73" />
+<g transform="translate(105 5)scale(.52)"><path d="M0-5Q.5-.65 4 0Q.5.65 0 5Q-.5.65-4 0Q-.5-.65 0-5" fill="#efba73" /></g>
+<circle cx="124" cy="13" r="10" stroke="#bf8845" stroke-width=".82" /><path d="M135 13H139.5M108.5 13H113M124 24V28M124-2V2" stroke="#be8b4a" />
+<g transform="translate(124 13)scale(1.6)"><path d="M0-5Q.5-.65 4 0Q.5.65 0 5Q-.5.65-4 0Q-.5-.65 0-5" fill="#efba73" /></g>
+</svg>
+</svg>
