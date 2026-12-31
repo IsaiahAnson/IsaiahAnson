@@ -439,7 +439,13 @@ class LookoutTests(unittest.TestCase):
             self.assertIsNone(image.get("class"))
             uri = image.get("{http://www.w3.org/1999/xlink}href")
             self.assertEqual(base64.b64decode(uri.split(",")[1]), path.with_suffix(".webp").read_bytes())
-            self.assertIn("receive 16s", root.find("{*}style").text)
+            css = root.find("{*}style").text
+            for effect in ("receive", "curtain", "twinkle", "meteor"):
+                self.assertIn(f"animation:{effect} {section_art.CYCLE}s", css)
+                self.assertIn(f"@keyframes {effect}", css)
+            self.assertEqual("animation:shimmer 4s" in css, mobile)
+            self.assertEqual(bool(root.findall('.//{*}ellipse[@class="ripple"]')), mobile)
+            self.assertEqual(root.get("viewBox"), "0 0 2172 724" if mobile else "0 122 2172 418")
             self.assertIn("animation-delay:4.5s", animate_runpilot.draw("runpilot" + ("-mobile" if mobile else "") + ".svg"))
             self.assertIn("animation:home 16s", animate_camp.draw(mobile))
 
