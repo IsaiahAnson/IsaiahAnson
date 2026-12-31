@@ -22,15 +22,33 @@
 </a>
 </p>
 
-<p><a href="https://github.com/IsaiahAnson/AgenticHQ"><b>Agentic HQ</b></a> lets you schedule coding tasks on your PC, review the results and see which runs need your input.</p>
+<p><a href="https://github.com/IsaiahAnson/AgenticHQ"><b>Agentic HQ</b></a> lets you schedule coding tasks, see what each agent is working on and review the results.</p>
 
 <details>
-<summary><b>See the dashboard</b> · Demo data</summary>
+<summary><b>Desktop screenshots</b> · Demo data</summary>
 
-<p>
-<a href="https://raw.githubusercontent.com/IsaiahAnson/AgenticHQ/63c361ddb84723dfa3455066b03c606768210989/docs/screenshots/home.webp">
-  <img src="assets/lookout/agentic-hq-dashboard.webp" width="100%" align="top" alt="Agentic HQ dashboard with demo data. Agent activity, a calendar and scheduled tasks surround a ring of work pages. Open the full screenshot." />
-</a>
+<p>In my local build, each desk on the Floor shows an agent’s current task. The Orb groups recent work by day, and Routines shows what ran and what’s next.</p>
+
+<p align="center">
+<a href="assets/agentic-hq/floor.webp?raw=true"><img src="assets/agentic-hq/floor.webp" width="100%" align="top" alt="Agentic HQ desktop with seven agents on the office floor, a task awaiting review, micro apps and skills." /></a>
+</p>
+
+<p align="center">
+<a href="assets/agentic-hq/orb.webp?raw=true"><picture><source media="(max-width: 675px), (min-width: 768px) and (max-width: 969px)" srcset="assets/agentic-hq/orb.webp" width="100%" /><img src="assets/agentic-hq/orb.webp" width="49%" alt="The Orb view groups pages from recent agent runs by day." /></picture></a>
+<a href="assets/agentic-hq/routines.webp?raw=true"><picture><source media="(max-width: 675px), (min-width: 768px) and (max-width: 969px)" srcset="assets/agentic-hq/routines.webp" width="100%" /><img src="assets/agentic-hq/routines.webp" width="49%" alt="The daily Routines timeline with scheduled tasks, last run times and seven days of results." /></picture></a>
+</p>
+
+</details>
+
+<details>
+<summary><b>Android screenshots</b> · Demo data</summary>
+
+<p>In my local Android build, I can open Studeum and Longview Lab from Apps, review requests in Today and follow running tasks in Activity.</p>
+
+<p align="center">
+<a href="assets/agentic-hq/apps.webp?raw=true"><picture><source media="(max-width: 675px), (min-width: 768px) and (max-width: 969px)" srcset="assets/agentic-hq/apps.webp" width="320" /><img src="assets/agentic-hq/apps.webp" width="32%" alt="Android Apps with Studeum and Longview Lab marked as favorites." /></picture></a>
+<a href="assets/agentic-hq/today.webp?raw=true"><picture><source media="(max-width: 675px), (min-width: 768px) and (max-width: 969px)" srcset="assets/agentic-hq/today.webp" width="320" /><img src="assets/agentic-hq/today.webp" width="32%" alt="Android Today with three review requests and scheduled routines." /></picture></a>
+<a href="assets/agentic-hq/activity.webp?raw=true"><picture><source media="(max-width: 675px), (min-width: 768px) and (max-width: 969px)" srcset="assets/agentic-hq/activity.webp" width="320" /><img src="assets/agentic-hq/activity.webp" width="32%" alt="Android Activity showing a running agent session, usage meters and recent automation results." /></picture></a>
 </p>
 
 </details>
@@ -47,24 +65,6 @@
 </p>
 
 <p><b>RunPilot</b> lets AI agents reproduce bugs in games and plugins, trace the cause and replay the test after a fix.<br /><a href="RunPilot.md">Walk through a sample playtest →</a></p>
-
-<h3><picture><source media="(prefers-reduced-motion: reduce) and (max-width: 359px)" srcset="assets/lookout/signal-mobile-still.svg" width="36" height="30" /><source media="(prefers-reduced-motion: reduce) and (max-width: 600px)" srcset="assets/lookout/signal-mobile-still.svg" width="72" height="30" /><source media="(prefers-reduced-motion: reduce)" srcset="assets/lookout/signal-still.svg" width="46%" height="30" /><source media="(max-width: 359px)" srcset="assets/lookout/signal-mobile.svg" width="36" height="30" /><source media="(max-width: 600px)" srcset="assets/lookout/signal-mobile.svg" width="72" height="30" /><img src="assets/lookout/signal.svg" width="46%" height="30" align="right" alt="" /></picture><picture><source media="(prefers-reduced-motion: reduce)" srcset="assets/lookout/endpoint-still.svg" /><img src="assets/lookout/endpoint.svg" width="22" height="30" align="absbottom" alt="" /></picture>&nbsp; Endpoint support</h3>
-
-<table>
-  <tr>
-    <td width="70" align="center"><picture><img src="assets/lookout/endpoint-apple.svg" width="40" height="40" align="top" alt="" /></picture></td>
-    <td><b>Apple &amp; mobile</b><br />macOS, iPhone and iPad enrollment with Intune and Apple Business Manager</td>
-  </tr>
-  <tr>
-    <td width="70" align="center"><picture><img src="assets/lookout/endpoint-windows.svg" width="40" height="40" align="top" alt="" /></picture></td>
-    <td><b>Windows fleet</b><br />Windows 10 and 11, SCCM, Group Policy and BitLocker</td>
-  </tr>
-  <tr>
-    <td width="70" align="center"><picture><img src="assets/lookout/endpoint-identity.svg" width="40" height="40" align="top" alt="" /></picture></td>
-    <td><b>Identity &amp; Microsoft 365</b><br />Entra ID, Active Directory, Conditional Access, MFA and PIV/CAC sign-in</td>
-  </tr>
-  <tr><td colspan="2" width="940" align="center"><a href="https://github.com/IsaiahAnson/AssetManagement">View my asset tracking project →</a></td></tr>
-</table>
 
 <h3><picture><source media="(prefers-reduced-motion: reduce) and (max-width: 359px)" srcset="assets/lookout/loot-mobile-still.svg" width="36" height="30" /><source media="(prefers-reduced-motion: reduce) and (max-width: 600px)" srcset="assets/lookout/loot-mobile-still.svg" width="72" height="30" /><source media="(prefers-reduced-motion: reduce)" srcset="assets/lookout/loot-still.svg" width="46%" height="30" /><source media="(max-width: 359px)" srcset="assets/lookout/loot-mobile.svg" width="36" height="30" /><source media="(max-width: 600px)" srcset="assets/lookout/loot-mobile.svg" width="72" height="30" /><img src="assets/lookout/loot.svg" width="46%" height="30" align="right" alt="" /></picture><picture><source media="(prefers-reduced-motion: reduce)" srcset="assets/lookout/mods-still.svg" /><img src="assets/lookout/mods.svg" width="22" height="30" align="absbottom" alt="" /></picture>&nbsp; Game plugins</h3>
 

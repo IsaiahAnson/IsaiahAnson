@@ -1,6 +1,6 @@
 """Draw desktop and phone ornaments and supply still versions of the ornaments and icons.
 
-A light runs down the page once per CYCLE. The paper plane flies in, the light crosses the constellation, it collects the coins,
+A light runs down the page once per CYCLE. The paper plane flies in, the light collects the coins,
 then the sun comes up. Readers who ask for reduced motion see the finished drawings, standing still.
 Run: python tools/section_art.py
 """
@@ -10,9 +10,9 @@ import re
 import xml.etree.ElementTree as ET
 
 ASSETS = Path(__file__).resolve().parent.parent / "assets/lookout"
-HEADINGS = ("flight", "signal", "loot", "range")  # in page order
-ICONS = ("pilot", "endpoint", "mods", "tools")
-CYCLE = 16  # seconds. A browser starts the clock of every image when the page loads, so the four stay in step.
+HEADINGS = ("flight", "loot", "range")  # in page order
+ICONS = ("pilot", "mods", "tools")
+CYCLE = 16  # seconds. The images start together when the page loads.
 TICK = .1  # seconds. Any change makes the browser redraw the whole picture, so slow motion changes ten times a second, not sixty.
 HEIGHT = 30
 RIGHT = 148  # the drawings finish at x=140, leaving room for the beacon pulse and the chest glow
