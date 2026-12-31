@@ -30,12 +30,12 @@
 <p>In my local build, each desk on the Floor shows an agent’s current task. The Orb groups recent work by day, and Routines shows what ran and what’s next.</p>
 
 <p align="center">
-<a href="assets/agentic-hq/floor.webp?raw=true"><img src="assets/agentic-hq/floor.webp" width="100%" align="top" alt="Agentic HQ desktop with seven agents on the office floor, a task awaiting review, micro apps and skills." /></a>
+<a href="https://raw.githubusercontent.com/IsaiahAnson/IsaiahAnson/main/assets/agentic-hq/floor.webp"><img src="assets/agentic-hq/floor.webp" width="100%" align="top" alt="Agentic HQ desktop with seven agents on the office floor, a task awaiting review, micro apps and skills." /></a>
 </p>
 
 <p align="center">
-<a href="assets/agentic-hq/orb.webp?raw=true"><picture><source media="(max-width: 675px), (min-width: 768px) and (max-width: 969px)" srcset="assets/agentic-hq/orb.webp" width="100%" /><img src="assets/agentic-hq/orb.webp" width="49%" alt="The Orb view groups pages from recent agent runs by day." /></picture></a>
-<a href="assets/agentic-hq/routines.webp?raw=true"><picture><source media="(max-width: 675px), (min-width: 768px) and (max-width: 969px)" srcset="assets/agentic-hq/routines.webp" width="100%" /><img src="assets/agentic-hq/routines.webp" width="49%" alt="The daily Routines timeline with scheduled tasks, last run times and seven days of results." /></picture></a>
+<a href="https://raw.githubusercontent.com/IsaiahAnson/IsaiahAnson/main/assets/agentic-hq/orb.webp"><picture><source media="(max-width: 675px), (min-width: 768px) and (max-width: 969px)" srcset="assets/agentic-hq/orb.webp" width="100%" /><img src="assets/agentic-hq/orb.webp" width="49%" alt="The Orb view groups pages from recent agent runs by day." /></picture></a>
+<a href="https://raw.githubusercontent.com/IsaiahAnson/IsaiahAnson/main/assets/agentic-hq/routines.webp"><picture><source media="(max-width: 675px), (min-width: 768px) and (max-width: 969px)" srcset="assets/agentic-hq/routines.webp" width="100%" /><img src="assets/agentic-hq/routines.webp" width="49%" alt="The daily Routines timeline with scheduled tasks, last run times and seven days of results." /></picture></a>
 </p>
 
 </details>
@@ -46,9 +46,9 @@
 <p>In my local Android build, I can open Studeum and Longview Lab from Apps, review requests in Today and follow running tasks in Activity.</p>
 
 <p align="center">
-<a href="assets/agentic-hq/apps.webp?raw=true"><picture><source media="(max-width: 675px), (min-width: 768px) and (max-width: 969px)" srcset="assets/agentic-hq/apps.webp" width="320" /><img src="assets/agentic-hq/apps.webp" width="32%" alt="Android Apps with Studeum and Longview Lab marked as favorites." /></picture></a>
-<a href="assets/agentic-hq/today.webp?raw=true"><picture><source media="(max-width: 675px), (min-width: 768px) and (max-width: 969px)" srcset="assets/agentic-hq/today.webp" width="320" /><img src="assets/agentic-hq/today.webp" width="32%" alt="Android Today with three review requests and scheduled routines." /></picture></a>
-<a href="assets/agentic-hq/activity.webp?raw=true"><picture><source media="(max-width: 675px), (min-width: 768px) and (max-width: 969px)" srcset="assets/agentic-hq/activity.webp" width="320" /><img src="assets/agentic-hq/activity.webp" width="32%" alt="Android Activity showing a running agent session, usage meters and recent automation results." /></picture></a>
+<a href="https://raw.githubusercontent.com/IsaiahAnson/IsaiahAnson/main/assets/agentic-hq/apps.webp"><picture><source media="(max-width: 675px), (min-width: 768px) and (max-width: 969px)" srcset="assets/agentic-hq/apps.webp" width="320" /><img src="assets/agentic-hq/apps.webp" width="32%" alt="Android Apps with Studeum and Longview Lab marked as favorites." /></picture></a>
+<a href="https://raw.githubusercontent.com/IsaiahAnson/IsaiahAnson/main/assets/agentic-hq/today.webp"><picture><source media="(max-width: 675px), (min-width: 768px) and (max-width: 969px)" srcset="assets/agentic-hq/today.webp" width="320" /><img src="assets/agentic-hq/today.webp" width="32%" alt="Android Today with three review requests and scheduled routines." /></picture></a>
+<a href="https://raw.githubusercontent.com/IsaiahAnson/IsaiahAnson/main/assets/agentic-hq/activity.webp"><picture><source media="(max-width: 675px), (min-width: 768px) and (max-width: 969px)" srcset="assets/agentic-hq/activity.webp" width="320" /><img src="assets/agentic-hq/activity.webp" width="32%" alt="Android Activity showing a running agent session, usage meters and recent automation results." /></picture></a>
 </p>
 
 </details>

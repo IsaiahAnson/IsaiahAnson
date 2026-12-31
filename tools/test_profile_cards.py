@@ -419,7 +419,8 @@ class LookoutTests(unittest.TestCase):
             self.assertIn("Demo data</summary>", gallery)
             files = [f"assets/agentic-hq/{stem}.webp" for stem in stems]
             self.assertEqual(re.findall(r'<img src="([^"]+)"', gallery), files)
-            self.assertEqual([href for href, _ in Links(gallery).found], [f"{file}?raw=true" for file in files])
+            raw = "https://raw.githubusercontent.com/IsaiahAnson/IsaiahAnson/main/"
+            self.assertEqual([href for href, _ in Links(gallery).found], [raw + file for file in files])
             for file in files:
                 data = (README.parent / file).read_bytes()
                 self.assertEqual(data[8:12], b"WEBP")
