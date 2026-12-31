@@ -202,7 +202,7 @@ class LookoutTests(unittest.TestCase):
         self.assertNotIn("AI Engineer", generator)
         intro = text.split("<h3>")[0]
         self.assertNotIn("federal", text.lower())
-        self.assertIn("Open to Tier 2/3 and endpoint roles near D.C.", intro.replace("&nbsp;", " "))
+        self.assertNotIn("Open to Tier", intro)
         self.assertIn("My game plugins have <b>50K+&nbsp;downloads</b>", intro)
         self.assertEqual(Links(intro).found, [("https://github.com/IsaiahAnson/AgenticHQ", "Agentic HQ")])
         self.assertEqual(text.count('href="RunPilot.md"'), 2)
@@ -389,9 +389,9 @@ class LookoutTests(unittest.TestCase):
         text = README.read_text(encoding="utf-8")
         section = text.split("Now building</h3>")[1].split("<h3>")[0]
         banners = re.findall(r"<picture>.*?</picture>", section, re.S)
-        self.assertEqual(len(banners), 3)
+        self.assertEqual(len(banners), 2)
         self.assertIn(banners[1], (README.parent / "RunPilot.md").read_text(encoding="utf-8"))
-        for stem, banner in zip(("agentic-hq", "runpilot", "faultranger"), banners):
+        for stem, banner in zip(("agentic-hq", "runpilot"), banners):
             phone, desktop, motion, image = ET.fromstring(banner)
             reduced = "(prefers-reduced-motion: reduce)"
             self.assertEqual(phone.get("media"), reduced + " and (max-width: 960px)")
@@ -456,32 +456,10 @@ class LookoutTests(unittest.TestCase):
                 passes = animate_runpilot.RUN / period
                 self.assertAlmostEqual(passes, round(passes))
 
-    def test_faultranger_follows_runpilot_and_keeps_both_crops(self):
-        section = README.read_text(encoding="utf-8").split("Now building</h3>")[1].split("Endpoint support</h3>")[0]
-        banner = section[section.index("<b>RunPilot</b>"):section.index("<b>FaultRanger</b>")]
-        self.assertIn("Source not public", section)
-        self.assertNotIn("github.com/IsaiahAnson/FaultRanger", section)
-        _, _, source, image = ET.fromstring(banner[banner.index("<picture>"):banner.index("</picture>") + len("</picture>")])
-        self.assertEqual((source.tag, image.tag), ("source", "img"))
-        self.assertEqual(source.get("media"), "(max-width: 960px)")
-        self.assertIn("FaultRanger", image.get("alt"))
-        for file, suffix in [(source.get("srcset"), "-mobile"), (image.get("src"), "")]:
-            self.assertEqual(file, f"assets/lookout/faultranger{suffix}.svg")
-            svg = ET.parse(README.parent / file).getroot()
-            pilot = ET.parse(README.parent / f"assets/lookout/runpilot{suffix}.svg").getroot()
-            for attr in ("width", "height"):
-                self.assertEqual(svg.get(attr), pilot.get(attr))
-            _, _, width, height = map(float, svg.get("viewBox").split())
-            self.assertAlmostEqual(width / height, int(svg.get("width")) / int(svg.get("height")), places=6)
-            wordmark = svg.find('.//{*}g[@id="wordmark"]')
-            self.assertEqual(wordmark.get("aria-label"), "FaultRanger")
-            self.assertIsNone(wordmark.find('.//*[@class]'))
-            css = "".join(svg.find("{*}style").text.split())
-            self.assertIn("animation-duration:16s", css)
-            self.assertRegex(svg.find("{*}style").text, r"\.polar\s+\.fx\s*\{\s*animation-duration:\s*8s")
-            self.assertEqual({g.get("id") for g in svg.findall('.//{*}g[@class="polar"]')},
-                             {"northern-lights", "reflected-light"})
-            self.assertNotIn("animation-", without_motion(css))
+    def test_now_building_ends_after_the_playtest_link(self):
+        text = README.read_text(encoding="utf-8")
+        projects = text.split("Now building</h3>")[1].split("<h3>")[0]
+        self.assertTrue(projects.rstrip().endswith('href="RunPilot.md">Walk through a sample playtest →</a></p>'))
 
 
 class DailyJobTests(unittest.TestCase):
