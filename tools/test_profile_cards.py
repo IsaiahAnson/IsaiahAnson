@@ -472,9 +472,11 @@ class LookoutTests(unittest.TestCase):
             self.assertEqual(len(tracks), 3)
             for track in tracks:
                 tile, repeat = track
+                self.assertTrue(all(0 < float(drop.get("opacity")) <= .35 for drop in tile))
                 self.assertEqual(repeat.get("{http://www.w3.org/1999/xlink}href"), "#" + tile.get("id"))
                 self.assertEqual(int(repeat.get("y")), -animate_runpilot.PITCH)
                 period = float(re.search(r"--time:([.\d]+)s", track.get("style"))[1])
+                self.assertGreaterEqual(period, 1.6)
                 passes = animate_runpilot.RUN / period
                 self.assertAlmostEqual(passes, round(passes))
 
