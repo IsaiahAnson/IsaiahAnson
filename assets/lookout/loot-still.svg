@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="100%" height="30" fill="none" stroke-linecap="round" stroke-linejoin="round">
+<defs><linearGradient id="line"><stop stop-color="#54848c" stop-opacity="0" /><stop offset="1" stop-color="#54848c" stop-opacity=".85" /></linearGradient></defs>
+<rect y="23.66" height="1" fill="url(#line)" style="width:max(0px, 100% - 115.2px)" />
+<svg width="100%" height="30" viewBox="-4 -5 152 37.5" preserveAspectRatio="xMaxYMax meet">
+<defs><radialGradient id="glow"><stop stop-color="#ffd98f" stop-opacity=".9" /><stop offset=".45" stop-color="#efa953" stop-opacity=".35" /><stop offset="1" stop-color="#efa953" stop-opacity="0" /></radialGradient></defs><path d="M61 21.5H72" stroke="#457783" stroke-width="2" /><path d="M64 24H69.5" stroke="#275065" stroke-width="1.6" />
+<path d="M34 21.5H43" stroke="#457783" stroke-width="2" /><path d="M36.5 24H41" stroke="#275065" stroke-width="1.6" />
+<g transform="translate(52 14)scale(.58)"><path d="M0-5Q.5-.65 4 0Q.5.65 0 5Q-.5.65-4 0Q-.5-.65 0-5" fill="#83c3c3" /></g>
+<g transform="translate(14.35 10.29)"><g><circle r="1.55" fill="#efba73" /><path d="M-.45-.6V.6" stroke="#fbe0aa" stroke-width=".55" /></g></g>
+<g transform="translate(18.49 7.53)"><g><circle r="1.55" fill="#efba73" /><path d="M-.45-.6V.6" stroke="#fbe0aa" stroke-width=".55" /></g></g>
+<g transform="translate(22.63 6.6)"><g><circle r="1.55" fill="#efba73" /><path d="M-.45-.6V.6" stroke="#fbe0aa" stroke-width=".55" /></g></g>
+<g transform="translate(26.77 7.5)"><g><circle r="1.55" fill="#efba73" /><path d="M-.45-.6V.6" stroke="#fbe0aa" stroke-width=".55" /></g></g>
+<g transform="translate(30.91 10.23)"><g><circle r="1.55" fill="#efba73" /><path d="M-.45-.6V.6" stroke="#fbe0aa" stroke-width=".55" /></g></g>
+<g transform="translate(46.9 7.9)"><g><circle r="1.55" fill="#efba73" /><path d="M-.45-.6V.6" stroke="#fbe0aa" stroke-width=".55" /></g></g>
+<g transform="translate(50.26 5.97)"><g><circle r="1.55" fill="#efba73" /><path d="M-.45-.6V.6" stroke="#fbe0aa" stroke-width=".55" /></g></g>
+<g transform="translate(53.62 5.69)"><g><circle r="1.55" fill="#efba73" /><path d="M-.45-.6V.6" stroke="#fbe0aa" stroke-width=".55" /></g></g>
+<g transform="translate(56.98 7.07)"><g><circle r="1.55" fill="#efba73" /><path d="M-.45-.6V.6" stroke="#fbe0aa" stroke-width=".55" /></g></g>
+<g transform="translate(60.34 10.12)"><g><circle r="1.55" fill="#efba73" /><path d="M-.45-.6V.6" stroke="#fbe0aa" stroke-width=".55" /></g></g>
+<g transform="translate(72.92 14.12)"><g><circle r="1.55" fill="#efba73" /><path d="M-.45-.6V.6" stroke="#fbe0aa" stroke-width=".55" /></g></g>
+<g transform="translate(79.34 9.48)"><g><circle r="1.55" fill="#efba73" /><path d="M-.45-.6V.6" stroke="#fbe0aa" stroke-width=".55" /></g></g>
+<g transform="translate(85.76 6.09)"><g><circle r="1.55" fill="#efba73" /><path d="M-.45-.6V.6" stroke="#fbe0aa" stroke-width=".55" /></g></g>
+<g transform="translate(92.18 3.94)"><g><circle r="1.55" fill="#efba73" /><path d="M-.45-.6V.6" stroke="#fbe0aa" stroke-width=".55" /></g></g>
+<g transform="translate(98.6 3.03)"><g><circle r="1.55" fill="#efba73" /><path d="M-.45-.6V.6" stroke="#fbe0aa" stroke-width=".55" /></g></g>
+<path d="M4 25.2H138M101 27.8H112M118 27.8H133" stroke="#457783" stroke-width=".96" />
+<path d="M107 6.6H133V14H107Z" fill="#fbe0aa" />
+<g><path d="M106.5 11.4Q106.5 3.6 114 3.6H126Q133.5 3.6 133.5 11.4Z" fill="#275065" /><path d="M110.4 11.4V4.6Q111.6 3.9 113.2 3.7V11.4ZM126.8 11.4V3.7Q128.4 3.9 129.6 4.6V11.4Z" fill="#db934c" /><path d="M106.5 11.4Q106.5 3.6 114 3.6H126Q133.5 3.6 133.5 11.4Z" stroke="#cc9150" stroke-width=".9" /></g>
+<path d="M106.5 14H133.5V24.4H106.5Z" fill="#457783" /><path d="M106.5 20.6H133.5V24.4H106.5Z" fill="#275065" opacity=".55" /><path d="M110.4 14H113.2V24.4H110.4ZM126.8 14H129.6V24.4H126.8Z" fill="#db934c" /><path d="M106.5 14H133.5V24.4H106.5Z" stroke="#cc9150" stroke-width=".9" /><path d="M117.8 12.6H122.2V17.6H117.8Z" fill="#eeb96f" stroke="#cc9150" stroke-width=".5" /><path d="M120 14.4V15.8" stroke="#775a48" stroke-width="1.1" />
+<g transform="translate(86 16)scale(.66)"><path d="M0-5Q.5-.65 4 0Q.5.65 0 5Q-.5.65-4 0Q-.5-.65 0-5" fill="#efba73" /></g>
+</svg>
+</svg>

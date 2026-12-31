@@ -1,20 +1,23 @@
-"""Draw the four heading drawings in assets/lookout, desktop and phone, with their motion.
+"""Draw desktop and phone ornaments and supply still versions of the ornaments and icons.
 
-A light runs down the page once per CYCLE. It crosses the constellation, the paper plane flies in, it collects the coins,
+A light runs down the page once per CYCLE. The paper plane flies in, the light crosses the constellation, it collects the coins,
 then the sun comes up. Readers who ask for reduced motion see the finished drawings, standing still.
 Run: python tools/section_art.py
 """
 from math import atan2, cos, degrees, hypot, pi, sin
 from pathlib import Path
 import re
+import xml.etree.ElementTree as ET
 
 ASSETS = Path(__file__).resolve().parent.parent / "assets/lookout"
-HEADINGS = ("signal", "flight", "loot", "range")  # in page order
+HEADINGS = ("flight", "signal", "loot", "range")  # in page order
+ICONS = ("pilot", "endpoint", "mods", "tools")
 CYCLE = 16  # seconds. A browser starts the clock of every image when the page loads, so the four stay in step.
 TICK = .1  # seconds. Any change makes the browser redraw the whole picture, so slow motion changes ten times a second, not sixty.
-HEIGHT = 45
+HEIGHT = 30
 RIGHT = 148  # the drawings finish at x=140, leaving room for the beacon pulse and the chest glow
 PHONE_WIDTH = 72
+TOP, BOTTOM = -5, 32.5  # room for the outer pulse, the open lid and the last ripple
 
 GOLD, CREAM, COPPER, BRONZE, BROWN = "#efba73", "#fbe0aa", "#db934c", "#cc9150", "#775a48"
 TEAL, SEA, DEEP, SLATE = "#83c3c3", "#457783", "#275065", "#608b96"
@@ -103,7 +106,7 @@ TWINKLE = (".tw{animation:tw 5s steps(10) infinite}.tw2{animation:tw 7s steps(14
 
 
 def signal(mobile):
-    begin, seconds, ground = 1, 2.4, 21.4
+    begin, seconds, ground = 5.2, 2.4, 21.4
     if mobile:
         start, stars = 64, [(73, 9), (90, 24), (102, 19)]
     else:
@@ -163,6 +166,8 @@ def flight(mobile):
     css = TWINKLE + (
         ".fly{animation:fly 16s linear infinite}.rest{animation:rest 16s infinite}.trail{animation:trail 16s linear infinite}"
         ".wind{animation:wind 16s ease-in-out infinite}"
+        # Start the existing sequence just before takeoff. The plane flies from 1.6 to 5 s.
+        ".fly,.rest,.trail,.wind{animation-delay:-2.8s}"
         + frames("fly", ((0, begin - .02), starts), *steps, ((lands + .02, CYCLE), stops))
         # Fade the plane in place before it retraces its route. Keep the nose inside the drawing.
         + frames("rest", (0, "opacity:1;transform:none"), (1.3, "transform:translate(-1.2px,1.4px)"),
@@ -293,27 +298,55 @@ def range_(mobile):
 DRAWINGS = {"signal": signal, "flight": flight, "loot": loot, "range": range_}
 
 
-def draw(name, mobile=False):
+def still_svg(svg):
+    """Keep the resting artwork and discard all motion-only elements, including the second plane."""
+    ET.register_namespace("", "http://www.w3.org/2000/svg")
+    root = ET.fromstring(svg)
+    for parent in reversed(list(root.iter())):
+        for child in list(parent):
+            tag = child.tag.split("}")[-1]
+            classes = child.attrib.pop("class", "").split()
+            if tag == "style" or {"fx", "ring"}.intersection(classes) or (tag == "g" and not len(child)):
+                parent.remove(child)
+            elif "animation-delay" in child.get("style", ""):
+                del child.attrib["style"]
+    return ET.tostring(root, encoding="unicode") + "\n"
+
+
+def still_icon(name):
+    return still_svg((ASSETS / f"{name}.svg").read_text(encoding="utf-8"))
+
+
+def draw(name, mobile=False, still=False):
     ground, start, art, css, always = DRAWINGS[name](mobile)
     style = f"<style>.fx{{opacity:0}}{always}@media (prefers-reduced-motion:no-preference){{{css}}}</style>"
     body = "\n".join(art)
     # The picture scales down as one piece when space runs out. Only the leading line stretches.
-    left, line, height = (58, 31, 42) if mobile else (-4, 32, HEIGHT)
-    box = f'viewBox="{left} {num(ground - line)} {RIGHT - left} {height}" preserveAspectRatio="xMaxYMax meet"'
+    left = 58 if mobile else -4
+    box = f'viewBox="{left} {TOP} {RIGHT - left} {BOTTOM - TOP}" preserveAspectRatio="xMaxYMax meet"'
     if mobile:
         size = f'width="{PHONE_WIDTH}" height="{HEIGHT}" {box}'
     else:
         size = f'width="100%" height="{HEIGHT}"'
-        end = RIGHT - start
+        # Join the leading rule to the scaled scene in screen pixels.
+        scale = HEIGHT / (BOTTOM - TOP)
+        end = (RIGHT - start) * scale
+        line = (ground - TOP) * scale
         body = ('<defs><linearGradient id="line"><stop stop-color="#54848c" stop-opacity="0"/>'
                 '<stop offset="1" stop-color="#54848c" stop-opacity=".85"/></linearGradient></defs>\n'
-                f'<rect y="{line - .5}" height="1" fill="url(#line)" style="width:max(0px, 100% - {end}px)"/>\n'
+                f'<rect y="{num(line - .5)}" height="1" fill="url(#line)" style="width:max(0px, 100% - {num(end)}px)"/>\n'
                 f'<svg width="100%" height="{HEIGHT}" {box}>\n{body}\n</svg>')
-    return (f'<svg xmlns="http://www.w3.org/2000/svg" {size} fill="none" stroke-linecap="round" stroke-linejoin="round">\n'
-            f'{style}\n{body}\n</svg>\n')
+    svg = (f'<svg xmlns="http://www.w3.org/2000/svg" {size} fill="none" stroke-linecap="round" stroke-linejoin="round">\n'
+           f'{style}\n{body}\n</svg>\n')
+    return still_svg(svg) if still else svg
 
 
 if __name__ == "__main__":
     for heading in HEADINGS:
         for phone in (False, True):
-            (ASSETS / f"{heading}{'-mobile' if phone else ''}.svg").write_text(draw(heading, phone), encoding="utf-8", newline="\n")
+            stem = heading + ("-mobile" if phone else "")
+            for still in (False, True):
+                path = ASSETS / f"{stem}{'-still' if still else ''}.svg"
+                path.write_text(draw(heading, phone, still), encoding="utf-8", newline="\n")
+    for icon in ICONS:
+        (ASSETS / f"{icon}-still.svg").write_text(still_icon(icon), encoding="utf-8", newline="\n")

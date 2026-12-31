@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="72" height="30" viewBox="58 -5 90 37.5" preserveAspectRatio="xMaxYMax meet" fill="none" stroke-linecap="round" stroke-linejoin="round">
+<defs><clipPath id="sky"><path d="M0-9H140V24H0Z" /></clipPath><radialGradient id="glow"><stop offset=".3" stop-color="#f3bd74" stop-opacity=".55" /><stop offset="1" stop-color="#eab46c" stop-opacity="0" /></radialGradient></defs><g clip-path="url(#sky)"><g><g transform="translate(112 12)"><circle r="14" fill="url(#glow)" /><circle r="8" fill="#eab46c" /></g></g></g>
+<path d="M64 24L77 13L94 22L104 14L118 21L124 15L138 24Z" fill="#4f868e" opacity=".33" /><path d="M64 24L78 17L91 3L109 22L118 16L133 24Z" fill="#275065" /><g transform="translate(91 0)"><path d="M0 3L-10 16L-3 12L0 15L3 12L12 15Z" fill="#9fc9c4" /><path d="M0 3L0 15L3 12L12 15Z" fill="#ffdca4" opacity=".55" /></g><path d="M73 24L92 8L83 21L94 15L104 22L116 16L130 24Z" fill="#457783" />
+<path d="M64 24H138" stroke="#457783" stroke-width=".96" /><path d="M73 27H89M108 27H126" stroke="#457783" stroke-width=".96" /><path d="M96 30H109" stroke="#457783" stroke-width=".96" />
+<g transform="translate(72 7)scale(.72)"><path d="M0-5Q.5-.65 4 0Q.5.65 0 5Q-.5.65-4 0Q-.5-.65 0-5" fill="#efba73" /></g>
+<path transform="translate(65 24)scale(.5)" fill="#366270" d="M-1 0V-3H-6L-3-8H-5L-2-13H-3L0-20L3-13H2L5-8H3L6-3H1V0Z" />
+<path transform="translate(71 24)scale(.65)" fill="#366270" d="M-1 0V-3H-6L-3-8H-5L-2-13H-3L0-20L3-13H2L5-8H3L6-3H1V0Z" />
+<path transform="translate(76 24)scale(.4)" fill="#366270" d="M-1 0V-3H-6L-3-8H-5L-2-13H-3L0-20L3-13H2L5-8H3L6-3H1V0Z" />
+<path transform="translate(119 24)scale(.5)" fill="#366270" d="M-1 0V-3H-6L-3-8H-5L-2-13H-3L0-20L3-13H2L5-8H3L6-3H1V0Z" />
+<path transform="translate(126 24)scale(1)" fill="#366270" d="M-1 0V-3H-6L-3-8H-5L-2-13H-3L0-20L3-13H2L5-8H3L6-3H1V0Z" />
+<path transform="translate(133 24)scale(.6)" fill="#366270" d="M-1 0V-3H-6L-3-8H-5L-2-13H-3L0-20L3-13H2L5-8H3L6-3H1V0Z" />
+<path transform="translate(138 24)scale(.4)" fill="#366270" d="M-1 0V-3H-6L-3-8H-5L-2-13H-3L0-20L3-13H2L5-8H3L6-3H1V0Z" />
+</svg>

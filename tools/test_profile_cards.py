@@ -161,29 +161,56 @@ class LookoutTests(unittest.TestCase):
             self.assertEqual(data, animate_lookout.draw(mobile))
             svg = ET.fromstring(data)
             self.assertIn("prefers-reduced-motion:no-preference", svg.find("{*}style").text)
-            src = svg.find("{*}image").get("{http://www.w3.org/1999/xlink}href")
+            style = svg.find("{*}style").text
+            self.assertEqual(style.count(" 8s steps("), 2)
+            self.assertEqual(len(svg.findall('.//*[@class="lamp"]')), 1)
+            self.assertEqual(len(svg.findall('.//*[@class="glint"]')), 4)
+            self.assertIn(svg.find("{*}title").text, hero)
+            src = svg.find(".//{*}image").get("{http://www.w3.org/1999/xlink}href")
             self.assertEqual(base64.b64decode(src.split(",")[1]), path.with_suffix(".jpg").read_bytes())
 
-    def test_mod_rows_align_icons_links_and_counts(self):
+    def test_mod_catalog_fits_one_column_with_counts_under_the_description(self):
         text = README.read_text(encoding="utf-8")
+        self.assertEqual(text.count("<details>"), 1)
         catalog = text.split("<details>")[1].split("</details>")[0]
         table = ET.fromstring(catalog[catalog.index("<table>"):catalog.index("</table>") + len("</table>")])
-        rows = [row.findall("td") for row in table.findall("tr") if row.find("td") is not None]
-        self.assertEqual(len(rows), len(job.MODS) + 1)  # FA-Remaster is on GitHub only
-        for icon, description, downloads in rows:
-            icon_link = icon.find("a")
-            desc_link = description.find("a")
-            self.assertIsNotNone(icon_link)
-            self.assertIsNotNone(desc_link)
-            self.assertEqual(icon_link.get("href"), desc_link.get("href"))
-            self.assertEqual(icon_link.find("img").get("width"), "24")
-            self.assertEqual(icon_link.find("img").get("alt"), desc_link.find("b").text)
-            self.assertEqual(downloads.get("align"), "right")
+        names = []
+        for row in table.findall("tr"):
+            self.assertEqual(len(row), 1)
+            cell = row.find("td")
+            if cell is None:
+                continue
+            name = cell.find("a/b").text
+            names.append(name)
+            self.assertEqual(cell.find("a").get("href"), "https://github.com/IsaiahAnson/" + name)
+            self.assertTrue(cell.find("br").tail.strip(), name)
+            if name == "FA-Remaster":
+                self.assertIsNone(cell.find("sub"))
+            else:
+                self.assertEqual(cell[-2].tag, "br")
+                self.assertRegex(cell[-1].text, r"^\d+(?:\.\d+)?K?\+ downloads$")
+        self.assertEqual(names, [m[0] for m in job.MODS] + ["FA-Remaster"])
+        self.assertIn(f"All {len(names)} mods", catalog)
+        self.assertIn("https://thunderstore.io/c/repo/p/MentalizePez/REPOPathfinder/", catalog)
 
     def test_profile_art_and_role(self):
         text = README.read_text(encoding="utf-8")
-        self.assertIn("Isaiah Anson · AI Engineer", text)
-        self.assertIn("c.fillText('AI Engineer'", (README.parent / 'tools/lookout.html').read_text(encoding="utf-8"))
+        self.assertNotIn("AI Engineer", text)
+        generator = (README.parent / "tools/lookout.html").read_text(encoding="utf-8")
+        self.assertIn("c.fillText('Isaiah Anson'", generator)
+        self.assertNotIn("AI Engineer", generator)
+        intro = text.split("<h3>")[0]
+        self.assertIn("federal IT since 2022", intro)
+        self.assertIn("Open to Tier 2/3 and endpoint roles", intro)
+        self.assertEqual(Links(intro).found, [("RunPilot.md", "RunPilot")])
+        self.assertEqual(text.count('href="RunPilot.md"'), 3)
+        self.assertNotIn("github.com/IsaiahAnson/RunPilot", text)
+        overview = (README.parent / "RunPilot.md").read_text(encoding="utf-8")
+        self.assertIn("Source not public", overview)
+        self.assertEqual(project_count(README), len(job.MODS) + 5)  # GitHub-only mod and four developer tools
+        self.assertEqual(text.count("since 2022"), 1)
+        self.assertEqual(re.findall(r"&nbsp; ([^<]+)</h3>", text),
+                         ["Now building", "Endpoint support", "Game mods", "Developer tools"])
         for asset in re.findall(r'(?:src|srcset)="(assets/[^"]+)"', text):
             path = README.parent / asset
             self.assertTrue(path.is_file(), asset)
@@ -192,15 +219,32 @@ class LookoutTests(unittest.TestCase):
 
     def test_section_drawings_keep_each_heading_on_one_line(self):
         text = README.read_text(encoding="utf-8")
-        for heading, art in (("Endpoint support", "signal"), ("Now building", "flight"), ("Game mods", "loot"), ("Developer tools", "range")):
-            head = text.split(f" {heading}</h3>")[0].rsplit("<h3>", 1)[1]
-            # GitHub adds 20 px of padding beside right-aligned images. Allow for that even at 320 px.
-            self.assertTrue(head.startswith(
-                f'<picture><source media="(max-width: 359px)" srcset="assets/lookout/{art}-mobile.svg" width="36" height="45" />'
-                f'<source media="(max-width: 600px)" srcset="assets/lookout/{art}-mobile.svg" width="72" height="45" />'
-                f'<img src="assets/lookout/{art}.svg" width="46%" height="45" align="right" alt="" /></picture>'), heading)
-            for mobile, file in ((False, f"{art}.svg"), (True, f"{art}-mobile.svg")):
-                self.assertEqual((README.parent / "assets/lookout" / file).read_text(encoding="utf-8"), section_art.draw(art, mobile), file)
+        assets = README.parent / "assets/lookout"
+        self.assertEqual([text.index(f"/{name}.svg") for name in section_art.HEADINGS],
+                         sorted(text.index(f"/{name}.svg") for name in section_art.HEADINGS))
+        for title, art, icon in (("Endpoint support", "signal", "endpoint"), ("Now building", "flight", "pilot"),
+                                 ("Game mods", "loot", "mods"), ("Developer tools", "range", "tools")):
+            heading = text.split(f" {title}</h3>")[0].rsplit("<h3>", 1)[1]
+            scenes, icons = ET.fromstring("<h3>" + heading.replace("&nbsp;", " ") + "</h3>")
+            # Leave space for GitHub's 20 px padding beside a right-aligned drawing at 320 px.
+            self.assertEqual([node.get("width") for node in scenes], ["36", "72", "46%"] * 2)
+            self.assertEqual(scenes[-1].get("align"), "right")
+            self.assertEqual(icons[-1].get("width"), "22")
+            for node in [*scenes, icons[-1]]:
+                self.assertEqual(node.get("height"), "30")
+            for i, node in enumerate(scenes):
+                still, mobile = i < 3, i % 3 != 2
+                file = art + ("-mobile" if mobile else "") + ("-still" if still else "") + ".svg"
+                self.assertEqual(node.get("srcset", node.get("src")), "assets/lookout/" + file)
+                media = node.get("media", "")
+                self.assertEqual("prefers-reduced-motion: reduce" in media, still)
+                if mobile:
+                    self.assertIn(f"(max-width: {359 if i % 3 == 0 else 600}px)", media)
+                self.assertEqual((assets / file).read_text(encoding="utf-8"), section_art.draw(art, mobile, still))
+            self.assertEqual(icons[0].get("media"), "(prefers-reduced-motion: reduce)")
+            self.assertEqual(icons[0].get("srcset"), f"assets/lookout/{icon}-still.svg")
+            self.assertEqual(icons[-1].get("src"), f"assets/lookout/{icon}.svg")
+            self.assertEqual((assets / f"{icon}-still.svg").read_text(encoding="utf-8"), section_art.still_icon(icon))
 
     def test_divider_art_scales_as_a_unit_with_room_for_motion(self):
         for mobile in (False, True):
@@ -305,38 +349,54 @@ class LookoutTests(unittest.TestCase):
             svg = ET.fromstring(data)
             self.assertEqual(svg.findall(".//{*}animate") + svg.findall(".//{*}animateTransform") + svg.findall(".//{*}script"), [], name)
             css = "".join("".join(style.text.split()) for style in svg.findall(".//{*}style"))
+            if "-still.svg" in name:
+                self.assertNotRegex(data, "animation|@keyframes")
             moving += "animation:" in css
             self.assertNotIn("animation:", without_motion(css), name)
         self.assertGreater(moving, 15)
 
-    def test_downloads_numbers_never_move(self):
+    def test_downloads_are_static_at_both_sizes(self):
         for mobile in (True, False):
             svg = ET.fromstring(downloads_lookout.draw(mods(), "January 2, 2027", mobile=mobile))
+            self.assertEqual(svg.get("viewBox"), "0 0 360 136" if mobile else "0 0 680 125")
+            self.assertNotRegex(ET.tostring(svg, encoding="unicode"), r"animation|@keyframes")
             words = svg.findall(".//{*}text")
             self.assertEqual(words, svg.findall("{*}text"))  # none sits in a group that could be animated
             self.assertEqual({word.get("class") for word in words}, {None})
 
-    def test_every_mod_is_on_the_shelf_and_in_the_catalog(self):
+    def test_three_named_mod_links_lead_to_catalog_projects(self):
         text = README.read_text(encoding="utf-8")
-        self.assertEqual(text.count("<details>"), 1)
-        before, rest = text.split("<details>")
-        catalog = rest.split("</details>")[0]
-        games = {name: game for name, _, _, game in job.MODS} | {"FA-Remaster": "Supreme Commander"}
-        shelf = ET.fromstring(before[before.rindex('<p align="center">'):]).findall("a")
-        self.assertEqual([link.find("picture/img").get("alt") for link in shelf], list(games))
-        for link in shelf:
-            icon, phone = link.find("picture/img"), link.find("picture/source")
-            name = icon.get("alt")
-            self.assertEqual(link.get("href"), "https://github.com/IsaiahAnson/" + name)
-            self.assertEqual(icon.get("src"), f"assets/proj-{name.lower()}.png")
-            self.assertEqual((icon.get("width"), icon.get("hspace")), ("5.6%", "1%"))  # one row of 13
-            self.assertEqual((phone.get("srcset"), phone.get("width")), (icon.get("src"), "11.6%"))  # two rows, 7 and 6
-            label, words = icon.get("title").split(": ", 1)
-            self.assertEqual(label, f"{name} ({games[name]})")
-            self.assertIn(f"<b>{name}</b></a><br />{words}.", catalog)  # the tooltip matches the mod's row
-            self.assertEqual(text.count(f'href="{link.get("href")}"'), 3)  # shelf, row icon and row title
-        self.assertIn("https://thunderstore.io/c/repo/p/MentalizePez/REPOPathfinder/", catalog)
-        self.assertIn(f"<b>What each mod does</b> &nbsp;·&nbsp; {len(games)} mods</summary>", catalog)
+        shelf = text.split("Game mods</h3>")[1].split("<details>")[0]
+        picks = Links(shelf).found
+        self.assertEqual([name for _, name in picks], ["REPOPerformanceKit", "REPOPathfinder", "RotRadarMinimap"])
+        for href, name in picks:
+            self.assertEqual(href, "https://github.com/IsaiahAnson/" + name)
+            self.assertIn(f'assets/proj-{name.lower()}.png', shelf)
+            self.assertEqual(text.count(f'href="{href}"'), 2)
+        self.assertIn(f"{len(job.MODS)} mods on Thunderstore", shelf)
+        self.assertIn("only on GitHub", shelf)
+        self.assertNotRegex(shelf, r'alt="[^"]*(\d+K\+|[\d,]{5,})')
+
+    def test_project_banners_offer_two_stills_before_animation(self):
+        text = README.read_text(encoding="utf-8")
+        section = text.split("Now building</h3>")[1].split("<h3>")[0]
+        banners = re.findall(r"<picture>.*?</picture>", section, re.S)
+        self.assertEqual(len(banners), 2)
+        self.assertIn(banners[0], (README.parent / "RunPilot.md").read_text(encoding="utf-8"))
+        for stem, banner in zip(("runpilot", "faultranger"), banners):
+            phone, desktop, motion, image = ET.fromstring(banner)
+            reduced = "(prefers-reduced-motion: reduce)"
+            self.assertEqual(phone.get("media"), reduced + " and (max-width: 960px)")
+            self.assertEqual(desktop.get("media"), reduced)
+            self.assertEqual(motion.get("media"), "(max-width: 960px)")
+            for node, suffix in [(phone, "-mobile"), (desktop, "")]:
+                file = f"assets/lookout/{stem}{suffix}.webp"
+                self.assertEqual(node.get("srcset"), file)
+                data = (README.parent / file).read_bytes()
+                self.assertEqual(data[8:12], b"WEBP")
+                self.assertNotIn(b"ANIM", data[:40])
+            self.assertEqual(motion.get("srcset"), f"assets/lookout/{stem}-mobile.svg")
+            self.assertEqual(image.get("src"), f"assets/lookout/{stem}.svg")
 
     def test_every_link_has_a_name_that_leads_to_one_page(self):
         links = Links(README.read_text(encoding="utf-8"))
@@ -349,7 +409,7 @@ class LookoutTests(unittest.TestCase):
     def test_runpilot_banner_has_both_sizes_and_respects_reduced_motion(self):
         text = README.read_text(encoding="utf-8")
         banner = text.split("Now building</h3>")[1].split("</a>")[0]
-        self.assertIn('href="https://github.com/IsaiahAnson/RunPilot"', banner)
+        self.assertIn('href="RunPilot.md"', banner)
         self.assertLess(banner.index("assets/lookout/runpilot-mobile.svg"), banner.index("assets/lookout/runpilot.svg"))
         for filename in ("runpilot.svg", "runpilot-mobile.svg"):
             data = (README.parent / "assets/lookout" / filename).read_text(encoding="utf-8")
@@ -370,7 +430,9 @@ class LookoutTests(unittest.TestCase):
     def test_faultranger_follows_runpilot_and_keeps_both_crops(self):
         section = README.read_text(encoding="utf-8").split("Now building</h3>")[1].split("Game mods</h3>")[0]
         banner = section[section.index("<b>RunPilot</b>"):section.index("<b>FaultRanger</b>")]
-        source, image = ET.fromstring(banner[banner.index("<picture>"):banner.index("</picture>") + len("</picture>")])
+        self.assertIn("Source not public", section)
+        self.assertNotIn("github.com/IsaiahAnson/FaultRanger", section)
+        _, _, source, image = ET.fromstring(banner[banner.index("<picture>"):banner.index("</picture>") + len("</picture>")])
         self.assertEqual((source.tag, image.tag), ("source", "img"))
         self.assertEqual(source.get("media"), "(max-width: 960px)")
         self.assertIn("FaultRanger", image.get("alt"))
