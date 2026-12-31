@@ -31,7 +31,8 @@ The lookout illustration uses desktop and mobile crops. All published content is
 
 - Hero: open `tools/lookout.html` in Chrome on Windows with Baskerville Old Face installed. Save both the default and `?mobile` versions in `assets/lookout/`. Run `python tools/animate_lookout.py` to embed both images in the animated SVGs. Keep the lettering still and respect reduced motion.
 - Heading drawings: `python tools/section_art.py` draws both sizes, their stills and the three still icons.
-- Agentic HQ: `python tools/animate_hq.py` adds the observatory lights over both WebP stills.
+- Agentic HQ: `python tools/animate_hq.py` adds the northern lights, stars, observatory signal and lake reflections
+  over the WebP stills. Keep the capitals 92 pixels tall at 2172 pixels wide in both crops to match RunPilot.
   Capture the desktop and Android interfaces in isolated browser sessions with fictional data only.
   Check each capture for private details. Label local builds and demo data in both galleries.
   Link each preview to the full-size screenshot.
