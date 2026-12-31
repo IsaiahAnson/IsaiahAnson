@@ -21,10 +21,11 @@ RIDGE = Track("M1073 449L1100 440L1130 428L1160 413L1183 417L1203 402L1216 406L1
               "L1322 364L1350 347L1372 353L1403 321L1415 320L1432 307L1449 291")
 VISOR = "M1650 289Q1690 279 1732 289Q1741 322 1727 360Q1714 378 1682 392Q1664 402 1651 418Q1629 378 1629 348Q1632 312 1650 289Z"
 # Depth, drops, seconds per pass, wind angle, typical length, width and peak alpha.
+# The painting already has rain. Keep the moving streaks faint and behind the beacon.
 RAIN = [
-    ("far", 112, 2, 18, 37, 1.8, .38),
-    ("mid", 64, 1.6, 19, 64, 2.5, .49),
-    ("near", 27, 1, 20, 90, 3.6, .56),
+    ("far", 92, 3.2, 18, 32, 1.7, .25),
+    ("mid", 46, 2, 19, 52, 2.3, .31),
+    ("near", 18, 1.6, 20, 68, 3.2, .34),
 ]
 PITCH = 544  # Taller than the sky plus the longest streak, so two copies always cover it.
 
