@@ -80,7 +80,7 @@ def draw(mods, as_of, *, mobile=False):
         raise ValueError("Missing game metrics")
     total = sum(games.values())
     w, h = (360, 136) if mobile else (680, 125)
-    title = (f"Thunderstore downloads: {total:,} across {len(mods)} published mods as of {as_of}. "
+    title = (f"Thunderstore downloads: {total:,} across {len(mods)} published plugins as of {as_of}. "
              + " ".join(f"{game}: {games[game]:,}." for game in GAMES))
     out = [f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {w} {h}" width="{w}" height="{h}" '
            f'font-family="Segoe UI, Helvetica, Arial, sans-serif" fill="{INK}" role="img">',
@@ -109,7 +109,7 @@ def draw(mods, as_of, *, mobile=False):
         number = f"{total:,}"
         label(pad, y_num, number, min(sz_num, 345 // len(number)), style='font-family="Georgia, serif"')
         label(right if mobile else 309, y_num - 2, "downloads", 16, INK, "end")
-    label(pad, 56 if mobile else 83, f"Thunderstore · {len(mods)} mods · {as_of}", 15 if mobile else 14, MUTED)
+    label(pad, 56 if mobile else 83, f"Thunderstore · {len(mods)} plugins · {as_of}", 15 if mobile else 14, MUTED)
     if not mobile:
         out.append('<path d="M329 18V41M329 65V88" stroke="#52717b"/>'
                    '<path transform="translate(329 53)" d="M0-9Q1-1 7 0Q1 1 0 9Q-1 1-7 0Q-1-1 0-9" fill="#f4c47c"/>')

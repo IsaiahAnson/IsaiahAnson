@@ -11,6 +11,7 @@ from pathlib import Path
 from unittest import mock
 
 import animate_camp
+import animate_hq
 import animate_lookout
 import animate_runpilot
 import downloads_panel
@@ -169,10 +170,10 @@ class LookoutTests(unittest.TestCase):
             src = svg.find(".//{*}image").get("{http://www.w3.org/1999/xlink}href")
             self.assertEqual(base64.b64decode(src.split(",")[1]), path.with_suffix(".jpg").read_bytes())
 
-    def test_mod_catalog_fits_one_column_with_counts_under_the_description(self):
+    def test_plugin_catalog_fits_one_column_with_counts_under_the_description(self):
         text = README.read_text(encoding="utf-8")
-        self.assertEqual(text.count("<details>"), 1)
-        catalog = text.split("<details>")[1].split("</details>")[0]
+        self.assertEqual(text.count("<details>"), 2)
+        catalog = text.split("Game plugins</h3>")[1].split("<details>")[1].split("</details>")[0]
         table = ET.fromstring(catalog[catalog.index("<table>"):catalog.index("</table>") + len("</table>")])
         names = []
         for row in table.findall("tr"):
@@ -190,7 +191,7 @@ class LookoutTests(unittest.TestCase):
                 self.assertEqual(cell[-2].tag, "br")
                 self.assertRegex(cell[-1].text, r"^\d+(?:\.\d+)?K?\+ downloads$")
         self.assertEqual(names, [m[0] for m in job.MODS] + ["FA-Remaster"])
-        self.assertIn(f"All {len(names)} mods", catalog)
+        self.assertIn(f"All {len(names)} plugins", catalog)
         self.assertIn("https://thunderstore.io/c/repo/p/MentalizePez/REPOPathfinder/", catalog)
 
     def test_profile_art_and_role(self):
@@ -200,17 +201,20 @@ class LookoutTests(unittest.TestCase):
         self.assertIn("c.fillText('Isaiah Anson'", generator)
         self.assertNotIn("AI Engineer", generator)
         intro = text.split("<h3>")[0]
-        self.assertIn("federal IT since 2022", intro)
-        self.assertIn("Open to Tier 2/3 and endpoint roles", intro)
-        self.assertEqual(Links(intro).found, [("RunPilot.md", "RunPilot")])
-        self.assertEqual(text.count('href="RunPilot.md"'), 3)
+        self.assertNotIn("federal", text.lower())
+        self.assertIn("Open to Tier 2/3 and endpoint roles near D.C.", intro.replace("&nbsp;", " "))
+        self.assertIn("My game plugins have <b>50K+&nbsp;downloads</b>", intro)
+        self.assertEqual(Links(intro).found, [("https://github.com/IsaiahAnson/AgenticHQ", "Agentic HQ")])
+        self.assertEqual(text.count('href="RunPilot.md"'), 2)
+        self.assertIn("Walk through a sample playtest", text)
         self.assertNotIn("github.com/IsaiahAnson/RunPilot", text)
         overview = (README.parent / "RunPilot.md").read_text(encoding="utf-8")
         self.assertIn("Source not public", overview)
         self.assertEqual(project_count(README), len(job.MODS) + 5)  # GitHub-only mod and four developer tools
-        self.assertEqual(text.count("since 2022"), 1)
+        self.assertNotRegex(re.sub("<[^>]+>", "", text + overview), r"(?i)\bmods?\b")
+        self.assertNotIn("<code>", text)
         self.assertEqual(re.findall(r"&nbsp; ([^<]+)</h3>", text),
-                         ["Now building", "Endpoint support", "Game mods", "Developer tools"])
+                         ["Now building", "Endpoint support", "Game plugins", "More tools"])
         for asset in re.findall(r'(?:src|srcset)="(assets/[^"]+)"', text):
             path = README.parent / asset
             self.assertTrue(path.is_file(), asset)
@@ -223,7 +227,7 @@ class LookoutTests(unittest.TestCase):
         self.assertEqual([text.index(f"/{name}.svg") for name in section_art.HEADINGS],
                          sorted(text.index(f"/{name}.svg") for name in section_art.HEADINGS))
         for title, art, icon in (("Endpoint support", "signal", "endpoint"), ("Now building", "flight", "pilot"),
-                                 ("Game mods", "loot", "mods"), ("Developer tools", "range", "tools")):
+                                 ("Game plugins", "loot", "mods"), ("More tools", "range", "tools")):
             heading = text.split(f" {title}</h3>")[0].rsplit("<h3>", 1)[1]
             scenes, icons = ET.fromstring("<h3>" + heading.replace("&nbsp;", " ") + "</h3>")
             # Leave space for GitHub's 20 px padding beside a right-aligned drawing at 320 px.
@@ -308,9 +312,10 @@ class LookoutTests(unittest.TestCase):
         for mobile in (True, False):
             svg = ET.fromstring(downloads_lookout.draw(mods(1000, 100), "January 2, 2027", mobile=mobile))
             title = svg.find("{*}title").text
-            self.assertIn("2,100 across 12 published mods", title)
+            self.assertIn("2,100 across 12 published plugins", title)
             self.assertIn("R.E.P.O.: 1,200. Grain Rot: 600. Risk of Rain 2: 300.", title)
             texts = [t.text for t in svg.findall("{*}text")]
+            self.assertIn("Thunderstore · 12 plugins · January 2, 2027", texts)
             for game, count in (("R.E.P.O.", "1,200"), ("Grain Rot", "600"), ("Risk of Rain 2", "300")):
                 self.assertEqual(texts[texts.index(game) + 1], count)
             parts = self.bar(mods(1000, 100), mobile)
@@ -364,26 +369,29 @@ class LookoutTests(unittest.TestCase):
             self.assertEqual(words, svg.findall("{*}text"))  # none sits in a group that could be animated
             self.assertEqual({word.get("class") for word in words}, {None})
 
-    def test_three_named_mod_links_lead_to_catalog_projects(self):
+    def test_plugin_downloads_match_the_packages_in_the_daily_job(self):
         text = README.read_text(encoding="utf-8")
-        shelf = text.split("Game mods</h3>")[1].split("<details>")[0]
+        shelf = text.split("Game plugins</h3>")[1].split("<details>")[0]
         picks = Links(shelf).found
-        self.assertEqual([name for _, name in picks], ["REPOPerformanceKit", "REPOPathfinder", "RotRadarMinimap"])
-        for href, name in picks:
-            self.assertEqual(href, "https://github.com/IsaiahAnson/" + name)
+        packages = {name: (ns, pkg, game) for name, ns, pkg, game in job.MODS}
+        expected = ["REPOPerformanceKit", "REPOPathfinder", "RotRadarMinimap"]
+        self.assertEqual([label for _, label in picks], [name + " ↗" for name in expected])
+        for (href, _), name in zip(picks, expected):
+            ns, pkg, game = packages[name]
+            community = {"R.E.P.O.": "repo", "Grain Rot": "grain-rot"}[game]
+            self.assertEqual(href, f"https://thunderstore.io/c/{community}/p/{ns}/{pkg}/")
             self.assertIn(f'assets/proj-{name.lower()}.png', shelf)
-            self.assertEqual(text.count(f'href="{href}"'), 2)
-        self.assertIn(f"{len(job.MODS)} mods on Thunderstore", shelf)
-        self.assertIn("only on GitHub", shelf)
+        self.assertIn(f"{len(job.MODS)} plugins on Thunderstore", shelf)
+        self.assertIn("1 on GitHub only", shelf.replace("&nbsp;", " "))
         self.assertNotRegex(shelf, r'alt="[^"]*(\d+K\+|[\d,]{5,})')
 
     def test_project_banners_offer_two_stills_before_animation(self):
         text = README.read_text(encoding="utf-8")
         section = text.split("Now building</h3>")[1].split("<h3>")[0]
         banners = re.findall(r"<picture>.*?</picture>", section, re.S)
-        self.assertEqual(len(banners), 2)
-        self.assertIn(banners[0], (README.parent / "RunPilot.md").read_text(encoding="utf-8"))
-        for stem, banner in zip(("runpilot", "faultranger"), banners):
+        self.assertEqual(len(banners), 3)
+        self.assertIn(banners[1], (README.parent / "RunPilot.md").read_text(encoding="utf-8"))
+        for stem, banner in zip(("agentic-hq", "runpilot", "faultranger"), banners):
             phone, desktop, motion, image = ET.fromstring(banner)
             reduced = "(prefers-reduced-motion: reduce)"
             self.assertEqual(phone.get("media"), reduced + " and (max-width: 960px)")
@@ -398,6 +406,27 @@ class LookoutTests(unittest.TestCase):
             self.assertEqual(motion.get("srcset"), f"assets/lookout/{stem}-mobile.svg")
             self.assertEqual(image.get("src"), f"assets/lookout/{stem}.svg")
 
+    def test_hq_leads_with_a_labeled_demo_and_stationary_wordmark(self):
+        text = README.read_text(encoding="utf-8")
+        first = text.split("Now building</h3>")[1].split('href="RunPilot.md"')[0]
+        self.assertIn('href="https://github.com/IsaiahAnson/AgenticHQ"', first)
+        self.assertIn(animate_hq.TITLE, first)
+        demo = first.split("<details>")[1].split("</details>")[0]
+        self.assertIn("Demo data</summary>", demo)
+        self.assertIn('src="assets/lookout/agentic-hq-dashboard.webp"', demo)
+        self.assertIn('/docs/screenshots/home.webp"', demo)
+        for mobile, stem in ((False, "agentic-hq"), (True, "agentic-hq-mobile")):
+            path = README.parent / "assets/lookout" / (stem + ".svg")
+            self.assertEqual(path.read_text(encoding="utf-8"), animate_hq.draw(mobile))
+            root = ET.parse(path).getroot()
+            image = root.find("{*}image")
+            self.assertIsNone(image.get("class"))
+            uri = image.get("{http://www.w3.org/1999/xlink}href")
+            self.assertEqual(base64.b64decode(uri.split(",")[1]), path.with_suffix(".webp").read_bytes())
+            self.assertIn("receive 16s", root.find("{*}style").text)
+            self.assertIn("animation-delay:4.5s", animate_runpilot.draw("runpilot" + ("-mobile" if mobile else "") + ".svg"))
+            self.assertIn("animation:home 16s", animate_camp.draw(mobile))
+
     def test_every_link_has_a_name_that_leads_to_one_page(self):
         links = Links(README.read_text(encoding="utf-8"))
         self.assertEqual(links.loose, [])
@@ -408,7 +437,7 @@ class LookoutTests(unittest.TestCase):
 
     def test_runpilot_banner_has_both_sizes_and_respects_reduced_motion(self):
         text = README.read_text(encoding="utf-8")
-        banner = text.split("Now building</h3>")[1].split("</a>")[0]
+        banner = text.split("Now building</h3>")[1].split("</details>")[1].split("</a>")[0]
         self.assertIn('href="RunPilot.md"', banner)
         self.assertLess(banner.index("assets/lookout/runpilot-mobile.svg"), banner.index("assets/lookout/runpilot.svg"))
         for filename in ("runpilot.svg", "runpilot-mobile.svg"):
@@ -428,7 +457,7 @@ class LookoutTests(unittest.TestCase):
                 self.assertAlmostEqual(passes, round(passes))
 
     def test_faultranger_follows_runpilot_and_keeps_both_crops(self):
-        section = README.read_text(encoding="utf-8").split("Now building</h3>")[1].split("Game mods</h3>")[0]
+        section = README.read_text(encoding="utf-8").split("Now building</h3>")[1].split("Endpoint support</h3>")[0]
         banner = section[section.index("<b>RunPilot</b>"):section.index("<b>FaultRanger</b>")]
         self.assertIn("Source not public", section)
         self.assertNotIn("github.com/IsaiahAnson/FaultRanger", section)
@@ -469,7 +498,7 @@ class DailyJobTests(unittest.TestCase):
             subprocess.run([sys.executable, "-B", "-S", "-E", job.__file__, "--out-dir", str(folder / "out"), "--readme", str(README),
                             "--counts", str(folder / "counts.json"), "--date", "2027-01-02"], check=True, capture_output=True)
             for file in ("downloads-panel.svg", "downloads-mobile.svg"):
-                self.assertIn("12,000 across 12 published mods as of January 2, 2027",
+                self.assertIn("12,000 across 12 published plugins as of January 2, 2027",
                               (folder / "out" / file).read_text(encoding="utf-8"))
 
     def test_a_missing_count_writes_nothing(self):

@@ -5,10 +5,11 @@ The lookout illustration uses desktop and mobile crops. All published content is
 
 ## Parts
 
-- `README.md` features three named mods and one collapsed catalog of every mod. Add new mods to the catalog,
+- `README.md` features three game plugins with direct Thunderstore package links. The full catalog links to their
+  source repositories. Add new plugins to the catalog,
   update the totals in the text and include `assets/proj-<name>.png` (128 px, rounded like the others).
   Add Thunderstore releases to `MODS` in `tools/make_mods_downloads_card.py`.
-- `assets/lookout/`: the hero, LinkedIn button, project marks, heading drawings, RunPilot banner and lakeside footer.
+- `assets/lookout/`: the hero, project marks, heading drawings, project banners, demo screenshot and lakeside footer.
   `tools/lookout.html` and `tools/camp.html` draw the hero and campsite pictures, both sizes of each. The `tools/animate_*.py`
   scripts draw the motion over the pictures. `tools/section_art.py` draws the four heading drawings.
   `runpilot-banner.*` is the earlier RunPilot banner, kept but not shown.
@@ -29,6 +30,9 @@ The lookout illustration uses desktop and mobile crops. All published content is
 
 - Hero: open `tools/lookout.html` in Chrome on Windows with Baskerville Old Face installed. Save both the default and `?mobile` versions in `assets/lookout/`. Run `python tools/animate_lookout.py` to embed both images in the animated SVGs. Keep the lettering still and respect reduced motion.
 - Heading drawings: `python tools/section_art.py` draws both sizes, their stills and the four still icons.
+- Agentic HQ: `python tools/animate_hq.py` adds the observatory lights over both WebP stills.
+  Use only the public demo screenshot from the AgenticHQ repository (`docs/screenshots/home.webp`). Update
+  the full-size link and the local preview together. Keep the demo data label.
 - Project banners: `python tools/animate_runpilot.py` redraws the RunPilot motion and retains the underlying picture.
   When the resting art changes for RunPilot or FaultRanger, export both SVGs at their native sizes with reduced motion
   enabled in Chrome. Save the canvas as WebP at quality 0.95 alongside each SVG with the same stem.
